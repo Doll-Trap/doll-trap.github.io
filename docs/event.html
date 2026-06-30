@@ -410,9 +410,8 @@
       let currentEv = null;
       let memberEventStatus = { saved: false, checkedIn: false };
 
-      function addToCalendar() {
-        if (!currentEv) return;
-        const d = new Date(currentEv.date);
+      function buildIcsLines(ev) {
+        const d = new Date(ev.date);
         const pad = n => String(n).padStart(2, '0');
         const hasTime = d.getHours() !== 0 || d.getMinutes() !== 0;
         let dtStart, dtEnd;
@@ -425,6 +424,53 @@
           const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
           dtStart = fmt(d); dtEnd = fmt(d);
         }
+        return { dtStart, dtEnd, hasTime };
+      }
+
+      function calTitle(ev) {
+        return `Pixipi @ ${ev.title}`;
+      }
+
+      function addToCalendar() {
+        if (!currentEv) return;
+        // Toggle dropdown
+        let menu = document.getElementById('calDropdown');
+        if (menu) { menu.remove(); return; }
+
+        const { dtStart, dtEnd, hasTime } = buildIcsLines(currentEv);
+
+        // Google Calendar URL
+        const gcUrl = new URL('https://calendar.google.com/calendar/render');
+        gcUrl.searchParams.set('action', 'TEMPLATE');
+        gcUrl.searchParams.set('text', calTitle(currentEv));
+        gcUrl.searchParams.set('dates', `${dtStart}/${dtEnd}`);
+        if (currentEv.location) gcUrl.searchParams.set('location', currentEv.location);
+        if (currentEv.description) gcUrl.searchParams.set('details', currentEv.description.slice(0, 500));
+
+        menu = document.createElement('div');
+        menu.id = 'calDropdown';
+        menu.innerHTML = `
+          <a href="${gcUrl.toString()}" target="_blank" rel="noopener" class="cal-drop-item">📅 Google Calendar</a>
+          <button class="cal-drop-item" onclick="downloadIcs()">🍎 Apple / .ics</button>
+        `;
+        const btn = document.querySelector('[onclick="addToCalendar()"]');
+        btn.parentNode.insertBefore(menu, btn.nextSibling);
+
+        setTimeout(() => {
+          document.addEventListener('click', function handler(e) {
+            if (!menu.contains(e.target) && e.target !== btn) {
+              menu.remove();
+              document.removeEventListener('click', handler);
+            }
+          });
+        }, 0);
+      }
+
+      function downloadIcs() {
+        if (!currentEv) return;
+        const d = new Date(currentEv.date);
+        const pad = n => String(n).padStart(2, '0');
+        const { dtStart, dtEnd, hasTime } = buildIcsLines(currentEv);
         const lines = [
           'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pixipi//Event//EN',
           'BEGIN:VEVENT',
@@ -441,6 +487,7 @@
         const a = document.createElement('a');
         a.href = url; a.download = `${currentEv.title.replace(/[^a-z0-9]/gi, '_')}.ics`;
         a.click(); URL.revokeObjectURL(url);
+        document.getElementById('calDropdown')?.remove();
       }
 
       function parseJwt(t) {
@@ -849,5 +896,6 @@
       updateNavLoginState();
       loadEvent();
     </script>
+    <script src="nav.js"></script>
   </body>
 </html>
