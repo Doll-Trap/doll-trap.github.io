@@ -871,8 +871,11 @@ function editEvent(id) {
 
       if (event.date) {
         const dateObj = new Date(event.date);
-        document.getElementById('eventDate').value = dateObj.toISOString().slice(0, 10);
-        document.getElementById('eventTime').value = dateObj.toISOString().slice(11, 16);
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('eventDate').value =
+          `${dateObj.getFullYear()}-${pad(dateObj.getMonth()+1)}-${pad(dateObj.getDate())}`;
+        document.getElementById('eventTime').value =
+          `${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
       } else {
         document.getElementById('eventDate').value = '';
         document.getElementById('eventTime').value = '';
