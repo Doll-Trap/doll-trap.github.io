@@ -12,13 +12,17 @@
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: rgba(30, 20, 50, 0.72);
-        backdrop-filter: blur(6px);
+        background: rgba(10, 5, 25, 0.88);
         align-items: center;
         justify-content: center;
       }
 
       .vw-window {
+        display: block;
+        position: static;
+        inset: auto;
+        padding: 0;
+        z-index: auto;
         width: min(700px, 95vw);
         background: #d0c0e8;
         border: 3px solid #8a7aaa;
@@ -88,18 +92,20 @@
       .vw-close { color: #8a1040; }
 
       .vw-screen {
+        position: relative;
+        width: calc(100% - 16px);
         background: #2a1e42;
-        aspect-ratio: 16 / 9;
         border: 3px solid #4a3878;
         border-top-color: #1a1030;
         border-left-color: #1a1030;
         margin: 8px;
+        overflow: hidden;
       }
 
       .vw-screen iframe {
-        width: 100%;
-        height: 100%;
         display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
         border: none;
       }
 
@@ -229,7 +235,7 @@
           </div>
         </div>
         <div class="vw-screen">
-          <iframe id="videoPlayerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          <iframe id="videoPlayerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <div class="vw-info">
           <span id="videoPlayerTitle" class="vw-video-title"></span>
@@ -350,7 +356,7 @@
             return `
               <div class="vw-card" onclick="openVideoModal('${safeEmbed}', '${safeTitle}')">
                 <div class="vw-bar">
-                  <span class="vw-title">Pixipi</span>
+                  <span class="vw-title">${v.title}</span>
                   <div class="vw-btns">
                     <button class="vw-btn">□</button>
                     <button class="vw-btn">—</button>
@@ -363,7 +369,6 @@
                 </div>
                 <div class="vw-info">
                   ${eventBadge}
-                  <span class="vw-video-title">${v.title}</span>
                 </div>
               </div>
             `;
@@ -371,7 +376,7 @@
             return `
               <a class="vw-card" href="${v.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
                 <div class="vw-bar">
-                  <span class="vw-title">Pixipi</span>
+                  <span class="vw-title">${v.title}</span>
                   <div class="vw-btns">
                     <button class="vw-btn">□</button>
                     <button class="vw-btn">—</button>
