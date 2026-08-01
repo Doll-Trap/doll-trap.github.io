@@ -1075,12 +1075,18 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   margin: 0 0 20px;
 }
 
-.gallery-grid { columns: 3 220px; column-gap: 8px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: 10px;
+  gap: 6px;
+}
 
 .gallery-folder-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: 10px;
+  gap: 6px;
 }
 
 /* Event detail banner inside album view */
@@ -1143,8 +1149,6 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 .album-event-link:hover { background: var(--lav-4); color: #fff; }
 
 .gallery-item {
-  break-inside: avoid;
-  margin-bottom: 10px;
   border-top:    2px solid var(--w-light);
   border-left:   2px solid var(--w-light);
   border-right:  2px solid var(--w-dark);
@@ -1156,7 +1160,7 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 }
 
 .gallery-item:hover { filter: brightness(1.05); }
-.gallery-item img { width: 100%; display: block; }
+.gallery-item img { width: 100%; height: auto; display: block; }
 
 .gallery-lightbox {
   position: fixed;

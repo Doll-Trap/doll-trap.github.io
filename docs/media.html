@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media - Pixipi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      /* ── Media tabs ── */
+      .media-tabs-bar {
+        display: flex;
+        gap: 0;
+        margin-bottom: 24px;
+        border-bottom: 2px solid var(--w-dark);
+      }
+      .media-tab-btn {
+        font-family: var(--pixel);
+        font-size: 10px;
+        padding: 10px 22px;
+        background: var(--lav-3);
+        border: 2px solid var(--w-dark);
+        border-bottom: none;
+        color: var(--text);
+        cursor: pointer;
+        position: relative;
+        bottom: -2px;
+        transition: background 0.1s;
+      }
+      .media-tab-btn.active {
+        background: var(--lav-1);
+        border-color: var(--w-dark);
+        border-bottom: 2px solid var(--lav-1);
+        color: var(--text);
+        z-index: 1;
+      }
+      .media-tab-pane { display: none; }
+      .media-tab-pane.active { display: block; }
+
+      /* ── Video player modal ── */
+      #videoPlayerModal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(10, 5, 25, 0.88);
+        align-items: center;
+        justify-content: center;
+      }
+      .vw-window {
+        display: block;
+        position: static;
+        inset: auto;
+        padding: 0;
+        z-index: auto;
+        width: min(700px, 95vw);
+        background: #d0c0e8;
+        border: 3px solid #8a7aaa;
+        border-radius: 4px;
+        box-shadow:
+          inset 2px 2px 0 rgba(255,255,255,0.55),
+          inset -2px -2px 0 rgba(0,0,0,0.18),
+          6px 6px 0 #5a4878,
+          10px 10px 0 rgba(90,72,120,0.25);
+        animation: vwPop 0.15s ease;
+      }
+      @keyframes vwPop {
+        from { transform: scale(0.92); opacity: 0; }
+        to   { transform: scale(1);    opacity: 1; }
+      }
+      .vw-bar {
+        background: linear-gradient(90deg, #6a4e9a, #8a6aba);
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #4a3878;
+        cursor: default;
+      }
+      .vw-title {
+        color: white;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+      }
+      .vw-btns { display: flex; gap: 4px; }
+      .vw-btn {
+        width: 26px; height: 22px;
+        background: #c8b0e0;
+        border: 2px solid #7a6aaa;
+        border-top-color: rgba(255,255,255,0.7);
+        border-left-color: rgba(255,255,255,0.7);
+        color: #3a2860; font-size: 12px; font-weight: 700;
+        cursor: pointer; display: flex; align-items: center;
+        justify-content: center; padding: 0; line-height: 1; font-family: monospace;
+      }
+      .vw-btn:active {
+        border-top-color: rgba(0,0,0,0.3); border-left-color: rgba(0,0,0,0.3);
+        border-bottom-color: rgba(255,255,255,0.5); border-right-color: rgba(255,255,255,0.5);
+      }
+      .vw-close { color: #8a1040; }
+      .vw-screen {
+        position: relative;
+        width: calc(100% - 16px);
+        background: #2a1e42;
+        border: 3px solid #4a3878;
+        border-top-color: #1a1030; border-left-color: #1a1030;
+        margin: 8px; overflow: hidden;
+      }
+      .vw-screen iframe {
+        display: block; width: 100%; aspect-ratio: 16 / 9; border: none;
+      }
+      .vw-info { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+      .vw-video-title { font-family: 'Press Start 2P', monospace; font-size: 9px; color: #4a3070; line-height: 1.6; }
+
+      /* ── Video cards ── */
+      .vw-card {
+        background: #d0c0e8;
+        border: 3px solid #8a7aaa; border-radius: 4px;
+        box-shadow: inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(0,0,0,0.18),
+          6px 6px 0 #5a4878, 10px 10px 0 rgba(90,72,120,0.25);
+        cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .vw-card:hover {
+        transform: translateY(-3px) scale(1.01);
+        box-shadow: inset 2px 2px 0 rgba(255,255,255,0.55), inset -2px -2px 0 rgba(0,0,0,0.18),
+          8px 8px 0 #5a4878, 14px 14px 0 rgba(90,72,120,0.22);
+      }
+      .vw-preview { position: relative; overflow: hidden; }
+      .vw-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+      .vw-card:hover .vw-thumb-img { transform: scale(1.05); }
+      .vw-thumb-placeholder {
+        width: 100%; height: 100%; display: flex; align-items: center;
+        justify-content: center; font-size: 2.5rem; background: #1a1030;
+      }
+      .vw-play-overlay {
+        position: absolute; inset: 0; display: flex; align-items: center;
+        justify-content: center; font-size: 2.8rem; color: white;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+        opacity: 0; transition: opacity 0.2s, background 0.2s; background: rgba(0,0,0,0);
+      }
+      .vw-card:hover .vw-play-overlay { opacity: 1; background: rgba(30,10,60,0.38); }
+      #videosGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+        gap: 28px; justify-content: center;
+      }
+      @media (max-width: 600px) {
+        #videosGrid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="members.html">Members</a>
+      <a href="calendar.html">Events</a>
+      <a href="media.html" class="nav-active">Media</a>
+      <a href="contact.html">Contact</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+    </nav>
+
+    <!-- Video Player Modal -->
+    <div id="videoPlayerModal">
+      <div class="vw-window">
+        <div class="vw-bar">
+          <span class="vw-title">Pixipi</span>
+          <div class="vw-btns">
+            <button class="vw-btn">□</button>
+            <button class="vw-btn">—</button>
+            <button class="vw-btn vw-close" onclick="closeVideoModal()">✕</button>
+          </div>
+        </div>
+        <div class="vw-screen">
+          <iframe id="videoPlayerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="vw-info">
+          <span id="videoPlayerTitle" class="vw-video-title"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+      <button id="modalPrevBtn" class="image-modal-nav image-modal-prev" type="button" aria-label="Previous image">‹</button>
+      <div class="modal-win98-window" onclick="event.stopPropagation()">
+        <div class="modal-win98-titlebar">
+          <span class="modal-win98-icon">🖼</span>
+          <span class="modal-win98-title">Photo Viewer</span>
+          <div class="modal-win98-btns">
+            <div class="modal-win98-btn close">✕</div>
+          </div>
+        </div>
+        <div class="modal-win98-body">
+          <img id="modalImage" src="" alt="Zoomed Image">
+        </div>
+        <div class="modal-win98-statusbar">
+          <span id="modalCounter"></span>
+        </div>
+      </div>
+      <button id="modalNextBtn" class="image-modal-nav image-modal-next" type="button" aria-label="Next image">›</button>
+    </div>
+
+    <!-- Main container -->
+    <div class="gallery-container">
+      <h1>Media</h1>
+
+      <!-- Tab buttons -->
+      <div class="media-tabs-bar">
+        <button class="media-tab-btn active" onclick="switchTab('photos')">📸 Photos</button>
+        <button class="media-tab-btn" onclick="switchTab('videos')">🎬 Videos</button>
+      </div>
+
+      <!-- ── Photos Tab ── -->
+      <div id="photosTab" class="media-tab-pane active">
+        <div class="filter-section">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <label style="color:#777;width:100%;font-size:14px;">Filter by Member:</label>
+            <button class="filter-btn active" onclick="filterByMember('')">All Members</button>
+            <button class="filter-btn" onclick="filterByMember('Buzzly')">Buzzly</button>
+            <button class="filter-btn" onclick="filterByMember('Kokona')">Kokona</button>
+            <button class="filter-btn" onclick="filterByMember('Shani')">Shani</button>
+            <button class="filter-btn" onclick="filterByMember('Group')">Group</button>
+          </div>
+        </div>
+
+        <div id="folderContainer" class="gallery-folder-grid"></div>
+
+        <div id="albumView" style="display:none;margin-top:16px;">
+          <div class="album-header-panel">
+            <div class="album-header-titlebar">
+              <span class="album-header-icon">🖼</span>
+              <span id="albumTitle" class="album-header-title"></span>
+              <button id="backToFoldersBtn" class="album-header-back">← Albums</button>
+            </div>
+            <div class="album-header-body" id="eventDetailBanner" style="display:none;">
+              <div id="eventDetailPosterWrap" class="album-header-poster">
+                <img id="eventDetailPoster" src="" alt="Event Poster">
+              </div>
+              <div class="album-header-info">
+                <div id="eventDetailDate" class="album-header-row" style="display:none;"></div>
+                <div id="eventDetailLocation" class="album-header-row" style="display:none;"></div>
+                <div id="eventDetailDesc" class="album-header-row album-header-desc" style="display:none;"></div>
+                <div id="eventDetailVideos" class="event-video-links" style="display:none;"></div>
+              </div>
+            </div>
+            <div class="album-header-footer">
+              <span id="albumMeta" class="album-header-meta"></span>
+            </div>
+          </div>
+          <div id="albumGrid" class="gallery-grid"></div>
+        </div>
+      </div>
+
+      <!-- ── Videos Tab ── -->
+      <div id="videosTab" class="media-tab-pane">
+        <div class="video-filter-bar" id="videoFilterBar">
+          <button class="filter-btn active" onclick="filterVideosByEvent('all', this)">All Videos</button>
+        </div>
+        <div id="videosGrid" class="videos-grid">
+          <div class="videos-loading">Loading videos…</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Follow Pixipi on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>·</span>
+      <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
+      <span>·</span>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </footer>
+
+    <script>
+      const API_URL = 'https://api.cocolee-k2.workers.dev/api';
+      const API_ORIGIN = API_URL.replace('/api', '');
+      let memberToken = localStorage.getItem('memberToken');
+      let savedPhotoIds = new Set();
+
+      // ── Auth ──
+      function parseJwt(token) {
+        try { return JSON.parse(atob(token.split('.')[1])); } catch { return null; }
+      }
+      function updateNavLoginState() {
+        const btn = document.getElementById('loginNavBtn');
+        if (!btn) return;
+        const adminTok = localStorage.getItem('authToken');
+        const memberTok = localStorage.getItem('memberToken');
+        if (adminTok) {
+          const p = parseJwt(adminTok);
+          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.href = 'admin.html';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
+        } else if (memberTok) {
+          const p = parseJwt(memberTok);
+          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.href = 'portal.html';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
+        } else {
+          btn.textContent = '🔑 Log In';
+          btn.href = 'portal.html';
+          btn.style.background = '';
+        }
+      }
+
+      // ── Tab switching ──
+      function switchTab(tab) {
+        document.querySelectorAll('.media-tab-btn').forEach((b, i) => {
+          b.classList.toggle('active', (i === 0 && tab === 'photos') || (i === 1 && tab === 'videos'));
+        });
+        document.getElementById('photosTab').classList.toggle('active', tab === 'photos');
+        document.getElementById('videosTab').classList.toggle('active', tab === 'videos');
+        history.replaceState(null, '', '#' + tab);
+        if (tab === 'videos') {
+          if (videosLoaded) renderVideos(allVideoData);
+          else loadVideos();
+        }
+      }
+
+      // ── Helpers ──
+      function resolvePhotoUrl(photo) {
+        return photo.photo_url.startsWith('http') ? photo.photo_url : `${API_ORIGIN}${photo.photo_url}`;
+      }
+      function thumbUrl(url, width = 600) {
+        if (!url || !url.includes('/storage/v1/object/public/')) return url;
+        return url.replace('/storage/v1/object/public/', '/storage/v1/render/image/public/') + `?width=${width}&quality=75`;
+      }
+      function imgWithFallback(thumb, original, alt = '', extra = '') {
+        return `<img src="${thumb}" alt="${alt}" ${extra} onerror="this.onerror=null;this.src='${original}'" loading="lazy">`;
+      }
+      function getYouTubeId(url) {
+        const m = url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        return m ? m[1] : null;
+      }
+      function getVideoThumbnail(v) {
+        if (v.thumbnail_url) return v.thumbnail_url;
+        const ytId = getYouTubeId(v.url);
+        return ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : null;
+      }
+      function getEmbedUrl(url) {
+        if (!url) return null;
+        const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+        if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
+        const bvMatch = url.match(/bilibili\.com\/video\/(BV[A-Za-z0-9]+)/i);
+        if (bvMatch) return `https://player.bilibili.com/player.html?bvid=${bvMatch[1]}&autoplay=1&high_quality=1`;
+        const avMatch = url.match(/bilibili\.com\/video\/av(\d+)/i);
+        if (avMatch) return `https://player.bilibili.com/player.html?aid=${avMatch[1]}&autoplay=1&high_quality=1`;
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
+        return null;
+      }
+      function getEventKind(event) { return event.kind || (event.date ? 'event' : 'album'); }
+      function getCollectionTypeLabel(event) { return getEventKind(event) === 'album' ? 'Album' : 'Event'; }
+
+      // ── Gallery data ──
+      let allPhotos = [], allEvents = [], allVideoData = [], currentMemberFilter = '';
+
+      function getAlbumCover(event, photos) {
+        if (event.cover_photo_id) {
+          const cover = photos.find(p => p.id === event.cover_photo_id);
+          if (cover) return resolvePhotoUrl(cover);
+        }
+        if (photos.length > 0) return resolvePhotoUrl(photos[0]);
+        if (event.image_url) return event.image_url.startsWith('http') ? event.image_url : `${API_ORIGIN}${event.image_url}`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="800" height="600" fill="url(#bg)"/><text x="400" y="300" text-anchor="middle" fill="white" font-family="Arial" font-size="38" font-weight="bold">${event.title || 'Album'}</text></svg>`
+        )}`;
+      }
+
+      // ── Masonry ──
+      function applyMasonry(gridEl) {
+        if (!gridEl) return;
+        const rowHeight = 10, gap = 6;
+        gridEl.querySelectorAll('.gallery-item, .gallery-folder-item').forEach(item => {
+          const img = item.querySelector('img');
+          const isLandscape = img && img.naturalWidth > img.naturalHeight;
+          item.style.gridColumnEnd = isLandscape ? 'span 2' : '';
+          item.style.gridRowEnd = 'auto';
+          const h = img?.offsetHeight || 0;
+          const span = Math.ceil((h + gap) / (rowHeight + gap));
+          item.style.gridRowEnd = `span ${Math.max(1, span)}`;
+        });
+      }
+      function applyFolderMasonry() { applyMasonry(document.getElementById('folderContainer')); }
+      function applyAlbumLayout()   { applyMasonry(document.getElementById('albumGrid')); }
+      window.addEventListener('resize', () => { applyFolderMasonry(); applyAlbumLayout(); });
+
+      // ── Gallery rendering ──
+      function filterByMember(member) {
+        currentMemberFilter = member;
+        document.querySelectorAll('#photosTab .filter-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        renderFolderCards();
+      }
+
+      function renderFolderCards() {
+        const folderContainer = document.getElementById('folderContainer');
+        const albumView = document.getElementById('albumView');
+        albumView.style.display = 'none';
+        folderContainer.style.display = '';
+
+        const filteredPhotos = currentMemberFilter
+          ? allPhotos.filter(p => p.member_tag === currentMemberFilter)
+          : allPhotos;
+
+        const collections = allEvents.map(ev => {
+          const photos = filteredPhotos.filter(p => String(p.event_id) === String(ev.id));
+          if (!photos.length) return null;
+          return {
+            key: `event-${ev.id}`,
+            title: ev.title,
+            count: photos.length,
+            cover: getAlbumCover(ev, photos)
+          };
+        }).filter(Boolean);
+
+        const unassigned = filteredPhotos.filter(p => !p.event_id);
+        if (unassigned.length) collections.push({
+          key: 'unassigned', title: 'Other Photos', count: unassigned.length,
+          cover: resolvePhotoUrl(unassigned[0])
+        });
+
+        if (!collections.length) {
+          folderContainer.innerHTML = '<p style="color:#999;grid-column:1/-1;text-align:center;">No albums yet</p>';
+          return;
+        }
+
+        folderContainer.innerHTML = collections.map(folder => `
+          <div class="gallery-item gallery-folder-item" style="cursor:pointer;" onclick="openAlbum('${folder.key}')">
+            ${imgWithFallback(thumbUrl(folder.cover, 400), folder.cover, folder.title, `title="${folder.title}"`)}
+            <p class="photo-member">${folder.title}</p>
+          </div>
+        `).join('');
+
+        folderContainer.querySelectorAll('img').forEach(img => {
+          const onLoad = () => applyFolderMasonry();
+          if (img.complete && img.naturalHeight) onLoad();
+          else img.addEventListener('load', onLoad, { once: true });
+        });
+      }
+
+      function openAlbum(key) {
+        const folderContainer = document.getElementById('folderContainer');
+        const albumView = document.getElementById('albumView');
+        const albumGrid = document.getElementById('albumGrid');
+        const eventDetailBanner = document.getElementById('eventDetailBanner');
+        const posterWrap = document.getElementById('eventDetailPosterWrap');
+        const posterImg = document.getElementById('eventDetailPoster');
+        const dateEl = document.getElementById('eventDetailDate');
+        const locationEl = document.getElementById('eventDetailLocation');
+        const descEl = document.getElementById('eventDetailDesc');
+
+        const filteredPhotos = currentMemberFilter
+          ? allPhotos.filter(p => p.member_tag === currentMemberFilter)
+          : allPhotos;
+
+        let title = '', meta = '', photos = [];
+
+        if (key.startsWith('event-')) {
+          const eventId = key.replace('event-', '');
+          const eventObj = allEvents.find(e => String(e.id) === eventId);
+          photos = filteredPhotos.filter(p => String(p.event_id) === eventId);
+          title = eventObj?.title || 'Album';
+          meta = `${photos.length} photo${photos.length !== 1 ? 's' : ''}`;
+
+          if (eventObj) {
+            if (eventObj.date) {
+              const d = new Date(eventObj.date);
+              const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+              const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+              const endStr = eventObj.end_time ? ` – ${eventObj.end_time.slice(0,5)}` : '';
+              dateEl.innerHTML = `📅 <strong>${dateStr}</strong> · ${timeStr}${endStr}`;
+              dateEl.style.display = 'block';
+            } else { dateEl.style.display = 'none'; }
+
+            if (eventObj.location) {
+              locationEl.innerHTML = `📍 ${eventObj.location}`;
+              locationEl.style.display = 'block';
+            } else { locationEl.style.display = 'none'; }
+
+            if (eventObj.description) {
+              descEl.innerHTML = eventObj.description;
+              descEl.style.display = 'block';
+            } else { descEl.style.display = 'none'; }
+
+            if (eventObj.image_url) {
+              const posterUrl = eventObj.image_url.startsWith('http') ? eventObj.image_url : `${API_ORIGIN}${eventObj.image_url}`;
+              posterImg.src = posterUrl;
+              posterWrap.style.display = 'block';
+            } else { posterWrap.style.display = 'none'; }
+
+            const videosEl = document.getElementById('eventDetailVideos');
+            const relatedVideos = allVideoData.filter(v => String(v.event_id) === String(eventObj.id));
+            if (relatedVideos.length > 0) {
+              videosEl.style.display = 'flex';
+              videosEl.innerHTML = `<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5b5f7a;">🎬 Videos</p>` +
+                relatedVideos.map(v => {
+                  const thumb = getVideoThumbnail(v);
+                  const thumbHtml = thumb
+                    ? `<img src="${thumb}" alt="${v.title}" class="event-video-link-thumb">`
+                    : `<div class="event-video-link-icon">🎬</div>`;
+                  return `<a class="event-video-link-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
+                    ${thumbHtml}
+                    <span class="event-video-link-title">${v.title}</span>
+                    <span class="event-video-link-arrow">↗</span>
+                  </a>`;
+                }).join('');
+            } else { videosEl.style.display = 'none'; }
+
+            const hasDetails = eventObj.date || eventObj.location || eventObj.description || eventObj.image_url || relatedVideos.length > 0;
+            eventDetailBanner.style.display = hasDetails ? 'flex' : 'none';
+          } else { eventDetailBanner.style.display = 'none'; }
+        } else if (key === 'unassigned') {
+          photos = filteredPhotos.filter(p => !p.event_id);
+          title = 'Other Photos';
+          meta = `Collection · ${photos.length} photos`;
+          eventDetailBanner.style.display = 'none';
+        }
+
+        document.getElementById('albumTitle').textContent = title;
+        const existingLink = document.getElementById('albumEventLink');
+        if (existingLink) existingLink.remove();
+        const footer = document.querySelector('.album-header-footer');
+        if (key.startsWith('event-')) {
+          const eventId = key.replace('event-', '');
+          const eventObj = allEvents.find(e => String(e.id) === eventId);
+          if (eventObj && (eventObj.kind || 'event') === 'event' && footer) {
+            const link = document.createElement('a');
+            link.id = 'albumEventLink';
+            link.href = `event.html?id=${eventId}`;
+            link.textContent = 'View Event Details →';
+            link.className = 'album-event-link';
+            footer.prepend(link);
+          }
+        }
+        document.getElementById('albumMeta').textContent = meta;
+        currentModalPhotos = photos.map(p => resolvePhotoUrl(p));
+        currentModalIndex = 0;
+
+        albumGrid.innerHTML = photos.map((photo, index) => {
+          const url = resolvePhotoUrl(photo);
+          const isSaved = savedPhotoIds.has(photo.id);
+          return `
+            <div class="gallery-item">
+              ${imgWithFallback(thumbUrl(url), url, photo.caption || 'Photo', `title="${photo.caption || ''}" onclick="openImageModal(${index})"`)}
+              <button class="photo-heart-btn${isSaved ? ' saved' : ''}" data-photo-id="${photo.id}" onclick="toggleSavePhoto(${photo.id}, event)">${isSaved ? '♥' : '♡'}</button>
+            </div>
+          `;
+        }).join('');
+
+        folderContainer.style.display = 'none';
+        albumView.style.display = 'block';
+        setupImageModal();
+
+        albumGrid.querySelectorAll('img').forEach(img => {
+          const onLoad = () => applyAlbumLayout();
+          if (img.complete && img.naturalHeight) onLoad();
+          else img.addEventListener('load', onLoad, { once: true });
+        });
+
+        const photoIds = photos.map(p => p.id);
+        loadMemberPhotoStatus(photoIds);
+      }
+
+      document.getElementById('backToFoldersBtn').addEventListener('click', () => {
+        document.getElementById('albumView').style.display = 'none';
+        document.getElementById('folderContainer').style.display = 'grid';
+      });
+
+      // ── Image modal ──
+      let currentModalPhotos = [], currentModalIndex = 0;
+
+      function showModalPhoto(index) {
+        if (!currentModalPhotos.length) return;
+        currentModalIndex = (index + currentModalPhotos.length) % currentModalPhotos.length;
+        document.getElementById('modalImage').src = currentModalPhotos[currentModalIndex];
+        const counter = document.getElementById('modalCounter');
+        if (counter) counter.textContent = `${currentModalIndex + 1} / ${currentModalPhotos.length}`;
+        document.getElementById('imageModal').style.display = 'flex';
+      }
+      function openImageModal(index) { showModalPhoto(index); }
+      function closeImageModal() { document.getElementById('imageModal').style.display = 'none'; }
+
+      function setupImageModal() {
+        const modal = document.getElementById('imageModal');
+        if (modal.dataset.initialized === 'true') return;
+        modal.dataset.initialized = 'true';
+        document.querySelector('.close').addEventListener('click', closeImageModal);
+        document.getElementById('modalPrevBtn').addEventListener('click', e => { e.stopPropagation(); showModalPhoto(currentModalIndex - 1); });
+        document.getElementById('modalNextBtn').addEventListener('click', e => { e.stopPropagation(); showModalPhoto(currentModalIndex + 1); });
+        modal.addEventListener('click', e => { if (e.target === modal) closeImageModal(); });
+        document.addEventListener('keydown', e => {
+          if (modal.style.display !== 'flex') return;
+          if (e.key === 'Escape') closeImageModal();
+          else if (e.key === 'ArrowLeft') showModalPhoto(currentModalIndex - 1);
+          else if (e.key === 'ArrowRight') showModalPhoto(currentModalIndex + 1);
+        });
+      }
+
+      // ── Video modal ──
+      function openVideoModal(embedUrl, title) {
+        document.getElementById('videoPlayerFrame').src = embedUrl;
+        document.getElementById('videoPlayerTitle').textContent = title || '';
+        document.getElementById('videoPlayerModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+      function closeVideoModal() {
+        document.getElementById('videoPlayerModal').style.display = 'none';
+        document.getElementById('videoPlayerFrame').src = '';
+        document.body.style.overflow = '';
+      }
+      document.getElementById('videoPlayerModal').addEventListener('click', function(e) {
+        if (e.target === this) closeVideoModal();
+      });
+
+      // ── Videos rendering ──
+      let videosLoaded = false;
+      let currentEventFilter = 'all';
+
+      function renderVideos(videos) {
+        const grid = document.getElementById('videosGrid');
+        if (!videos.length) {
+          grid.innerHTML = '<div class="videos-empty">No videos yet. Check back soon! 🎬</div>';
+          return;
+        }
+        grid.innerHTML = videos.map(v => {
+          const embedUrl = getEmbedUrl(v.url);
+          const thumb = getVideoThumbnail(v);
+          const thumbHtml = thumb
+            ? `<img src="${thumb}" alt="${v.title}" class="vw-thumb-img" loading="lazy">`
+            : `<div class="vw-thumb-placeholder">🎬</div>`;
+          const eventBadge = v.event_title ? `<span class="video-event-badge">📅 ${v.event_title}</span>` : '';
+          if (embedUrl) {
+            const safeTitle = v.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const safeEmbed = embedUrl.replace(/'/g, '%27');
+            return `
+              <div class="vw-card" onclick="openVideoModal('${safeEmbed}', '${safeTitle}')">
+                <div class="vw-bar"><span class="vw-title">${v.title}</span>
+                  <div class="vw-btns"><button class="vw-btn">□</button><button class="vw-btn">—</button><button class="vw-btn vw-close">✕</button></div>
+                </div>
+                <div class="vw-screen vw-preview">${thumbHtml}<div class="vw-play-overlay">▶</div></div>
+                <div class="vw-info">${eventBadge}</div>
+              </div>`;
+          } else {
+            return `
+              <a class="vw-card" href="${v.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
+                <div class="vw-bar"><span class="vw-title">${v.title}</span>
+                  <div class="vw-btns"><button class="vw-btn">□</button><button class="vw-btn">—</button><button class="vw-btn vw-close">✕</button></div>
+                </div>
+                <div class="vw-screen vw-preview">${thumbHtml}<div class="vw-play-overlay">↗</div></div>
+                <div class="vw-info">${eventBadge}<span class="vw-video-title">${v.title}</span></div>
+              </a>`;
+          }
+        }).join('');
+      }
+
+      function filterVideosByEvent(eventId, btn) {
+        currentEventFilter = eventId;
+        document.querySelectorAll('.video-filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        const filtered = eventId === 'all' ? allVideoData : allVideoData.filter(v => String(v.event_id) === String(eventId));
+        renderVideos(filtered);
+      }
+
+      function buildVideoFilterBar(videos) {
+        const bar = document.getElementById('videoFilterBar');
+        const seen = new Set();
+        const eventList = [];
+        videos.forEach(v => {
+          if (v.event_id && !seen.has(v.event_id)) { seen.add(v.event_id); eventList.push({ id: v.event_id, title: v.event_title }); }
+        });
+        if (eventList.length < 2) { bar.style.display = 'none'; return; }
+        bar.style.display = 'flex';
+        bar.innerHTML = `<button class="filter-btn active" onclick="filterVideosByEvent('all', this)">All Videos</button>`;
+        eventList.forEach(ev => {
+          bar.innerHTML += `<button class="filter-btn" onclick="filterVideosByEvent('${ev.id}', this)">📅 ${ev.title}</button>`;
+        });
+      }
+
+      async function loadVideos() {
+        try {
+          const res = await fetch(`${API_URL}/videos`);
+          if (!res.ok) throw new Error('Failed');
+          allVideoData = await res.json();
+          buildVideoFilterBar(allVideoData);
+          renderVideos(allVideoData);
+          videosLoaded = true;
+        } catch {
+          document.getElementById('videosGrid').innerHTML = '<div class="videos-empty">Couldn\'t load videos. Please try again later.</div>';
+        }
+      }
+
+      // ── Load all data ──
+      async function init() {
+        updateNavLoginState();
+        const [photosRes, eventsRes, videosRes] = await Promise.all([
+          fetch(`${API_URL}/photos`),
+          fetch(`${API_URL}/events`),
+          fetch(`${API_URL}/videos`),
+        ]);
+        allPhotos = await photosRes.json();
+        allEvents = await eventsRes.json();
+        if (videosRes.ok) { allVideoData = await videosRes.json(); videosLoaded = true; }
+        renderFolderCards();
+        setupImageModal();
+        buildVideoFilterBar(allVideoData);
+        if (document.getElementById('videosTab').classList.contains('active')) renderVideos(allVideoData);
+
+        const hash = location.hash.replace('#', '');
+        if (hash === 'videos') switchTab('videos');
+        else if (hash.startsWith('event-') || hash === 'unassigned') openAlbum(hash);
+      }
+
+      // ── Member saves ──
+      async function loadMemberPhotoStatus(photoIds) {
+        if (!memberToken || !photoIds.length) return;
+        try {
+          const res = await fetch(`${API_URL}/members/my-status`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${memberToken}` },
+            body: JSON.stringify({ event_ids: [], photo_ids: photoIds })
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          savedPhotoIds = new Set((data.saved_photos || []).map(Number));
+          document.querySelectorAll('.photo-heart-btn').forEach(btn => {
+            const pid = Number(btn.dataset.photoId);
+            btn.textContent = savedPhotoIds.has(pid) ? '♥' : '♡';
+            btn.classList.toggle('saved', savedPhotoIds.has(pid));
+          });
+        } catch (_) {}
+      }
+
+      function showLoginToast() {
+        let t = document.getElementById('loginToast');
+        if (!t) {
+          t = document.createElement('div'); t.id = 'loginToast'; t.className = 'login-toast';
+          t.innerHTML = '<span>Sign in to save photos</span><a href="portal.html">Log In →</a>';
+          document.body.appendChild(t);
+        }
+        t.classList.add('show');
+        clearTimeout(t._hide);
+        t._hide = setTimeout(() => t.classList.remove('show'), 3000);
+      }
+
+      async function toggleSavePhoto(photoId, e) {
+        e.stopPropagation();
+        if (!memberToken) { showLoginToast(); return; }
+        const isSaved = savedPhotoIds.has(photoId);
+        try {
+          const res = await fetch(`${API_URL}/members/saves/photos/${photoId}`, {
+            method: isSaved ? 'DELETE' : 'POST',
+            headers: { 'Authorization': `Bearer ${memberToken}` }
+          });
+          if (!res.ok) return;
+          if (isSaved) savedPhotoIds.delete(photoId); else savedPhotoIds.add(photoId);
+          const btn = document.querySelector(`.photo-heart-btn[data-photo-id="${photoId}"]`);
+          if (btn) { btn.textContent = savedPhotoIds.has(photoId) ? '♥' : '♡'; btn.classList.toggle('saved', savedPhotoIds.has(photoId)); }
+        } catch (err) { console.error(err); }
+      }
+
+      init();
+    </script>
+    <script src="nav.js"></script>
+  </body>
+</html>

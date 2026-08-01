@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - Pixipi</title>
+    <script>location.replace('media.html#photos' + (location.hash || ''));</script>
     <link rel="stylesheet" href="style.css">
   </head>
 
@@ -13,8 +14,7 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
       <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
@@ -171,6 +171,11 @@
       }
 
       function getAlbumCover(event, photos) {
+        if (event.cover_photo_id) {
+          const cover = photos.find(p => p.id === event.cover_photo_id);
+          if (cover) return resolvePhotoUrl(cover);
+        }
+
         if (photos.length > 0) {
           return resolvePhotoUrl(photos[0]);
         }
@@ -339,6 +344,13 @@
             <p class="photo-member">${folder.title}</p>
           </div>
         `).join('');
+
+        // justified layout: apply only after each image has real dimensions
+        folderContainer.querySelectorAll('img').forEach(img => {
+          const onLoad = () => applyFolderMasonry();
+          if (img.complete && img.naturalHeight) onLoad();
+          else img.addEventListener('load', onLoad, { once: true });
+        });
       }
 
       function openAlbum(key) {
@@ -478,14 +490,48 @@
         folderContainer.style.display = 'none';
         albumView.style.display = 'block';
         setupImageModal();
+
+        // masonry: apply only after each image has real dimensions
+        albumGrid.querySelectorAll('img').forEach(img => {
+          const onLoad = () => applyAlbumLayout();
+          if (img.complete && img.naturalHeight) onLoad();
+          else img.addEventListener('load', onLoad, { once: true });
+        });
+
         // Load member saved photo statuses
         const photoIds = photos.map(p => p.id);
         loadMemberPhotoStatus(photoIds);
       }
 
+      function applyMasonry(gridEl) {
+        if (!gridEl) return;
+        const rowHeight = 10, gap = 6;
+        gridEl.querySelectorAll('.gallery-item, .gallery-folder-item').forEach(item => {
+          const img = item.querySelector('img');
+          const isLandscape = img && img.naturalWidth > img.naturalHeight;
+          item.style.gridColumnEnd = isLandscape ? 'span 2' : '';
+          item.style.gridRowEnd = 'auto';
+          const h = img?.offsetHeight || 0;
+          const span = Math.ceil((h + gap) / (rowHeight + gap));
+          item.style.gridRowEnd = `span ${Math.max(1, span)}`;
+        });
+      }
+
+      function applyFolderMasonry() { applyMasonry(document.getElementById('folderContainer')); }
+      function applyAlbumLayout()   { applyMasonry(document.getElementById('albumGrid')); }
+
+      window.addEventListener('resize', () => {
+        applyFolderMasonry();
+        applyAlbumLayout();
+      });
+
+      window.addEventListener('resize', applyMasonry);
+
       document.getElementById('backToFoldersBtn').addEventListener('click', () => {
         document.getElementById('albumView').style.display = 'none';
-        document.getElementById('folderContainer').style.display = 'grid';
+        const fc = document.getElementById('folderContainer');
+        fc.style.display = '';
+        requestAnimationFrame(applyMasonry);
       });
 
       async function loadGallery() {

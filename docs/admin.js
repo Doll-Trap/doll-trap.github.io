@@ -766,14 +766,25 @@ function displayPhotos(photos) {
   const eventMap = {};
   allEventsData.forEach(event => { eventMap[event.id] = event; });
 
+  // Determine if we're viewing a single event/album (for cover button)
+  const singleEventId = currentPhotoEventFilter.startsWith('event-')
+    ? currentPhotoEventFilter.replace('event-', '')
+    : null;
+  const singleEvent = singleEventId ? allEventsData.find(e => String(e.id) === singleEventId) : null;
+  const currentCoverId = singleEvent?.cover_photo_id ?? null;
+
   grid.innerHTML = photos.map(photo => {
     const photoUrl = photo.photo_url.startsWith('http')
       ? photo.photo_url
       : `${API_ORIGIN}${photo.photo_url}`;
     const isSelected = selectedPhotoIds.has(photo.id);
+    const isCover = singleEventId && photo.event_id === Number(singleEventId) && photo.id === currentCoverId;
+    const showCoverBtn = singleEventId && photo.event_id === Number(singleEventId);
     return `
-      <div class="photo-thumbnail${isSelected ? ' selected' : ''}" onclick="togglePhotoSelect(${photo.id}, this)">
+      <div class="photo-thumbnail${isSelected ? ' selected' : ''}${isCover ? ' is-cover' : ''}" onclick="togglePhotoSelect(${photo.id}, this)">
         <img src="${photoUrl}" alt="${photo.caption || 'Photo'}">
+        ${isCover ? '<div class="photo-cover-badge">⭐ Cover</div>' : ''}
+        ${showCoverBtn && !isCover ? `<button class="photo-thumbnail-cover" onclick="event.stopPropagation();setCoverPhoto(${singleEventId},${photo.id})" title="Set as album cover">⭐</button>` : ''}
         <button class="photo-thumbnail-edit" onclick="event.stopPropagation();openEditPhotoModal(${photo.id})">✎</button>
         <button class="photo-thumbnail-delete" onclick="event.stopPropagation();deletePhoto(${photo.id})">×</button>
         <div class="photo-thumbnail-info">
@@ -931,6 +942,27 @@ async function deleteEvent(id) {
     loadEvents();
   } catch (error) {
     alert('Error: ' + error.message);
+  }
+}
+
+async function setCoverPhoto(eventId, photoId) {
+  try {
+    const res = await fetch(`${API_URL}/events/${eventId}/cover`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify({ photo_id: photoId }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    // Update local data so UI reflects immediately
+    const ev = allEventsData.find(e => e.id === Number(eventId));
+    if (ev) ev.cover_photo_id = photoId;
+    const f = currentPhotoEventFilter;
+    const filtered = f === 'all' ? allPhotosData
+      : f === 'unassigned' ? allPhotosData.filter(p => !p.event_id)
+      : allPhotosData.filter(p => String(p.event_id) === f.replace('event-', ''));
+    displayPhotos(filtered);
+  } catch (err) {
+    alert('Failed to set cover: ' + err.message);
   }
 }
 

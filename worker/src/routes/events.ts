@@ -5,7 +5,7 @@ import type { HonoEnv } from '../types'
 
 export const eventsRouter = new Hono<HonoEnv>()
 
-const SELECT_FIELDS = 'id, title, description, date, end_time, location, image_url, poster_urls, event_category, event_category AS category, link, kind, created_by, created_at, updated_at'
+const SELECT_FIELDS = 'id, title, description, date, end_time, location, image_url, poster_urls, event_category, event_category AS category, link, kind, cover_photo_id, created_by, created_at, updated_at'
 
 // Upload event poster (admin only)
 eventsRouter.post('/upload-poster', authMiddleware, async (c) => {
@@ -84,6 +84,20 @@ eventsRouter.put('/:id', authMiddleware, async (c) => {
     const row = await dbFirst(c.env.DB,
       'UPDATE events SET title=?,description=?,date=?,end_time=?,location=?,image_url=?,poster_urls=?,event_category=?,link=?,kind=?,updated_at=CURRENT_TIMESTAMP WHERE id=? RETURNING *',
       title, description ?? null, date ?? null, end_time ?? null, location ?? null, image_url ?? null, poster_urls ?? null, resolvedCategory, link ?? null, resolvedKind, c.req.param('id'),
+    )
+    if (!row) return c.json({ error: 'Event not found' }, 404)
+    return c.json(row)
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500)
+  }
+})
+
+eventsRouter.patch('/:id/cover', authMiddleware, async (c) => {
+  try {
+    const { photo_id } = await c.req.json<any>()
+    const row = await dbFirst(c.env.DB,
+      'UPDATE events SET cover_photo_id=?, updated_at=CURRENT_TIMESTAMP WHERE id=? RETURNING *',
+      photo_id ?? null, c.req.param('id'),
     )
     if (!row) return c.json({ error: 'Event not found' }, 404)
     return c.json(row)
