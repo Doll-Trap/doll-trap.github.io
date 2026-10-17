@@ -24,6 +24,7 @@
     <div class="members-container">
       <div class="members-list">
         <h2>Members</h2>
+        <a href="cheki.html" class="cheki-notice">♡ Cheki Connection Rules</a>
         <div class="member-grid" id="memberGrid">
           <!-- Member cards will be generated here -->
         </div>
@@ -39,12 +40,14 @@
 
 
     <footer>
-      Follow Pixipi on
+      Follow PIXIPI.exe on
       <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
       <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
     </footer>
 
     <script>
@@ -85,6 +88,7 @@
           id: 1,
           name: 'KOKONA',
           image: 'images/kokona-chibi.png',
+          officialPhoto: 'images/Kokona-outfit.JPG',
           mbti: 'ENFP',
           birthday: 'July 31st',
           birthdayMonth: 7, birthdayDay: 31,
@@ -100,6 +104,7 @@
           id: 2,
           name: 'BUZZLY',
           image: 'images/buzzly-chibi.png',
+          officialPhoto: 'images/Buzzly-outfit.JPG',
           mbti: 'ENFJ',
           birthday: 'Jan 16th',
           birthdayMonth: 1, birthdayDay: 16,
@@ -115,28 +120,29 @@
           id: 3,
           name: 'SHANI',
           image: 'images/shani-chibi.png',
+          officialPhoto: 'images/Shani-outfit.JPG',
           mbti: 'ENFP',
           birthday: 'Jul 19',
           birthdayMonth: 7, birthdayDay: 19,
           color: 'Red',
           colorHex: '#f87171',
           level: '01',
-          trainee: true,
+          trainee: false,
           socials: [{ icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/shanpig_xy' }]
         },
         {
           id: 4,
           name: 'TOKIYO',
           image: 'images/tokiyo-chibi.png',
-          mbti: '',
-          birthday: '',
-          birthdayMonth: null, birthdayDay: null,
+          officialPhoto: 'images/Tokiyo-outfit.JPG',
+          mbti: 'ENFP',
+          birthday: 'Jul 2nd',
+          birthdayMonth: 7, birthdayDay: 2,
           color: 'Orange',
           colorHex: '#fb923c',
           level: '01',
           trainee: true,
-          hidden: true,
-          socials: []
+          socials: [{ icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/tokiyo_wenqing?cplk=MXZxa2tjbXFsd2s3MA==' }]
         }
       ];
 
@@ -189,44 +195,45 @@
         const countdown = member.birthdayMonth ? birthdayCountdown(member.birthdayMonth, member.birthdayDay) : null;
         detailContent.innerHTML = `
           <button class="back-btn" onclick="backToList()">← Back</button>
-          <div class="detail-header">
-            <img src="${member.image}" alt="${member.name}" class="detail-image" style="border-color:${member.colorHex};box-shadow:0 0 16px ${member.colorHex}66">
-            <div class="detail-info">
-              <h2 style="color:${member.colorHex};text-shadow:0 0 12px ${member.colorHex}66">${member.name}</h2>
-              ${member.trainee ? `<div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--orange);border:1px solid var(--orange);border-radius:3px;padding:3px 8px;display:inline-block;margin-bottom:10px">研修生 Trainee</div>` : ''}
-              <div class="member-color-swatch">
-                <span class="swatch-dot" style="background:${member.colorHex}"></span>
-                <span class="swatch-label">${member.color}</span>
-              </div>
-              <div class="detail-stat">
-                ${member.mbti ? `<p><strong>MBTI:</strong> ${member.mbti}</p>` : ''}
-                ${member.birthday ? `<p><strong>Birthday:</strong> ${member.birthday} <span class="birthday-countdown">🎂 ${countdown}</span></p>` : ''}
-              </div>
-              <div class="detail-action-row">
-                ${member.socials?.length ? member.socials.map(s => `<a class="social-link" href="${s.url}" target="_blank" rel="noopener">${socialIcon(s.label || s.platform)} ${s.label}</a>`).join('') : ''}
-              </div>
+          <div class="member-detail-layout">
+            <div class="member-detail-left">
+              ${member.officialPhoto ? `<img src="${member.officialPhoto}" alt="${member.name}" class="member-outfit-photo" style="border-color:${member.colorHex}">` : ''}
             </div>
-            <div class="detail-level">Lv ${member.level}</div>
-          </div>
-          <div class="member-gallery-section">
-            <div class="member-gallery-title">🖼️ Photos</div>
-            <div class="member-gallery" id="memberGallery-${member.name}">
-              <div class="msg-loading">Loading photos…</div>
-            </div>
-          </div>
+            <div class="member-detail-right">
+              <div class="detail-header">
+                <img src="${member.image}" alt="${member.name}" class="detail-image" style="border-color:${member.colorHex};box-shadow:0 0 16px ${member.colorHex}66">
+                <div class="detail-info">
+                  <h2 style="color:${member.colorHex};text-shadow:0 0 12px ${member.colorHex}66">${member.name}</h2>
+                  ${member.trainee ? `<div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--orange);border:1px solid var(--orange);border-radius:3px;padding:3px 8px;display:inline-block;margin-bottom:10px">研修生 Trainee</div>` : ''}
+                  <div class="member-color-swatch">
+                    <span class="swatch-dot" style="background:${member.colorHex}"></span>
+                    <span class="swatch-label">${member.color}</span>
+                  </div>
+                  <div class="detail-stat">
+                    ${member.mbti ? `<p><strong>MBTI:</strong> ${member.mbti}</p>` : ''}
+                    ${member.birthday ? `<p><strong>Birthday:</strong> ${member.birthday} <span class="birthday-countdown">🎂 ${countdown}</span></p>` : ''}
+                  </div>
+                  <div class="detail-action-row">
+                    ${member.socials?.length ? member.socials.map(s => `<a class="social-link" href="${s.url}" target="_blank" rel="noopener">${socialIcon(s.label || s.platform)} ${s.label}</a>`).join('') : ''}
+                    <a class="social-link" href="media.html?member=${member.name.charAt(0) + member.name.slice(1).toLowerCase()}">🖼 Album</a>
+                  </div>
+                </div>
+                <div class="detail-level">Lv ${member.level}</div>
+              </div>
 
-          <div class="msg-board">
-            <div class="msg-board-title">💬 Fan Messages</div>
-            ${memberToken ? `
-            <form class="msg-form" onsubmit="postMessage(event, '${member.name}')">
-              <textarea id="msgInput" placeholder="Leave a message for ${member.name}..." maxlength="300" required></textarea>
-              <button type="submit" class="msg-submit">Send ❤️</button>
-            </form>` : `<p class="msg-login-hint"><a href="portal.html">🔑 Sign in</a> to leave a message</p>`}
-            <div class="msg-list" id="msgList-${member.name}"><div class="msg-loading">Loading messages...</div></div>
+              <div class="msg-board">
+                <div class="msg-board-title">💬 Fan Messages</div>
+                ${memberToken ? `
+                <form class="msg-form" onsubmit="postMessage(event, '${member.name}')">
+                  <textarea id="msgInput" placeholder="Leave a message for ${member.name}..." maxlength="300" required></textarea>
+                  <button type="submit" class="msg-submit">Send ❤️</button>
+                </form>` : `<p class="msg-login-hint"><a href="portal.html">🔑 Sign in</a> to leave a message</p>`}
+                <div class="msg-list" id="msgList-${member.name}"><div class="msg-loading">Loading messages...</div></div>
+              </div>
+            </div>
           </div>
         `;
         loadMessages(member.name);
-        loadMemberGallery(member.name);
       }
 
       function thumbUrl(url, width = 400) {
@@ -237,30 +244,19 @@
         return `<img src="${thumb}" alt="${alt}" onerror="this.onerror=null;this.src='${original}'" loading="lazy">`;
       }
 
-      // ── Member photo gallery ─────────────────────────────────────────
-      async function loadMemberGallery(idolName) {
+      // ── Member official photo (公式照) ─────────────────────────────
+      function loadMemberGallery(idolName) {
         const el = document.getElementById(`memberGallery-${idolName}`);
         if (!el) return;
-        try {
-          const res = await fetch(`${API_URL}/photos/member/${encodeURIComponent(idolName)}`);
-          const data = res.ok ? await res.json() : [];
-          if (data.length === 0) {
-            el.innerHTML = '<span class="gallery-empty">No photos yet 📷</span>';
-            return;
-          }
-          // Shuffle and show up to 6
-          const shuffled = data.slice().sort(() => Math.random() - 0.5).slice(0, 6);
-          el.innerHTML = shuffled.map(p => `
-            <a class="gallery-thumb" href="${p.photo_url}" target="_blank" rel="noopener">
-              ${imgWithFallback(thumbUrl(p.photo_url), p.photo_url, p.caption || idolName)}
-            </a>`).join('');
-          if (data.length > 0) {
-            el.insertAdjacentHTML('afterend', `
-              <a class="member-gallery-more" href="media.html">View More in Gallery →</a>`);
-          }
-        } catch {
-          el.innerHTML = '<span class="gallery-empty">Could not load photos.</span>';
+        const member = membersData.find(m => m.name === idolName);
+        if (!member?.officialPhoto) {
+          el.innerHTML = '<span class="gallery-empty">No photo yet 📷</span>';
+          return;
         }
+        el.innerHTML = `
+          <div class="member-official-photo-wrap">
+            <img src="${member.officialPhoto}" alt="${idolName}" loading="lazy">
+          </div>`;
       }
 
       async function loadMessages(idolName) {

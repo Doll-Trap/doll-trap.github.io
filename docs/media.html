@@ -222,6 +222,7 @@
             <button class="filter-btn" onclick="filterByMember('Buzzly')">Buzzly</button>
             <button class="filter-btn" onclick="filterByMember('Kokona')">Kokona</button>
             <button class="filter-btn" onclick="filterByMember('Shani')">Shani</button>
+            <button class="filter-btn" onclick="filterByMember('Tokiyo')">Tokiyo</button>
             <button class="filter-btn" onclick="filterByMember('Group')">Group</button>
           </div>
         </div>
@@ -266,12 +267,14 @@
     </div>
 
     <footer>
-      Follow Pixipi on
+      Follow PIXIPI.exe on
       <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
       <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
     </footer>
 
     <script>
@@ -710,8 +713,13 @@
         if (document.getElementById('videosTab').classList.contains('active')) renderVideos(allVideoData);
 
         const hash = location.hash.replace('#', '');
+        const memberParam = new URLSearchParams(location.search).get('member');
         if (hash === 'videos') switchTab('videos');
         else if (hash.startsWith('event-') || hash === 'unassigned') openAlbum(hash);
+        if (memberParam) {
+          const btn = [...document.querySelectorAll('#photosTab .filter-btn')].find(b => b.textContent.trim() === memberParam);
+          if (btn) { currentMemberFilter = memberParam; document.querySelectorAll('#photosTab .filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderFolderCards(); }
+        }
       }
 
       // ── Member saves ──

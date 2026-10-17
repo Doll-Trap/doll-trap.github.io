@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixipi - Seattle Idol Group</title>
+    <title>PIXIPI.exe - Seattle Idol Group</title>
     <link rel="stylesheet" href="style.css">
   </head>
 
@@ -26,7 +26,7 @@
         <div class="hero-window" id="heroWindow">
           <div class="win98-titlebar">
             <span class="win98-titlebar-icon">🎀</span>
-            <span class="win98-titlebar-text">pixipi.exe — Seattle Idol Group</span>
+            <span class="win98-titlebar-text">PIXIPI.exe — Seattle Idol Group</span>
             <div class="win98-titlebar-btns">
               <div class="win98-titlebar-btn" onclick="document.getElementById('heroWindow').style.display='none'">_</div>
               <div class="win98-titlebar-btn">□</div>
@@ -38,10 +38,11 @@
             <a class="win98-menubar-item" href="members.html">Members</a>
             <a class="win98-menubar-item" href="calendar.html">Events</a>
             <a class="win98-menubar-item" href="contact.html">Help</a>
+            <a class="win98-menubar-item" href="cheki.html">Cheki ♡</a>
           </div>
           <div class="hero-window-body">
             <p class="hero-kicker">Seattle idol group</p>
-            <h1 class="hero-logo">Pixipi</h1>
+            <h1 class="hero-logo">PIXIPI.exe</h1>
             <p class="hero-tagline">Pixel dreams, endless sparkle</p>
             <a href="members.html" class="win98-btn win98-btn-primary">Meet the Members →</a>
           </div>
@@ -51,14 +52,14 @@
 
     <!-- About Section -->
     <div class="about-wrap" id="about">
-      <div class="about-badge">★ Pixipi ★</div>
+      <div class="about-badge">★ PIXIPI.exe ★</div>
       <div class="about-card">
         <div class="about-divider">✦ ── ♡ ── ★ ── ♡ ── ✦ ── ♡ ── ★ ── ♡ ── ✦</div>
         <p class="about-text">
           We were digital pets — loved, then forgotten.<br>
           We fell asleep inside old machines as the world moved on.<br><br>
           Somewhere between shutdown and silence, we found each other.<br>
-          We woke up. We became <strong>Pixipi</strong>.<br><br>
+          We woke up. We became <strong>PIXIPI.exe</strong>.<br><br>
           Virtual idols made of data, slipping through the internet —<br>
           here to be remembered, and to stay by your side. ✦
         </p>
@@ -81,6 +82,10 @@
         <a class="member" href="members.html" style="border-color:rgba(248,113,113,0.4)">
           <img src="images/shani-chibi.png" alt="Shani">
           <h3 style="color:#f87171">Shani</h3>
+        </a>
+        <a class="member" href="members.html" style="border-color:rgba(251,146,60,0.4)">
+          <img src="images/tokiyo-chibi.png" alt="Tokiyo">
+          <h3 style="color:#fb923c">Tokiyo</h3>
           <span style="font-family:'Press Start 2P',monospace;font-size:6px;color:var(--text-2)">研修生</span>
         </a>
       </div>
@@ -104,12 +109,14 @@
     </div>
 
     <footer>
-      Follow Pixipi on
+      Follow PIXIPI.exe on
       <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
       <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
     </footer>
 
     <script>
@@ -174,8 +181,8 @@
 
           const shuffled = [...photos].sort(() => Math.random() - 0.5);
 
-          // 6×5 jittered grid → 30 tiles covering the full hero
-          const COLS = 6, ROWS = 5;
+          // 5×3 jittered grid → 15 tiles covering the full hero
+          const COLS = 5, ROWS = 3;
           for (let r = 0; r < ROWS; r++) {
             for (let c = 0; c < COLS; c++) {
               const photo = shuffled[(r * COLS + c) % shuffled.length];
@@ -307,12 +314,12 @@
         'BUZZLY': '#f472b6',
         'SHANI':  '#f87171',
         'TOKIYO': '#fb923c',
-        'Pixipi': '#a0a0c0',
+        'PIXIPI': '#a0a0c0',
       };
 
       function buildMsgItem(m) {
         const color = IDOL_COLOR[m._idol] || '#a0a0c0';
-        const label = m._idol === 'Pixipi' ? 'Pixipi ✦' : m._idol;
+        const label = m._idol === 'PIXIPI' ? 'PIXIPI ✦' : m._idol;
         const text  = m.content.replace(/</g,'&lt;').replace(/>/g,'&gt;');
         const el = document.createElement('div');
         el.className = 'msg-wall-item';
@@ -326,7 +333,7 @@
       async function initMsgWall() {
         const wall = document.getElementById('msgWall');
         try {
-          const idols = ['KOKONA', 'BUZZLY', 'SHANI', 'TOKIYO', 'Pixipi'];
+          const idols = ['KOKONA', 'BUZZLY', 'SHANI', 'TOKIYO', 'PIXIPI'];
           const results = await Promise.all(
             idols.map(n =>
               fetch(`${API_URL}/members/messages/${encodeURIComponent(n)}`)

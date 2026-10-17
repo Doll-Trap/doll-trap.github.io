@@ -400,7 +400,7 @@ nav #loginNavBtn:hover {
 }
 .hero-photo-tile {
   position: absolute;
-  width: clamp(120px, 16vw, 200px);
+  width: clamp(180px, 22vw, 300px);
   transform: rotate(var(--rot, 0deg));
   opacity: 1;
   border-top: 3px solid rgba(255,255,255,0.8);
@@ -1206,6 +1206,27 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   margin: 0 0 24px;
 }
 
+.cheki-notice {
+  display: block;
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7c4fa0, #b06abf);
+  border-top: 2px solid rgba(255,255,255,0.3);
+  border-left: 2px solid rgba(255,255,255,0.3);
+  border-right: 2px solid rgba(0,0,0,0.25);
+  border-bottom: 2px solid rgba(0,0,0,0.25);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+  transition: filter 0.15s, transform 0.1s;
+}
+.cheki-notice:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
 .member-grid {
   display: flex;
   flex-wrap: wrap;
@@ -1321,6 +1342,28 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   border-bottom: 2px solid var(--w-light);
 }
 
+.member-detail-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .member-detail-layout { grid-template-columns: 1fr; }
+}
+
+.member-detail-left { position: sticky; top: 20px; }
+.member-outfit-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid;
+  border-top-color: var(--w-light);
+  border-left-color: var(--w-light);
+  border-right-color: var(--w-dark);
+  border-bottom-color: var(--w-dark);
+}
+
 .detail-header {
   display: flex;
   gap: 20px;
@@ -1329,7 +1372,7 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 }
 
 .detail-image {
-  width: 130px; height: 130px;
+  width: 110px; height: 110px;
   object-fit: contain;
   image-rendering: pixelated;
   border-top:    2px solid var(--w-light);
@@ -1503,6 +1546,16 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   border-right:  2px solid var(--w-dark);
   border-bottom: 2px solid var(--w-dark);
   cursor: pointer;
+}
+
+.member-official-photo { display: flex; justify-content: center; }
+.member-official-photo-wrap { max-width: 300px; width: 100%; }
+.member-official-photo-wrap img {
+  width: 100%; height: auto; display: block;
+  border-top:    2px solid var(--w-light);
+  border-left:   2px solid var(--w-light);
+  border-right:  2px solid var(--w-dark);
+  border-bottom: 2px solid var(--w-dark);
 }
 
 /* ── Group board ── */
@@ -2580,11 +2633,11 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   .hero-logo { font-size: clamp(26px, 8vw, 44px); }
   .hero-window { width: 94vw; }
   .hero-window-body { padding: 24px 20px 28px; gap: 16px; }
-  .hero-photo-tile { width: clamp(80px, 28vw, 130px); }
+  .hero-photo-tile { width: clamp(130px, 40vw, 200px); }
   .member-card { width: 120px; }
   .member-card img { width: 80px; height: 80px; }
   .detail-header { flex-direction: column; }
-  .detail-image { width: 100px; height: 100px; }
+  .detail-image { width: 130px; height: 130px; }
   .about-card { padding: 28px 16px 20px; }
   .ue-meta { font-size: 13px; gap: 8px; }
   .ue-desc { font-size: 13px; }
