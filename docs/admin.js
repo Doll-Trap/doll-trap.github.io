@@ -698,6 +698,24 @@ function updateBulkBar() {
   const count = document.getElementById('bulkCount');
   bar.classList.toggle('visible', selectedPhotoIds.size > 0);
   count.textContent = `${selectedPhotoIds.size} selected`;
+  const coverBtn = document.getElementById('bulkCoverBtn');
+  if (coverBtn) {
+    const canSetCover = selectedPhotoIds.size === 1 && (() => {
+      const id = [...selectedPhotoIds][0];
+      const photo = allPhotosData.find(p => p.id === id);
+      return photo?.event_id;
+    })();
+    coverBtn.style.display = canSetCover ? '' : 'none';
+  }
+}
+
+async function bulkSetCover() {
+  if (selectedPhotoIds.size !== 1) return;
+  const id = [...selectedPhotoIds][0];
+  const photo = allPhotosData.find(p => p.id === id);
+  if (!photo?.event_id) { alert('This photo is not in an album.'); return; }
+  await setCoverPhoto(photo.event_id, photo.id);
+  clearSelection();
 }
 
 function togglePhotoSelect(id, el) {
@@ -784,7 +802,6 @@ function displayPhotos(photos) {
       <div class="photo-thumbnail${isSelected ? ' selected' : ''}${isCover ? ' is-cover' : ''}" onclick="togglePhotoSelect(${photo.id}, this)">
         <img src="${photoUrl}" alt="${photo.caption || 'Photo'}">
         ${isCover ? '<div class="photo-cover-badge">⭐ Cover</div>' : ''}
-        ${showCoverBtn && !isCover ? `<button class="photo-thumbnail-cover" onclick="event.stopPropagation();setCoverPhoto(${singleEventId},${photo.id})" title="Set as album cover">⭐</button>` : ''}
         <button class="photo-thumbnail-edit" onclick="event.stopPropagation();openEditPhotoModal(${photo.id})">✎</button>
         <button class="photo-thumbnail-delete" onclick="event.stopPropagation();deletePhoto(${photo.id})">×</button>
         <div class="photo-thumbnail-info">

@@ -220,7 +220,7 @@
           const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
           const badge = ev.category ? `<span class="ev-list-badge">${ev.category}</span>` : '';
           const loc   = ev.location ? `<span class="ev-list-meta-item">📍 ${ev.location}</span>` : '';
-          const hasTime = ev.time && ev.time !== '12:00 AM';
+          const hasTime = ev.time && ev.time !== '00:00';
           const time  = hasTime ? `<span class="ev-list-meta-item">🕐 ${ev.time}${ev.end_time ? ' – ' + ev.end_time : ''}</span>` : '';
           return `
             <div class="ev-list-card" data-id="${ev.id || ''}">
@@ -464,7 +464,7 @@
             .filter(event => (event.kind || 'event') === 'event' && event.date)
             .forEach(event => {
               const date = event.date.substring(0, 10);
-              const eventTime = new Date(event.date).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+              const eventTime = new Date(event.date).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
               if (!events[date]) events[date] = [];
               const eventCategory = getEventCategory(event);
               events[date].push({

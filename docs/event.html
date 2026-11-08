@@ -522,7 +522,7 @@
         if (!dateStr) return null;
         const d = new Date(dateStr);
         if (d.getHours() === 0 && d.getMinutes() === 0) return null;
-        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
       }
       function thumbUrl(url, width = 600) {
         if (!url || !url.includes('/storage/v1/object/public/')) return url;
