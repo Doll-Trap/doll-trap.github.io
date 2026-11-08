@@ -650,6 +650,7 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
   line-height: 1;
   opacity: 0;
   transition: opacity 0.15s;
+  z-index: 10;
 }
 
 .photo-thumbnail:hover .photo-thumbnail-cover { opacity: 1; }
