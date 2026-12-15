@@ -17,7 +17,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Members Section -->
@@ -69,16 +69,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -97,7 +97,7 @@
           level: '01',
           trainee: false,
           socials: [
-            { icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/kokona_oh?igsh=MTgwcTlyM3o2ZGUzaQ%3D%3D&utm_source=qr' },
+            { icon: 'fa-brands fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/kokona_oh?igsh=MTgwcTlyM3o2ZGUzaQ%3D%3D&utm_source=qr' },
           ]
         },
         {
@@ -113,7 +113,7 @@
           level: '01',
           trainee: false,
           socials: [
-            { icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/buzz_zzly?igsh=YWd2MXU4b3d4amQ=' },
+            { icon: 'fa-brands fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/buzz_zzly?igsh=YWd2MXU4b3d4amQ=' },
           ]
         },
         {
@@ -128,7 +128,7 @@
           colorHex: '#f87171',
           level: '01',
           trainee: false,
-          socials: [{ icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/shanpig_xy' }]
+          socials: [{ icon: 'fa-brands fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/shanpig_xy' }]
         },
         {
           id: 4,
@@ -142,7 +142,7 @@
           colorHex: '#fb923c',
           level: '01',
           trainee: true,
-          socials: [{ icon: '📸', label: 'Instagram', url: 'https://www.instagram.com/tokiyo_wenqing?cplk=MXZxa2tjbXFsd2s3MA==' }]
+          socials: [{ icon: 'fa-brands fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/tokiyo_wenqing?cplk=MXZxa2tjbXFsd2s3MA==' }]
         },
         {
           id: 5,
@@ -156,7 +156,7 @@
           colorHex: '#c084fc',
           level: '01',
           trainee: true,
-          socials: []
+          socials: [{ icon: 'fa-brands fa-instagram', label: 'Instagram', url: 'https://www.instagram.com/moeka.zhizhiii?dmpr=NXg3bDhieDc1MGQy' }]
         }
       ];
 
@@ -187,8 +187,8 @@
         let next = new Date(thisYear, month - 1, day);
         if (next <= now) next = new Date(thisYear + 1, month - 1, day);
         const diff = Math.ceil((next - now) / (1000 * 60 * 60 * 24));
-        if (diff === 0) return '🎉 TODAY!';
-        if (diff === 1) return '🎁 Tomorrow!';
+        if (diff === 0) return '<i class="fa-solid fa-champagne-glasses"></i> TODAY!';
+        if (diff === 1) return '<i class="fa-solid fa-gift"></i> Tomorrow!';
         return `${diff} days away`;
       }
 
@@ -225,23 +225,23 @@
                   </div>
                   <div class="detail-stat">
                     ${member.mbti ? `<p><strong>MBTI:</strong> ${member.mbti}</p>` : ''}
-                    ${member.birthday ? `<p><strong>Birthday:</strong> ${member.birthday} <span class="birthday-countdown">🎂 ${countdown}</span></p>` : ''}
+                    ${member.birthday ? `<p><strong>Birthday:</strong> ${member.birthday} <span class="birthday-countdown"><i class="fa-solid fa-cake-candles"></i> ${countdown}</span></p>` : ''}
                   </div>
                   <div class="detail-action-row">
                     ${member.socials?.length ? member.socials.map(s => `<a class="social-link" href="${s.url}" target="_blank" rel="noopener">${socialIcon(s.label || s.platform)} ${s.label}</a>`).join('') : ''}
-                    <a class="social-link" href="media.html?member=${member.name.charAt(0) + member.name.slice(1).toLowerCase()}">🖼 Album</a>
+                    <a class="social-link" href="media.html?member=${member.name.charAt(0) + member.name.slice(1).toLowerCase()}"><i class="fa-regular fa-image"></i> Album</a>
                   </div>
                 </div>
                 <div class="detail-level">Lv ${member.level}</div>
               </div>
 
               <div class="msg-board">
-                <div class="msg-board-title">💬 Fan Messages</div>
+                <div class="msg-board-title"><i class="fa-regular fa-comment"></i> Fan Messages</div>
                 ${memberToken ? `
                 <form class="msg-form" onsubmit="postMessage(event, '${member.name}')">
                   <textarea id="msgInput" placeholder="Leave a message for ${member.name}..." maxlength="300" required></textarea>
-                  <button type="submit" class="msg-submit">Send ❤️</button>
-                </form>` : `<p class="msg-login-hint"><a href="portal.html">🔑 Sign in</a> to leave a message</p>`}
+                  <button type="submit" class="msg-submit">Send <i class="fa-solid fa-heart"></i></button>
+                </form>` : `<p class="msg-login-hint"><a href="portal.html"><i class="fa-solid fa-key"></i> Sign in</a> to leave a message</p>`}
                 <div class="msg-list" id="msgList-${member.name}"><div class="msg-loading">Loading messages...</div></div>
               </div>
             </div>
@@ -264,7 +264,7 @@
         if (!el) return;
         const member = membersData.find(m => m.name === idolName);
         if (!member?.officialPhoto) {
-          el.innerHTML = '<span class="gallery-empty">No photo yet 📷</span>';
+          el.innerHTML = '<span class="gallery-empty">No photo yet <i class="fa-solid fa-camera"></i></span>';
           return;
         }
         el.innerHTML = `
@@ -280,7 +280,7 @@
           const res = await fetch(`${API_URL}/members/messages/${encodeURIComponent(idolName)}`);
           const data = res.ok ? await res.json() : [];
           if (data.length === 0) {
-            list.innerHTML = '<div class="msg-empty">No messages yet. Be the first! 🌸</div>';
+            list.innerHTML = '<div class="msg-empty">No messages yet. Be the first! <i class="fa-solid fa-spa"></i></div>';
             return;
           }
           list.innerHTML = data.map(m => `
@@ -349,12 +349,12 @@
         const formHtml = memberToken
           ? `<form class="msg-form" onsubmit="postGroupMessage(event)">
                <textarea id="groupMsgInput" placeholder="Write your message here..." maxlength="300" required></textarea>
-               <button type="submit" class="msg-submit">Send ❤️</button>
+               <button type="submit" class="msg-submit">Send <i class="fa-solid fa-heart"></i></button>
              </form>`
-          : `<p class="msg-login-hint"><a href="portal.html">🔑 Sign in</a> to leave a message</p>`;
+          : `<p class="msg-login-hint"><a href="portal.html"><i class="fa-solid fa-key"></i> Sign in</a> to leave a message</p>`;
         detailContent.innerHTML = `
           <div class="group-board-panel">
-            <h3>💌 Message Board</h3>
+            <h3><i class="fa-solid fa-envelope-open-text"></i> Message Board</h3>
             <p class="group-board-sub">Leave a message for Pixipi!</p>
             <div class="msg-board" style="border-top:none;margin-top:0;padding-top:0;">
               <div id="groupMsgForm">${formHtml}</div>
@@ -371,7 +371,7 @@
           const res = await fetch(`${API_URL}/members/messages/${GROUP_IDOL}`);
           const data = res.ok ? await res.json() : [];
           if (data.length === 0) {
-            list.innerHTML = '<div class="msg-empty">No messages yet. Be the first! 🌸</div>';
+            list.innerHTML = '<div class="msg-empty">No messages yet. Be the first! <i class="fa-solid fa-spa"></i></div>';
             return;
           }
           list.innerHTML = data.map(m => `

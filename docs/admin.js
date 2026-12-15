@@ -143,6 +143,11 @@ document.getElementById('eventForm').addEventListener('submit', async (e) => {
     return;
   }
 
+  if (timeValue && endTimeValue && endTimeValue <= timeValue) {
+    showMessage('eventMessage', 'End time must be later than start time', 'error');
+    return;
+  }
+
   let dateString = null;
   if (dateValue && timeValue) {
     dateString = `${dateValue}T${timeValue}`;
@@ -302,9 +307,9 @@ async function compressImage(file, maxPx = 1500, quality = 0.85) {
 
 document.getElementById('photoForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const files = document.getElementById('photoInput').files;
+  const files = droppedFiles || document.getElementById('photoInput').files;
 
-  if (files.length === 0) {
+  if (!files || files.length === 0) {
     showMessage('photoMessage', 'Please select photos', 'error');
     return;
   }
@@ -362,6 +367,7 @@ document.getElementById('photoForm').addEventListener('submit', async (e) => {
   uploadBtn.textContent = 'Upload Photos';
   showMessage('photoMessage', `${uploadedCount} photo(s) uploaded to persistent storage!`, 'success');
   document.getElementById('photoForm').reset();
+  resetUploadArea();
   await loadPhotos();
 });
 
@@ -413,26 +419,46 @@ document.getElementById('createFolderBtn').addEventListener('click', async () =>
   }
 });
 
+// ── Member Tag Pill Selection ─────────────────────────────────
+function selectMemberTag(btn, value) {
+  document.querySelectorAll('.member-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('photoMember').value = value;
+}
+
 // ── Drag & Drop Upload ────────────────────────────────────────
 const uploadArea = document.getElementById('uploadArea');
 const photoInput = document.getElementById('photoInput');
+const uploadAreaDefaultHTML = uploadArea.innerHTML;
+let droppedFiles = null;
 
-photoInput.addEventListener('change', (e) => {
-  const files = e.target.files;
-  if (files.length > 0) {
-    const fileNames = Array.from(files).map(f => f.name).join(', ');
-    let fileInfo = document.getElementById('fileInfo');
-    if (!fileInfo) {
-      fileInfo = document.createElement('div');
-      fileInfo.id = 'fileInfo';
-      uploadArea.appendChild(fileInfo);
-    }
-    fileInfo.innerHTML = `
-      <p style="color:#4ade80;font-weight:bold;margin-bottom:10px;">✅ ${files.length} file(s) selected:</p>
-      <p style="font-size:12px;color:#94a3b8;margin:5px 0;">${fileNames}</p>
-    `;
+function showUploadFileInfo(files) {
+  const fileNames = Array.from(files).map(f => f.name).join(', ');
+  let fileInfo = document.getElementById('fileInfo');
+  if (!fileInfo) {
+    fileInfo = document.createElement('div');
+    fileInfo.id = 'fileInfo';
+    uploadArea.appendChild(fileInfo);
   }
-});
+  fileInfo.innerHTML = `
+    <p style="color:#4ade80;font-weight:bold;margin-bottom:6px;"><i class="fa-solid fa-circle-check"></i> ${files.length} file(s) selected</p>
+    <p style="font-size:11px;color:#94a3b8;margin:0;word-break:break-all;">${fileNames}</p>
+  `;
+}
+
+function resetUploadArea() {
+  droppedFiles = null;
+  uploadArea.innerHTML = uploadAreaDefaultHTML;
+  // Re-attach change listener to restored input
+  document.getElementById('photoInput').addEventListener('change', onPhotoInputChange);
+}
+
+function onPhotoInputChange(e) {
+  droppedFiles = null;
+  if (e.target.files.length > 0) showUploadFileInfo(e.target.files);
+}
+
+photoInput.addEventListener('change', onPhotoInputChange);
 
 uploadArea.addEventListener('dragover', (e) => {
   e.preventDefault();
@@ -445,17 +471,11 @@ uploadArea.addEventListener('dragleave', () => {
 
 uploadArea.addEventListener('drop', (e) => {
   e.preventDefault();
-  document.getElementById('photoInput').files = e.dataTransfer.files;
   uploadArea.style.background = '';
-
   const files = e.dataTransfer.files;
   if (files.length > 0) {
-    const fileNames = Array.from(files).map(f => f.name).join(', ');
-    uploadArea.innerHTML = `
-      <p>✅ ${files.length} file(s) selected:</p>
-      <p style="font-size:12px;color:#94a3b8;margin-top:5px;">${fileNames}</p>
-      <input type="file" id="photoInput" multiple accept="image/*">
-    `;
+    droppedFiles = files;
+    showUploadFileInfo(files);
   }
 });
 
@@ -500,15 +520,16 @@ function switchSection(section, clickedBtn) {
   if (clickedBtn) clickedBtn.classList.add('active');
 
   // Update mobile topbar title
-  const titles = { events: '📅 Events', photos: '📸 Photos', videos: '🎬 Videos', account: '⚙️ Account' };
+  const titles = { events: '<i class="fa-regular fa-calendar"></i> Events', photos: '<i class="fa-solid fa-camera-retro"></i> Photos', videos: '<i class="fa-solid fa-film"></i> Videos', music: '<i class="fa-solid fa-headphones"></i> Music', account: '<i class="fa-solid fa-gear"></i> Account' };
   const titleEl = document.getElementById('mobileSectionTitle');
-  if (titleEl && titles[section]) titleEl.textContent = titles[section];
+  if (titleEl && titles[section]) titleEl.innerHTML = titles[section];
 
   // Close drawer on mobile after selecting
   if (window.innerWidth <= 900) closeMobileSidebar();
 
   // Lazy-load videos when section first opens
   if (section === 'videos') loadVideos();
+  if (section === 'music') loadSongs();
 }
 
 function toggleSidebar() {
@@ -550,8 +571,7 @@ async function loadEvents() {
     const currentValue = select.value;
     select.innerHTML = '<option value="">No Event/Album</option>';
     events.forEach(event => {
-      const icon = getEventKind(event) === 'album' ? '📁' : '📅';
-      select.innerHTML += `<option value="${event.id}">${icon} ${event.title}</option>`;
+      select.innerHTML += `<option value="${event.id}">${event.title}</option>`;
     });
     select.value = currentValue;
 
@@ -560,8 +580,7 @@ async function loadEvents() {
     const currentEditEventValue = editEventSelect.value;
     editEventSelect.innerHTML = '<option value="">No Event/Album</option>';
     events.forEach(event => {
-      const icon = getEventKind(event) === 'album' ? '📁' : '📅';
-      editEventSelect.innerHTML += `<option value="${event.id}">${icon} ${event.title}</option>`;
+      editEventSelect.innerHTML += `<option value="${event.id}">${event.title}</option>`;
     });
     editEventSelect.value = currentEditEventValue;
 
@@ -570,7 +589,7 @@ async function loadEvents() {
     const currentVideoEventValue = videoEventSelect.value;
     videoEventSelect.innerHTML = '<option value="">Not linked to an event</option>';
     events.filter(e => getEventKind(e) === 'event').forEach(event => {
-      videoEventSelect.innerHTML += `<option value="${event.id}">📅 ${event.title}</option>`;
+      videoEventSelect.innerHTML += `<option value="${event.id}">${event.title}</option>`;
     });
     videoEventSelect.value = currentVideoEventValue;
 
@@ -629,8 +648,8 @@ function filterEvents(type) {
           <div class="list-item-info">
             <h4>${event.title} <span style="font-size:11px;font-weight:400;opacity:0.5;">· ${eventType}</span></h4>
             <p>${event.date ? new Date(event.date).toLocaleString() : '<strong>TBD</strong>'}</p>
-            ${getStoredEventCategory(event) ? `<p class="item-meta">🏷️ ${getStoredEventCategory(event)}</p>` : ''}
-            ${event.location ? `<p class="item-meta">📍 ${event.location}</p>` : ''}
+            ${getStoredEventCategory(event) ? `<p class="item-meta"><i class="fa-solid fa-tag"></i> ${getStoredEventCategory(event)}</p>` : ''}
+            ${event.location ? `<p class="item-meta"><i class="fa-solid fa-location-dot"></i> ${event.location}</p>` : ''}
             ${isPast ? '<p class="item-past">PAST EVENT</p>' : ''}
           </div>
           <div class="list-item-actions">
@@ -657,13 +676,13 @@ async function loadPhotos() {
 
     const unassigned = photos.filter(p => !p.event_id);
     if (unassigned.length > 0) {
-      tabsContainer.innerHTML += `<button class="photo-tab-btn" onclick="filterPhotosByEvent('unassigned', this)">🗂️ Unassigned (${unassigned.length})</button>`;
+      tabsContainer.innerHTML += `<button class="photo-tab-btn" onclick="filterPhotosByEvent('unassigned', this)"><i class="fa-solid fa-box-archive"></i> Unassigned (${unassigned.length})</button>`;
     }
 
     allEventsData.forEach(event => {
       const eventPhotos = photos.filter(p => String(p.event_id) === String(event.id));
       if (eventPhotos.length > 0) {
-        const icon = getEventKind(event) === 'album' ? '📁' : '📅';
+        const icon = getEventKind(event) === 'album' ? '<i class="fa-regular fa-folder"></i>' : '<i class="fa-regular fa-calendar"></i>';
         tabsContainer.innerHTML += `<button class="photo-tab-btn" onclick="filterPhotosByEvent('event-${event.id}', this)">${icon} ${event.title} (${eventPhotos.length})</button>`;
       }
     });
@@ -768,7 +787,7 @@ function updateBulkAlbumSelect() {
   const current = select.value;
   select.innerHTML = '<option value="">Move to album…</option>';
   allEventsData.filter(e => getEventKind(e) === 'album').forEach(album => {
-    select.innerHTML += `<option value="${album.id}">📁 ${album.title}</option>`;
+    select.innerHTML += `<option value="${album.id}">${album.title}</option>`;
   });
   select.value = current;
 }
@@ -801,14 +820,14 @@ function displayPhotos(photos) {
     return `
       <div class="photo-thumbnail${isSelected ? ' selected' : ''}${isCover ? ' is-cover' : ''}" onclick="togglePhotoSelect(${photo.id}, this)">
         <img src="${photoUrl}" alt="${photo.caption || 'Photo'}">
-        ${isCover ? '<div class="photo-cover-badge">⭐ Cover</div>' : ''}
+        ${isCover ? '<div class="photo-cover-badge"><i class="fa-solid fa-star"></i> Cover</div>' : ''}
         <button class="photo-thumbnail-edit" onclick="event.stopPropagation();openEditPhotoModal(${photo.id})">✎</button>
         <button class="photo-thumbnail-delete" onclick="event.stopPropagation();deletePhoto(${photo.id})">×</button>
         <div class="photo-thumbnail-info">
           ${photo.event_id
-            ? `<div>${getEventKind(eventMap[photo.event_id] || {}) === 'album' ? '📁' : '📅'} ${(eventMap[photo.event_id] && eventMap[photo.event_id].title) || 'Event/Album'}</div>`
-            : '<div>🗂️ Unassigned</div>'}
-          ${photo.member_tag ? `<div>👤 ${photo.member_tag}</div>` : ''}
+            ? `<div>${getEventKind(eventMap[photo.event_id] || {}) === 'album' ? '<i class="fa-regular fa-folder"></i>' : '<i class="fa-regular fa-calendar"></i>'} ${(eventMap[photo.event_id] && eventMap[photo.event_id].title) || 'Event/Album'}</div>`
+            : '<div><i class="fa-solid fa-box-archive"></i> Unassigned</div>'}
+          ${photo.member_tag ? `<div><i class="fa-solid fa-user"></i> ${photo.member_tag}</div>` : ''}
           ${photo.caption ? `<div>${photo.caption}</div>` : ''}
         </div>
       </div>
@@ -1032,8 +1051,8 @@ function displayVideos(videos) {
     const thumb = getVideoThumbnail(v);
     const thumbHtml = thumb
       ? `<img src="${thumb}" alt="${v.title}" style="width:96px;height:58px;object-fit:cover;border-radius:6px;flex-shrink:0;">`
-      : `<div style="width:96px;height:58px;background:var(--bg-hover,#1e293b);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎬</div>`;
-    const eventLabel = v.event_title ? `<p class="item-meta">📅 ${v.event_title}</p>` : '';
+      : `<div style="width:96px;height:58px;background:var(--bg-hover,#1e293b);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;"><i class="fa-solid fa-film"></i></div>`;
+    const eventLabel = v.event_title ? `<p class="item-meta"><i class="fa-regular fa-calendar"></i> ${v.event_title}</p>` : '';
     return `
       <div class="list-item" style="align-items:flex-start;">
         <a href="${v.url}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;position:relative;display:block;">
@@ -1134,6 +1153,210 @@ async function deleteVideo(id) {
     alert('Error: ' + err.message);
   }
 }
+
+
+// ── Music ─────────────────────────────────────────────────────
+const SONG_PLATFORMS = ['Spotify', 'Apple Music', 'YouTube Music', 'YouTube', 'Amazon Music', 'Deezer', 'TIDAL', 'KKBOX', 'LINE MUSIC', 'SoundCloud', 'NetEase Music', 'QQ Music'];
+let allSongsData = [];
+let editingSongId = null;
+
+function escapeAttr(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function addSongLinkRow(link = { platform: '', url: '' }) {
+  const used = [...document.querySelectorAll('#songLinks .song-link-platform')].map(s => s.value);
+  const platform = link.platform || SONG_PLATFORMS.find(p => !used.includes(p)) || '';
+  const options = [...new Set([...SONG_PLATFORMS, platform].filter(Boolean))]
+    .map(p => `<option value="${escapeAttr(p)}"${p === platform ? ' selected' : ''}>${escapeAttr(p)}</option>`).join('');
+  const row = document.createElement('div');
+  row.className = 'song-link-row';
+  row.innerHTML = `
+    <select class="form-select song-link-platform">${options}</select>
+    <input type="url" class="song-link-url" placeholder="https://…" value="${escapeAttr(link.url)}">
+    <button type="button" class="btn btn-danger btn-sm" title="Remove" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('songLinks').appendChild(row);
+}
+
+function addSongCreditRow(credit = { role: '', name: '' }) {
+  const row = document.createElement('div');
+  row.className = 'song-link-row song-credit-row';
+  row.innerHTML = `
+    <input type="text" class="song-credit-role" list="creditRoles" placeholder="Role" value="${escapeAttr(credit.role)}">
+    <input type="text" class="song-credit-name" placeholder="Name(s)" value="${escapeAttr(credit.name)}">
+    <button type="button" class="btn btn-danger btn-sm" title="Remove" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('songCredits').appendChild(row);
+}
+
+function fillSongForm(song) {
+  document.getElementById('songTitle').value = song.title || '';
+  document.getElementById('songArtist').value = song.artist || '';
+  document.getElementById('songReleaseDate').value = (song.release_date || '').slice(0, 10);
+  document.getElementById('songCover').value = song.cover_url || '';
+  updateSongCoverPreview();
+  document.getElementById('songDescription').value = song.description || '';
+  document.getElementById('songCredits').innerHTML = '';
+  (song.credits || []).forEach(addSongCreditRow);
+  if (!song.credits || !song.credits.length) addSongCreditRow();
+  document.getElementById('songLinks').innerHTML = '';
+  (song.links || []).forEach(addSongLinkRow);
+  if (!song.links || !song.links.length) addSongLinkRow();
+}
+
+function updateSongCoverPreview() {
+  const url = document.getElementById('songCover').value;
+  const img = document.getElementById('songCoverPreview');
+  img.src = url;
+  img.classList.toggle('hidden', !url);
+}
+document.getElementById('songCover').addEventListener('input', updateSongCoverPreview);
+
+document.getElementById('songLookupBtn').addEventListener('click', async () => {
+  const url = document.getElementById('songLookupUrl').value.trim();
+  const title = document.getElementById('songTitle').value.trim();
+  const artist = document.getElementById('songArtist').value.trim() || 'PIXIPI.exe';
+  if (!url && !title) return showMessage('songMessage', 'Paste a Spotify link, or type the song title first', 'error');
+  const btn = document.getElementById('songLookupBtn');
+  btn.disabled = true;
+  btn.textContent = 'Fetching…';
+  try {
+    const res = await fetch(`${API_URL}/songs/lookup`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify(url ? { url } : { title, artist })
+    });
+    if (!res.ok) throw new Error(await parseApiError(res, 'Could not fetch this link'));
+    const data = await res.json();
+    const keptLinks = [...document.querySelectorAll('#songLinks .song-link-row')]
+      .map(r => ({ platform: r.querySelector('.song-link-platform').value, url: r.querySelector('.song-link-url').value.trim() }))
+      .filter(l => l.url && !data.links.some(d => d.platform === l.platform));
+    fillSongForm({ ...data, links: [...data.links, ...keptLinks], description: document.getElementById('songDescription').value, credits: readSongCredits() });
+    showMessage('songMessage', `Found ${data.links.length} platform link(s) — check and save`, 'success');
+  } catch (err) {
+    showMessage('songMessage', err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Fetch';
+  }
+});
+
+function readSongCredits() {
+  return [...document.querySelectorAll('#songCredits .song-credit-row')]
+    .map(r => ({ role: r.querySelector('.song-credit-role').value.trim(), name: r.querySelector('.song-credit-name').value.trim() }))
+    .filter(c => c.role && c.name);
+}
+
+async function loadSongs() {
+  try {
+    const res = await fetch(`${API_URL}/songs`);
+    allSongsData = res.ok ? await res.json() : [];
+    displaySongs(allSongsData);
+  } catch (err) {
+    console.error('Error loading songs:', err);
+  }
+}
+
+function displaySongs(songs) {
+  const list = document.getElementById('allSongsList');
+  if (!songs.length) {
+    list.innerHTML = '<p style="text-align:center;color:var(--text-3,#666);padding:24px;">No songs yet</p>';
+    return;
+  }
+  list.innerHTML = songs.map(s => `
+    <div class="list-item" style="align-items:flex-start;">
+      ${s.cover_url
+        ? `<img src="${escapeAttr(s.cover_url)}" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:6px;flex-shrink:0;">`
+        : `<div style="width:58px;height:58px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--bg-hover,#1e293b);"><i class="fa-solid fa-music"></i></div>`}
+      <div class="list-item-info">
+        <h4>${escapeAttr(s.title)}</h4>
+        <p class="item-meta">${escapeAttr(s.artist || '')}${s.release_date ? ` · ${escapeAttr(s.release_date.slice(0, 10))}` : ''}</p>
+        <p class="item-meta">${(s.links || []).map(l => escapeAttr(l.platform)).join(' · ') || 'No links'}</p>
+      </div>
+      <div class="list-item-actions">
+        <button onclick="editSong(${s.id})" class="btn btn-blue btn-sm">Edit</button>
+        <button onclick="deleteSong(${s.id})" class="btn btn-danger btn-sm">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('songForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const isEditing = editingSongId !== null;
+  const btn = document.getElementById('songSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  const payload = {
+    title: document.getElementById('songTitle').value.trim(),
+    artist: document.getElementById('songArtist').value.trim() || null,
+    release_date: document.getElementById('songReleaseDate').value || null,
+    cover_url: document.getElementById('songCover').value.trim() || null,
+    source_url: document.getElementById('songLookupUrl').value.trim() || null,
+    description: document.getElementById('songDescription').value.trim() || null,
+    credits: readSongCredits(),
+    links: [...document.querySelectorAll('#songLinks .song-link-row')]
+      .map(r => ({ platform: r.querySelector('.song-link-platform').value, url: r.querySelector('.song-link-url').value.trim() }))
+      .filter(l => l.url)
+  };
+  try {
+    const res = await fetch(isEditing ? `${API_URL}/songs/${editingSongId}` : `${API_URL}/songs`, {
+      method: isEditing ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(await parseApiError(res, isEditing ? 'Failed to update song' : 'Failed to add song'));
+    showMessage('songMessage', isEditing ? 'Song updated!' : 'Song added!', 'success');
+    resetSongForm();
+    loadSongs();
+  } catch (err) {
+    showMessage('songMessage', err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingSongId !== null ? 'Save Song' : 'Add Song';
+  }
+});
+
+document.getElementById('songCancelEditBtn').addEventListener('click', resetSongForm);
+
+function resetSongForm() {
+  editingSongId = null;
+  document.getElementById('songForm').reset();
+  document.getElementById('songLookupUrl').value = '';
+  fillSongForm({});
+  document.getElementById('songPanelTitle').textContent = 'Add Song';
+  document.getElementById('songSubmitBtn').textContent = 'Add Song';
+  document.getElementById('songCancelEditBtn').classList.add('hidden');
+}
+
+function editSong(id) {
+  const s = allSongsData.find(x => x.id === id);
+  if (!s) return;
+  editingSongId = id;
+  document.getElementById('songLookupUrl').value = s.source_url || '';
+  fillSongForm(s);
+  document.getElementById('songPanelTitle').textContent = 'Edit Song';
+  document.getElementById('songSubmitBtn').textContent = 'Save Song';
+  document.getElementById('songCancelEditBtn').classList.remove('hidden');
+  const panel = document.getElementById('addSongPanel');
+  panel.classList.remove('collapsed');
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteSong(id) {
+  if (!confirm('Delete this song?')) return;
+  try {
+    const res = await fetch(`${API_URL}/songs/${id}`, {
+      method: 'DELETE',
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+    if (!res.ok) throw new Error('Failed to delete');
+    if (editingSongId === id) resetSongForm();
+    loadSongs();
+  } catch (err) {
+    alert('Error: ' + err.message);
+  }
+}
+
+fillSongForm({});
 
 // ── Show Dashboard ────────────────────────────────────────────
 function showDashboard() {

@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Member Portal - Pixipi</title>
-    <link rel="stylesheet" href="style.css">  </head>
+    <link rel="stylesheet" href="style.css">      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
 
   <body>
     <nav>
@@ -14,17 +15,17 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <div class="portal-container">
-      <h1>🎀 Member Portal</h1>
+      <h1><i class="fa-solid fa-heart"></i> Member Portal</h1>
 
       <!-- Auth Panel (shown when logged out) -->
       <div id="authPanel">
         <!-- Login Form -->
         <div class="auth-card" id="loginCard">
-          <h2>Welcome back 👋</h2>
+          <h2>Welcome back <i class="fa-regular fa-hand"></i></h2>
           <a class="google-btn" id="googleBtn" href="#">
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
             Continue with Google
@@ -39,7 +40,7 @@
               <label>Password</label>
               <div class="pw-wrap">
                 <input type="password" id="loginPassword" placeholder="your password" required>
-                <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <button type="submit" class="submit-btn" id="loginSubmitBtn">Log In</button>
@@ -55,7 +56,7 @@
 
         <!-- Register Form -->
         <div class="auth-card" id="registerCard" style="display:none;">
-          <h2>Join Pixipi fans 🌸</h2>
+          <h2>Join Pixipi fans <i class="fa-solid fa-spa"></i></h2>
           <a class="google-btn" id="googleBtn" href="#">
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
             Sign up with Google
@@ -74,13 +75,13 @@
               <label>Password</label>
               <div class="pw-wrap">
                 <input type="password" id="regPassword" placeholder="At least 6 characters" required minlength="6">
-                <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;margin-top:4px">
               <input type="checkbox" id="regEmailUpdates" checked style="width:auto;margin-top:3px;accent-color:#d946a6">
               <label for="regEmailUpdates" style="margin:0;font-weight:500;cursor:pointer">
-                Subscribe to monthly updates 🎀
+                Subscribe to monthly updates <i class="fa-solid fa-heart"></i>
               </label>
             </div>
             <button type="submit" class="submit-btn" id="registerSubmitBtn">Create Account</button>
@@ -93,7 +94,7 @@
 
         <!-- Sent State -->
         <div class="auth-card" id="sentCard" style="display:none;text-align:center">
-          <div style="font-size:2.5rem;margin-bottom:16px">📬</div>
+          <div style="font-size:2.5rem;margin-bottom:16px"><i class="fa-solid fa-envelope-circle-check"></i></div>
           <h2>Check your email!</h2>
           <p style="color:var(--text-secondary);font-size:14px;line-height:1.7;margin:0 0 16px">
             We sent a verification code to <strong id="sentEmail"></strong>.<br>
@@ -120,7 +121,7 @@
 
         <!-- Forgot Password Form -->
         <div class="auth-card" id="forgotCard" style="display:none;">
-          <h2>Reset password 🔑</h2>
+          <h2>Reset password <i class="fa-solid fa-key"></i></h2>
           <form class="portal-form" id="forgotForm">
             <div class="form-group">
               <label>Email</label>
@@ -136,13 +137,13 @@
 
         <!-- Reset Password Form (shown when ?resetToken= in URL) -->
         <div class="auth-card" id="resetCard" style="display:none;">
-          <h2>New password 🔑</h2>
+          <h2>New password <i class="fa-solid fa-key"></i></h2>
           <form class="portal-form" id="resetForm">
             <div class="form-group">
               <label>New Password</label>
               <div class="pw-wrap">
                 <input type="password" id="resetPassword" placeholder="At least 6 characters" required minlength="6">
-                <button type="button" class="pw-toggle" onclick="togglePw('resetPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('resetPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <button type="submit" class="submit-btn" id="resetSubmitBtn">Set Password</button>
@@ -173,11 +174,11 @@
               <div class="inline-edit-form" id="changePassForm">
                 <div class="pw-wrap">
                   <input type="password" id="cpCurrent" placeholder="Current password">
-                  <button type="button" class="pw-toggle" onclick="togglePw('cpCurrent', this)" tabindex="-1">👁️</button>
+                  <button type="button" class="pw-toggle" onclick="togglePw('cpCurrent', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
                 </div>
                 <div class="pw-wrap">
                   <input type="password" id="cpNew" placeholder="New password (min 6)">
-                  <button type="button" class="pw-toggle" onclick="togglePw('cpNew', this)" tabindex="-1">👁️</button>
+                  <button type="button" class="pw-toggle" onclick="togglePw('cpNew', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
                 </div>
                 <div style="display:flex;gap:8px;margin-top:4px;">
                   <button class="portal-btn-sm portal-btn-pink" onclick="savePassword()">Save</button>
@@ -188,13 +189,13 @@
             </div>
           </div>
           <div class="portal-profile-actions">
-            <button class="portal-btn-sm portal-btn-pink" onclick="toggleEditName(true)">✏️ Edit Name</button>
-            <button class="portal-btn-sm portal-btn-gray" onclick="toggleChangePass(true)">🔑 Change Password</button>
+            <button class="portal-btn-sm portal-btn-pink" onclick="toggleEditName(true)"><i class="fa-solid fa-pen"></i> Edit Name</button>
+            <button class="portal-btn-sm portal-btn-gray" onclick="toggleChangePass(true)"><i class="fa-solid fa-key"></i> Change Password</button>
             <label class="portal-btn-sm portal-btn-gray" style="display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none">
               <input type="checkbox" id="emailUpdatesToggle" style="width:auto;accent-color:#d946a6" onchange="saveEmailUpdates(this.checked)">
-              Monthly updates 🎀
+              Monthly updates <i class="fa-solid fa-heart"></i>
             </label>
-            <button class="portal-btn-sm portal-btn-red" onclick="doLogout()">🚪 Logout</button>
+            <button class="portal-btn-sm portal-btn-red" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
           </div>
         </div>
 
@@ -202,25 +203,25 @@
         <div class="portal-stats">
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statCheckins">0</div>
-            <div class="portal-stat-label">📍 Events Attended</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-location-dot"></i> Events Attended</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statSavedEvents">0</div>
-            <div class="portal-stat-label">⭐ Saved Events</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-star"></i> Saved Events</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statSavedPhotos">0</div>
-            <div class="portal-stat-label">❤️ Saved Photos</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-heart"></i> Saved Photos</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statMyMessages">0</div>
-            <div class="portal-stat-label">💬 My Messages</div>
+            <div class="portal-stat-label"><i class="fa-regular fa-comment"></i> My Messages</div>
           </div>
         </div>
 
         <!-- Check-ins -->
         <div class="portal-section">
-          <div class="portal-section-title">📍 Events I've Attended</div>
+          <div class="portal-section-title"><i class="fa-solid fa-location-dot"></i> Events I've Attended</div>
           <div class="checkin-list" id="checkinList">
             <div class="portal-empty">No events attended yet</div>
           </div>
@@ -228,7 +229,7 @@
 
         <!-- Saved Events -->
         <div class="portal-section">
-          <div class="portal-section-title">⭐ Saved Events</div>
+          <div class="portal-section-title"><i class="fa-solid fa-star"></i> Saved Events</div>
           <div class="saved-events-list" id="savedEventsList">
             <div class="portal-empty">No saved events yet</div>
           </div>
@@ -236,7 +237,7 @@
 
         <!-- Saved Photos -->
         <div class="portal-section">
-          <div class="portal-section-title">❤️ Saved Photos</div>
+          <div class="portal-section-title"><i class="fa-solid fa-heart"></i> Saved Photos</div>
           <div class="portal-photos-grid" id="savedPhotosList">
             <div class="portal-empty" style="grid-column:1/-1">No saved photos yet</div>
           </div>
@@ -244,7 +245,7 @@
 
         <!-- My Messages -->
         <div class="portal-section">
-          <div class="portal-section-title">💬 My Messages</div>
+          <div class="portal-section-title"><i class="fa-regular fa-comment"></i> My Messages</div>
           <div class="my-messages-list" id="myMessagesList">
             <div class="portal-empty">No messages yet</div>
           </div>
@@ -276,7 +277,7 @@
         if (!input) return;
         const show = input.type === 'password';
         input.type = show ? 'text' : 'password';
-        btn.textContent = show ? '🙈' : '👁️';
+        btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
       }
 
       function parseJwt(token) {
@@ -289,16 +290,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -446,7 +447,7 @@
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Failed to resend');
-          showMsg('resendMsg', '✅ Email resent! Check your inbox.', 'success');
+          showMsg('resendMsg', 'Email resent! Check your inbox.', 'success');
         } catch (err) {
           showMsg('resendMsg', err.message, 'error');
         } finally {
@@ -632,7 +633,7 @@
           document.getElementById('statCheckins').textContent = data.length;
           const list = document.getElementById('checkinList');
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No check-ins yet. Attend events and check in from the Calendar! 📍</div>';
+            list.innerHTML = '<div class="portal-empty">No check-ins yet. Attend events and check in from the Calendar! <i class="fa-solid fa-location-dot"></i></div>';
             return;
           }
           list.innerHTML = data.map(ev => {
@@ -641,7 +642,7 @@
               : 'No date';
             const posterHtml = ev.image_url
               ? `<img class="checkin-poster" src="${ev.image_url}" alt="${ev.title}">`
-              : `<div class="checkin-poster-placeholder">🎵</div>`;
+              : `<div class="checkin-poster-placeholder"><i class="fa-solid fa-music"></i></div>`;
             return `
               <div class="checkin-item">
                 <a href="event.html?id=${ev.id}" class="checkin-poster-link">${posterHtml}</a>
@@ -649,9 +650,9 @@
                   <a href="event.html?id=${ev.id}" class="checkin-title-link">
                     <div class="checkin-title">${ev.title}</div>
                   </a>
-                  <div class="checkin-date">📅 ${dateStr}${ev.location ? ' · 📍 ' + ev.location : ''}</div>
+                  <div class="checkin-date"><i class="fa-regular fa-calendar"></i> ${dateStr}${ev.location ? ' · <i class="fa-solid fa-location-dot"></i> ' + ev.location : ''}</div>
                 </div>
-                <span class="checkin-badge">✅ Attended</span>
+                <span class="checkin-badge"><i class="fa-solid fa-circle-check"></i> Attended</span>
                 <button onclick="removeCheckin(${ev.id}, this)" style="background:none;border:none;font-size:16px;cursor:pointer;opacity:0.4;transition:opacity 0.2s;" title="Remove check-in" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'">✕</button>
               </div>`;
           }).join('');
@@ -679,7 +680,7 @@
           document.getElementById('statSavedEvents').textContent = data.length;
           const list = document.getElementById('savedEventsList');
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No saved events. Star events from the Calendar! ⭐</div>';
+            list.innerHTML = '<div class="portal-empty">No saved events. Star events from the Calendar! <i class="fa-solid fa-star"></i></div>';
             return;
           }
           list.innerHTML = data.map(ev => {
@@ -689,7 +690,7 @@
             const cat = ev.event_category || (ev.kind === 'album' ? 'Album' : 'Event');
             const thumb = ev.image_url
               ? `<img class="saved-event-thumb" src="${ev.image_url}" alt="">`
-              : `<div class="saved-event-thumb-placeholder">${ev.kind === 'album' ? '📁' : '🎵'}</div>`;
+              : `<div class="saved-event-thumb-placeholder">${ev.kind === 'album' ? '<i class="fa-regular fa-folder"></i>' : '<i class="fa-solid fa-music"></i>'}</div>`;
             return `
               <div class="saved-event-item">
                 <a href="event.html?id=${ev.id}" class="saved-event-thumb-link">${thumb}</a>
@@ -727,7 +728,7 @@
           document.getElementById('statSavedPhotos').textContent = data.length;
           const grid = document.getElementById('savedPhotosList');
           if (data.length === 0) {
-            grid.innerHTML = '<div class="portal-empty" style="grid-column:1/-1">No saved photos. Heart photos from the Gallery! ❤️</div>';
+            grid.innerHTML = '<div class="portal-empty" style="grid-column:1/-1">No saved photos. Heart photos from the Gallery! <i class="fa-solid fa-heart"></i></div>';
             return;
           }
           grid.innerHTML = data.map(p => `
@@ -761,7 +762,7 @@
           const data = res.ok ? await res.json() : [];
           document.getElementById('statMyMessages').textContent = data.length;
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No messages yet. Leave one on the Members page! 💬</div>';
+            list.innerHTML = '<div class="portal-empty">No messages yet. Leave one on the Members page! <i class="fa-regular fa-comment"></i></div>';
             return;
           }
           list.innerHTML = data.map(m => `

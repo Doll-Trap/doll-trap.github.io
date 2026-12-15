@@ -6,6 +6,7 @@
     <title>Gallery - Pixipi</title>
     <script>location.replace('media.html#photos' + (location.hash || ''));</script>
     <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -17,7 +18,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Gallery Section -->
@@ -44,7 +45,7 @@
         <!-- Album header panel -->
         <div class="album-header-panel">
           <div class="album-header-titlebar">
-            <span class="album-header-icon">🖼</span>
+            <span class="album-header-icon"><i class="fa-regular fa-image"></i></span>
             <span id="albumTitle" class="album-header-title"></span>
             <button id="backToFoldersBtn" class="album-header-back">← Albums</button>
           </div>
@@ -83,7 +84,7 @@
       <button id="modalPrevBtn" class="image-modal-nav image-modal-prev" type="button" aria-label="Previous image">‹</button>
       <div class="modal-win98-window" onclick="event.stopPropagation()">
         <div class="modal-win98-titlebar">
-          <span class="modal-win98-icon">🖼</span>
+          <span class="modal-win98-icon"><i class="fa-regular fa-image"></i></span>
           <span class="modal-win98-title">Photo Viewer</span>
           <div class="modal-win98-btns">
             <div class="modal-win98-btn close">✕</div>
@@ -120,16 +121,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -389,7 +390,7 @@
               const dateStr = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
               const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
               const endStr = eventObj.end_time ? ` – ${eventObj.end_time.slice(0,5)}` : '';
-              dateEl.innerHTML = `📅 <strong>${dateStr}</strong> · ${timeStr}${endStr}`;
+              dateEl.innerHTML = `<i class="fa-regular fa-calendar"></i> <strong>${dateStr}</strong> · ${timeStr}${endStr}`;
               dateEl.style.display = 'block';
             } else {
               dateEl.style.display = 'none';
@@ -397,7 +398,7 @@
 
             // Location
             if (eventObj.location) {
-              locationEl.innerHTML = `📍 ${eventObj.location}`;
+              locationEl.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${eventObj.location}`;
               locationEl.style.display = 'block';
             } else {
               locationEl.style.display = 'none';
@@ -425,12 +426,12 @@
             const relatedVideos = allVideos.filter(v => String(v.event_id) === String(eventObj.id));
             if (relatedVideos.length > 0) {
               videosEl.style.display = 'flex';
-              videosEl.innerHTML = `<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5b5f7a;">🎬 Videos</p>` +
+              videosEl.innerHTML = `<p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5b5f7a;"><i class="fa-solid fa-film"></i> Videos</p>` +
                 relatedVideos.map(v => {
                   const thumb = getVideoThumbnail(v);
                   const thumbHtml = thumb
                     ? `<img src="${thumb}" alt="${v.title}" class="event-video-link-thumb">`
-                    : `<div class="event-video-link-icon">🎬</div>`;
+                    : `<div class="event-video-link-icon"><i class="fa-solid fa-film"></i></div>`;
                   return `<a class="event-video-link-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
                     ${thumbHtml}
                     <span class="event-video-link-title">${v.title}</span>

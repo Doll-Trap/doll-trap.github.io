@@ -50,6 +50,19 @@ CREATE TABLE IF NOT EXISTS videos (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS songs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  artist TEXT,
+  cover_url TEXT,
+  release_date TEXT,
+  links TEXT NOT NULL DEFAULT '[]',
+  source_url TEXT,
+  description TEXT,
+  credits TEXT NOT NULL DEFAULT '[]',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS members (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   display_name TEXT NOT NULL,

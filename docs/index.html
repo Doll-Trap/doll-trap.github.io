@@ -5,102 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIXIPI.exe - Seattle Idol Group</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-    #zoopawtyOverlay {
-      position: fixed; inset: 0;
-      background: rgba(10,8,30,0.72);
-      z-index: 9000;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.2s;
-    }
-    #zoopawtyOverlay.show { opacity: 1; pointer-events: all; }
-    #zoopawtyPopup {
-      background: var(--lav-2);
-      border-top:  2px solid var(--w-light);
-      border-left: 2px solid var(--w-light);
-      border-right: 2px solid var(--w-dark);
-      border-bottom: 2px solid var(--w-dark);
-      box-shadow: 4px 4px 0 var(--lav-5), 0 0 50px rgba(100,80,200,0.35);
-      width: min(440px, 92vw);
-      transform: translateY(-12px);
-      transition: transform 0.2s;
-    }
-    #zoopawtyOverlay.show #zoopawtyPopup { transform: translateY(0); }
-    #zoopawtyPopup .ztitlebar {
-      background: linear-gradient(90deg, #5a2d9e, #9b59d4);
-      padding: 5px 6px 5px 8px;
-      display: flex; align-items: center; gap: 6px;
-    }
-    #zoopawtyPopup .ztitle-text {
-      font-family: var(--pixel); font-size: 10px; color: #fff;
-      text-shadow: 1px 1px 0 rgba(0,0,0,0.4); flex: 1;
-    }
-    #zoopawtyPopup .zclose {
-      width: 16px; height: 14px;
-      background: var(--lav-3);
-      border-top: 1px solid var(--w-light); border-left: 1px solid var(--w-light);
-      border-right: 1px solid var(--w-dark); border-bottom: 1px solid var(--w-dark);
-      font-size: 11px; color: var(--text);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-family: var(--pixel); flex-shrink: 0;
-    }
-    #zoopawtyPopup .zclose:active {
-      border-top: 1px solid var(--w-dark); border-left: 1px solid var(--w-dark);
-      border-right: 1px solid var(--w-light); border-bottom: 1px solid var(--w-light);
-    }
-    #zoopawtyPopup .zposter {
-      width: 100%; display: block;
-      border-bottom: 2px solid var(--w-dark);
-    }
-    #zoopawtyPopup .zbody {
-      padding: 14px 18px 16px;
-      text-align: center;
-    }
-    #zoopawtyPopup .zdesc {
-      font-size: 11px; color: var(--text-2); line-height: 1.7;
-      margin: 0 0 14px;
-    }
-    #zoopawtyPopup .zticket-btn {
-      display: inline-block;
-      font-family: var(--pixel); font-size: 9px;
-      background: linear-gradient(135deg, #7c3aed, #c084fc);
-      color: #fff; text-decoration: none;
-      padding: 9px 20px;
-      border-top: 2px solid #d4a8ff; border-left: 2px solid #d4a8ff;
-      border-right: 2px solid #4a1a8a; border-bottom: 2px solid #4a1a8a;
-      letter-spacing: 0.06em;
-      transition: filter 0.1s;
-    }
-    #zoopawtyPopup .zticket-btn:hover { filter: brightness(1.15); }
-    #zoopawtyPopup .zskip {
-      display: block; margin-top: 10px;
-      font-size: 10px; color: var(--text-3);
-      cursor: pointer; text-decoration: underline;
-      background: none; border: none; font-family: inherit;
-    }
-    #zoopawtyPopup .zskip:hover { color: var(--text-2); }
-  </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
-    <!-- ZooPawty Popup -->
-    <div id="zoopawtyOverlay" onclick="closeZoopawty(event)">
-      <div id="zoopawtyPopup">
-        <div class="ztitlebar">
-          <span style="font-size:14px">🐾</span>
-          <span class="ztitle-text">zoopawty.exe — New Event!</span>
-          <div class="zclose" onclick="closeZoopawty()">✕</div>
-        </div>
-        <img class="zposter" src="https://pub-40f2cef5ad7c4fa6a5c2073da14cf376.r2.dev/posters/poster-1794112029916-202428715.png" alt="ZooPawty.exe poster">
-        <div class="zbody">
-          <p class="zdesc">Come find us, say hi, grab a cheki ♡</p>
-          <a class="zticket-btn" href="https://pixipiexe.square.site/product/zoopawty-exe/IULGX3A5SGFHT5BKVVTQ5OEO?cp=true&sa=true&sbp=false&q=false" target="_blank" rel="noopener">🎟 Get Tickets →</a>
-          <button class="zskip" onclick="closeZoopawty()">maybe later ✕</button>
-        </div>
-      </div>
-    </div>
-
     <!-- Navigation -->
     <nav>
       <a href="index.html">Home</a>
@@ -109,7 +17,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Hero Section -->
@@ -118,7 +26,7 @@
       <div class="hero-content">
         <div class="hero-window" id="heroWindow">
           <div class="win98-titlebar">
-            <span class="win98-titlebar-icon">🎀</span>
+            <span class="win98-titlebar-icon"><i class="fa-solid fa-heart"></i></span>
             <span class="win98-titlebar-text">PIXIPI.exe — Seattle Idol Group</span>
             <div class="win98-titlebar-btns">
               <div class="win98-titlebar-btn" onclick="document.getElementById('heroWindow').style.display='none'">_</div>
@@ -199,11 +107,11 @@
 
     <!-- Fan Message Board - message wall -->
     <div class="section" id="fanboard">
-      <h2>💌 Fan Messages</h2>
+      <h2><i class="fa-solid fa-envelope-open-text"></i> Fan Messages</h2>
       <div class="msg-wall" id="msgWall">
         <span class="msg-loading">Loading messages…</span>
       </div>
-      <p class="msg-ticker-cta">Want to leave a message? Visit <a href="members.html">Members</a> ✨</p>
+      <p class="msg-ticker-cta">Want to leave a message? Visit <a href="members.html">Members</a> <i class="fa-solid fa-wand-magic-sparkles"></i></p>
     </div>
 
     <footer>
@@ -235,16 +143,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -370,8 +278,8 @@
               <a href="event.html?id=${event.id}" class="ue-title-link">${event.title}</a>
             </h2>
             <div class="ue-meta">
-              <span>📅 ${formattedDate}${formattedTime ? ' · ' + formattedTime : ''}</span>
-              ${event.location ? `<span>📍 ${event.location}</span>` : ''}
+              <span><i class="fa-regular fa-calendar"></i> ${formattedDate}${formattedTime ? ' · ' + formattedTime : ''}</span>
+              ${event.location ? `<span><i class="fa-solid fa-location-dot"></i> ${event.location}</span>` : ''}
             </div>
             ${descExcerpt ? `<p class="ue-desc">${descExcerpt}</p>` : ''}
             ${event.image_url
@@ -442,7 +350,7 @@
           );
           const data = results.flat();
           if (data.length === 0) {
-            wall.innerHTML = '<span class="msg-empty">No messages yet — visit Members to leave one! 🌸</span>';
+            wall.innerHTML = '<span class="msg-empty">No messages yet — visit Members to leave one! <i class="fa-solid fa-spa"></i></span>';
             return;
           }
           const msgs = data.sort(() => Math.random() - 0.5);
@@ -490,12 +398,5 @@
         }
       });
 
-    </script>
-    <script>
-      function closeZoopawty(e) {
-        if (e && e.target !== document.getElementById('zoopawtyOverlay')) return;
-        document.getElementById('zoopawtyOverlay').classList.remove('show');
-      }
-      setTimeout(() => document.getElementById('zoopawtyOverlay').classList.add('show'), 800);
     </script>
     <script src="nav.js"></script>

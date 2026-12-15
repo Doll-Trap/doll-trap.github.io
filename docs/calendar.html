@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Events - Pixipi</title>
     <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -16,7 +17,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Events Page -->
@@ -25,7 +26,7 @@
 
       <!-- View Toggle -->
       <div class="ev-view-toggle">
-        <button class="ev-view-btn active" id="btnCalView" onclick="switchView('calendar')">📅 Calendar</button>
+        <button class="ev-view-btn active" id="btnCalView" onclick="switchView('calendar')"><i class="fa-regular fa-calendar"></i> Calendar</button>
         <button class="ev-view-btn" id="btnListView" onclick="switchView('list')">☰ List</button>
       </div>
 
@@ -34,7 +35,7 @@
         <div class="cal-layout">
           <div class="cal-main">
             <div class="cal-titlebar">
-              <span>📅 Calendar</span>
+              <span><i class="fa-regular fa-calendar"></i> Calendar</span>
             </div>
             <table class="calendar-table" id="calendarTable">
               <thead>
@@ -111,8 +112,8 @@
           <div id="eventModalLocation" class="event-modal-meta" style="display:none;"></div>
           <div id="eventModalDesc" class="event-modal-desc" style="display:none;"></div>
           <div class="event-modal-actions">
-            <a id="eventModalPhotosLink" href="#" class="event-modal-photos-btn" style="display:none;">📸 View Photos</a>
-            <a id="eventModalVideosLink" href="media.html#videos" class="event-modal-photos-btn" style="display:none; background: linear-gradient(135deg, #7c3aed, #ec4899);">🎬 View All Videos</a>
+            <a id="eventModalPhotosLink" href="#" class="event-modal-photos-btn" style="display:none;"><i class="fa-solid fa-camera-retro"></i> View Photos</a>
+            <a id="eventModalVideosLink" href="media.html#videos" class="event-modal-photos-btn" style="display:none; background: linear-gradient(135deg, #7c3aed, #ec4899);"><i class="fa-solid fa-film"></i> View All Videos</a>
           </div>
           <div id="eventModalVideos" class="event-video-links" style="display:none;"></div>
         </div>
@@ -138,16 +139,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -219,14 +220,14 @@
           const d = ev.dateObj;
           const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
           const badge = ev.category ? `<span class="ev-list-badge">${ev.category}</span>` : '';
-          const loc   = ev.location ? `<span class="ev-list-meta-item">📍 ${ev.location}</span>` : '';
+          const loc   = ev.location ? `<span class="ev-list-meta-item"><i class="fa-solid fa-location-dot"></i> ${ev.location}</span>` : '';
           const hasTime = ev.time && ev.time !== '00:00';
-          const time  = hasTime ? `<span class="ev-list-meta-item">🕐 ${ev.time}${ev.end_time ? ' – ' + ev.end_time : ''}</span>` : '';
+          const time  = hasTime ? `<span class="ev-list-meta-item"><i class="fa-regular fa-clock"></i> ${ev.time}${ev.end_time ? ' – ' + ev.end_time : ''}</span>` : '';
           return `
             <div class="ev-list-card" data-id="${ev.id || ''}">
               <div class="ev-list-card-top">
                 ${badge}
-                <span class="ev-list-card-date">📅 ${dateStr}</span>
+                <span class="ev-list-card-date"><i class="fa-regular fa-calendar"></i> ${dateStr}</span>
               </div>
               <h3 class="ev-list-card-title">${ev.title}</h3>
               <div class="ev-list-card-meta">${time}${loc}</div>
@@ -340,7 +341,7 @@
             <div class="day-modal-item" onclick="window.location.href='event.html?id=${ev.id}&from=calendar'">
               <div class="day-modal-item-title">${ev.title}</div>
               ${ev.category ? `<div class="day-modal-item-tag">${ev.category}</div>` : ''}
-              ${ev.location ? `<div class="day-modal-item-loc">📍 ${ev.location}</div>` : ''}
+              ${ev.location ? `<div class="day-modal-item-loc"><i class="fa-solid fa-location-dot"></i> ${ev.location}</div>` : ''}
               <div class="day-modal-item-arrow">View details →</div>
             </div>
           `).join('');
@@ -362,8 +363,8 @@
               <div class="event-item-title">${event.title}</div>
               <div class="event-item-meta">
                 ${event.category || event.type ? `<span class="event-type">${event.category || event.type}</span>` : ''}
-                ${event.time ? `<span class="event-item-time">⏰ ${event.time}${event.end_time ? ` – ${event.end_time}` : ''}</span>` : ''}
-                ${event.location ? `<span class="event-item-loc">📍 ${event.location}</span>` : ''}
+                ${event.time ? `<span class="event-item-time"><i class="fa-regular fa-clock"></i> ${event.time}${event.end_time ? ` – ${event.end_time}` : ''}</span>` : ''}
+                ${event.location ? `<span class="event-item-loc"><i class="fa-solid fa-location-dot"></i> ${event.location}</span>` : ''}
               </div>
               <div class="event-item-actions">
                 <button class="jump-btn jump-btn-secondary">View details →</button>
@@ -427,8 +428,8 @@
               <div class="event-item-title">${nextEvent.title}</div>
               <div class="event-item-meta">
                 ${nextEvent.category || nextEvent.type ? `<span class="event-type">${nextEvent.category || nextEvent.type}</span>` : ''}
-                ${nextEvent.displayDate ? `<span class="event-item-time">📅 ${nextEvent.displayDate}</span>` : ''}
-                ${nextEvent.time ? `<span class="event-item-time">⏰ ${nextEvent.time}${nextEvent.end_time ? ` – ${nextEvent.end_time}` : ''}</span>` : ''}
+                ${nextEvent.displayDate ? `<span class="event-item-time"><i class="fa-regular fa-calendar"></i> ${nextEvent.displayDate}</span>` : ''}
+                ${nextEvent.time ? `<span class="event-item-time"><i class="fa-regular fa-clock"></i> ${nextEvent.time}${nextEvent.end_time ? ` – ${nextEvent.end_time}` : ''}</span>` : ''}
               </div>
               <div class="event-item-actions">
                 <button class="jump-btn jump-btn-secondary">View details →</button>
@@ -523,11 +524,11 @@
             return new Date(y, m-1, d).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
           })();
           const timeStr = eventObj.time ? ` · ${eventObj.time}${eventObj.end_time ? ' – ' + eventObj.end_time : ''}` : '';
-          dateEl.innerHTML = `📅 ${displayDate}${timeStr}`;
+          dateEl.innerHTML = `<i class="fa-regular fa-calendar"></i> ${displayDate}${timeStr}`;
           dateEl.style.display = 'block';
         } else { dateEl.style.display = 'none'; }
         const locEl = document.getElementById('eventModalLocation');
-        if (eventObj.location) { locEl.innerHTML = `📍 ${eventObj.location}`; locEl.style.display = 'block'; }
+        if (eventObj.location) { locEl.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${eventObj.location}`; locEl.style.display = 'block'; }
         else { locEl.style.display = 'none'; }
         const descEl = document.getElementById('eventModalDesc');
         if (eventObj.description) { descEl.innerHTML = eventObj.description.replace(/\n/g, '<br>'); descEl.style.display = 'block'; }

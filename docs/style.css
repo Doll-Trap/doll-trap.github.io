@@ -1082,11 +1082,14 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   gap: 6px;
 }
 
-.gallery-folder-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  grid-auto-rows: 10px;
-  gap: 6px;
+/* Album mosaic: positions computed in JS from each photo's real aspect ratio (no cropping) */
+.mosaic-grid {
+  position: relative;
+  min-height: 120px;
+}
+.mosaic-grid > .mosaic-item {
+  position: absolute;
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
 }
 
 /* Event detail banner inside album view */
@@ -1161,6 +1164,8 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 
 .gallery-item:hover { filter: brightness(1.05); }
 .gallery-item img { width: 100%; height: auto; display: block; }
+
+/* Folder cards: uniform height, cover crop — intentionally before the later rule override */
 
 .gallery-lightbox {
   position: fixed;
@@ -2010,7 +2015,7 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 
 /* profile card titlebar */
 .portal-profile-card::before {
-  content: '🎀 My Profile';
+  content: '♡ My Profile';
   display: block;
   background: linear-gradient(90deg, var(--tb-from), var(--tb-to));
   font-family: var(--pixel);
@@ -3088,13 +3093,63 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   position: relative;
   overflow: hidden;
 }
-.gallery-folder-item img {
+.mosaic-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  transition: transform 0.2s;
+  transition: transform 0.5s ease;
 }
-.gallery-folder-item:hover img { transform: scale(1.04); }
+.mosaic-item:hover img { transform: scale(1.06); }
+.photo-hover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 20px;
+  background: rgba(120, 90, 200, 0.45);
+  color: #fff; text-align: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.photo-hover i { font-size: 26px; transform: scale(0.7); transition: transform 0.3s ease; }
+.photo-hover-caption { font-family: var(--body); font-size: 14px; text-shadow: 0 1px 4px rgba(40,20,90,0.6); }
+.mosaic-item:hover .photo-hover { opacity: 1; }
+.mosaic-item:hover .photo-hover i { transform: none; }
+.mosaic-item .photo-heart-btn { z-index: 2; }
+.folder-hover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 20px 24px;
+  background: rgba(120, 90, 200, 0.72);
+  backdrop-filter: blur(2px);
+  color: #fff; text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.folder-hover-title {
+  font-family: var(--pixel); font-size: 13px; line-height: 1.5;
+  text-shadow: 2px 2px 0 rgba(40, 20, 90, 0.5);
+  transform: translateY(12px); transition: transform 0.35s ease;
+}
+.folder-hover-meta {
+  font-family: var(--body); font-size: 14px; opacity: 0.9;
+  transform: translateY(12px); transition: transform 0.35s ease 0.05s;
+}
+.folder-hover-foot {
+  position: absolute; left: 18px; right: 18px; bottom: 14px;
+  display: flex; justify-content: space-between;
+  font-family: var(--pixel); font-size: 8px;
+  transform: translateY(8px); opacity: 0;
+  transition: transform 0.35s ease 0.1s, opacity 0.35s ease 0.1s;
+}
+.gallery-folder-item:hover .folder-hover { opacity: 1; }
+.gallery-folder-item:hover .folder-hover-title,
+.gallery-folder-item:hover .folder-hover-meta { transform: none; }
+.gallery-folder-item:hover .folder-hover-foot { transform: none; opacity: 1; }
+.gallery-folder-item .photo-member { transition: opacity 0.25s; }
+.gallery-folder-item:hover .photo-member { opacity: 0; }
+@media (hover: none) {
+  .folder-hover { display: none; }
+}
 .gallery-folder-item .photo-member {
   position: absolute;
   bottom: 0; left: 0; right: 0;

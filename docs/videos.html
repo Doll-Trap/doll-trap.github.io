@@ -209,6 +209,7 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -220,7 +221,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Retro Video Player Modal -->
@@ -285,16 +286,16 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -338,7 +339,7 @@
       function renderVideos(videos) {
         const grid = document.getElementById('videosGrid');
         if (videos.length === 0) {
-          grid.innerHTML = '<div class="videos-empty">No videos yet. Check back soon! 🎬</div>';
+          grid.innerHTML = '<div class="videos-empty">No videos yet. Check back soon! <i class="fa-solid fa-film"></i></div>';
           return;
         }
         grid.innerHTML = videos.map(v => {
@@ -346,9 +347,9 @@
           const thumb = getVideoThumbnail(v);
           const thumbHtml = thumb
             ? `<img src="${thumb}" alt="${v.title}" class="vw-thumb-img" loading="lazy">`
-            : `<div class="vw-thumb-placeholder">🎬</div>`;
+            : `<div class="vw-thumb-placeholder"><i class="fa-solid fa-film"></i></div>`;
           const eventBadge = v.event_title
-            ? `<span class="video-event-badge">📅 ${v.event_title}</span>`
+            ? `<span class="video-event-badge"><i class="fa-regular fa-calendar"></i> ${v.event_title}</span>`
             : '';
           if (embedUrl) {
             const safeTitle = v.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -449,7 +450,7 @@
         bar.style.display = 'flex';
         bar.innerHTML = `<button class="filter-btn active" onclick="filterVideosByEvent('all', this)">All Videos</button>`;
         eventList.forEach(ev => {
-          bar.innerHTML += `<button class="filter-btn" onclick="filterVideosByEvent('${ev.id}', this)">📅 ${ev.title}</button>`;
+          bar.innerHTML += `<button class="filter-btn" onclick="filterVideosByEvent('${ev.id}', this)"><i class="fa-regular fa-calendar"></i> ${ev.title}</button>`;
         });
       }
 

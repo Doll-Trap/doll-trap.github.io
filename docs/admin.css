@@ -358,24 +358,76 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
   opacity: 1;
 }
 
+/* ── Member Tag Pills ──────────────────────────────────── */
+.member-tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.member-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-2);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.14s;
+  white-space: nowrap;
+}
+
+.member-pill:hover {
+  border-color: var(--mc, var(--pink));
+  color: var(--mc, var(--pink));
+  background: color-mix(in srgb, var(--mc, var(--pink)) 10%, transparent);
+}
+
+.member-pill.active {
+  border-color: var(--mc, var(--pink));
+  color: white;
+  background: var(--mc, var(--pink));
+}
+
 /* ── Upload Area ───────────────────────────────────────── */
 .upload-area {
   border: 2px dashed var(--border-2);
-  padding: 22px 20px;
+  padding: 32px 20px;
   border-radius: var(--input-radius);
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
   color: var(--text-2);
-  font-size: 13px;
   background: var(--bg-input);
+}
+
+.upload-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.upload-hint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin: 0 0 4px;
+}
+
+.upload-hint-sub {
+  font-size: 11px;
+  color: var(--text-3);
+  margin: 0;
 }
 
 .upload-area:hover {
   border-color: var(--pink);
   background: var(--pink-dim);
-  color: var(--text-1);
 }
+
+.upload-area:hover .upload-hint { color: var(--pink); }
 
 .upload-area input[type="file"] {
   display: none;
@@ -502,8 +554,11 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
 .photo-tabs {
   display: flex;
   gap: 5px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   margin-bottom: 14px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
 }
 
 .photo-tab-btn {
@@ -534,9 +589,9 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
 /* ── Photos Grid ───────────────────────────────────────── */
 .photos-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 10px;
-  max-height: 520px;
+  max-height: 60vh;
   overflow-y: auto;
   padding: 14px;
   background: var(--bg-input);
@@ -1112,4 +1167,25 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
     grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
     gap: 8px;
   }
+}
+
+/* ── Music admin ── */
+.song-lookup-row { display: flex; gap: 8px; }
+.song-lookup-row input { flex: 1; min-width: 0; }
+.song-hint { margin: 6px 0 0; font-size: 12px; color: #94a3b8; }
+.song-form-top { display: flex; gap: 16px; align-items: flex-start; }
+.song-form-fields { flex: 1; min-width: 0; }
+.song-cover-preview { width: 140px; height: 140px; object-fit: cover; border-radius: 8px; flex-shrink: 0; margin-top: 24px; }
+.song-links-editor { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.song-link-row { display: flex; gap: 8px; align-items: center; }
+.song-link-row .song-link-platform { width: 150px; flex-shrink: 0; }
+.song-link-row .song-link-url { flex: 1; min-width: 0; }
+.song-credit-row .song-credit-role { width: 180px; flex-shrink: 0; }
+.song-credit-row .song-credit-name { flex: 1; min-width: 0; }
+@media (max-width: 600px) {
+  .song-form-top { flex-direction: column; }
+  .song-cover-preview { margin-top: 0; width: 100px; height: 100px; }
+  .song-link-row { flex-wrap: wrap; }
+  .song-link-row .song-link-platform,
+  .song-credit-row .song-credit-role { width: 100%; }
 }

@@ -93,7 +93,7 @@
 
       /* details titlebar */
       .ep-details::before {
-        content: '🎀 Event Details';
+        content: '♡ Event Details';
         display: block;
         background: linear-gradient(90deg, var(--tb-from), var(--tb-to));
         font-family: var(--pixel);
@@ -317,6 +317,7 @@
         .ep-poster-placeholder { max-height: 320px; }
       }
     </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -327,7 +328,7 @@
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
       <a href="shop.html">Shop</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <div id="epLoading" class="ep-loading">Loading event…</div>
@@ -335,7 +336,7 @@
     <div class="ep-wrap" id="epWrap" style="display:none;">
       <!-- Left: poster -->
       <div class="ep-poster" id="epPosterCol">
-        <div class="ep-poster-placeholder" id="epPosterPlaceholder">🎀</div>
+        <div class="ep-poster-placeholder" id="epPosterPlaceholder"><i class="fa-solid fa-heart"></i></div>
         <img id="epPosterImg" src="" alt="" style="display:none;">
       </div>
 
@@ -364,14 +365,14 @@
         <!-- Photos -->
         <div id="epPhotosSection" style="display:none;">
           <div class="ep-divider"></div>
-          <div class="ep-section-title">📸 Photos</div>
+          <div class="ep-section-title"><i class="fa-solid fa-camera-retro"></i> Photos</div>
           <div id="epPhotosGrid" class="ep-photos-grid"></div>
         </div>
 
         <!-- Videos -->
         <div id="epVideosSection" style="display:none;">
           <div class="ep-divider"></div>
-          <div class="ep-section-title">🎬 Videos</div>
+          <div class="ep-section-title"><i class="fa-solid fa-film"></i> Videos</div>
           <div id="epVideosList"></div>
         </div>
 
@@ -450,8 +451,8 @@
         menu = document.createElement('div');
         menu.id = 'calDropdown';
         menu.innerHTML = `
-          <a href="${gcUrl.toString()}" target="_blank" rel="noopener" class="cal-drop-item">📅 Google Calendar</a>
-          <button class="cal-drop-item" onclick="downloadIcs()">🍎 Apple / .ics</button>
+          <a href="${gcUrl.toString()}" target="_blank" rel="noopener" class="cal-drop-item"><i class="fa-regular fa-calendar"></i> Google Calendar</a>
+          <button class="cal-drop-item" onclick="downloadIcs()"><i class="fa-brands fa-apple"></i> Apple / .ics</button>
         `;
         const btn = document.querySelector('[onclick="addToCalendar()"]');
         btn.parentNode.insertBefore(menu, btn.nextSibling);
@@ -498,16 +499,16 @@
         if (!btn) return;
         if (adminToken) {
           const p = parseJwt(adminToken);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberToken) {
           const p = parseJwt(memberToken);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
           btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
           btn.style.background = '';
         }
@@ -560,8 +561,8 @@
         area.innerHTML = `
           <div class="ep-section-title">My Activity</div>
           <div class="ep-member-actions">
-            <button id="epBtnSave" class="ep-member-btn" onclick="toggleSave()">⭐ Save Event</button>
-            <button id="epBtnCheckin" class="ep-member-btn" onclick="toggleCheckin()">📍 Check In</button>
+            <button id="epBtnSave" class="ep-member-btn" onclick="toggleSave()"><i class="fa-solid fa-star"></i> Save Event</button>
+            <button id="epBtnCheckin" class="ep-member-btn" onclick="toggleCheckin()"><i class="fa-solid fa-location-dot"></i> Check In</button>
           </div>`;
         if (memberToken) {
           updateMemberBtns();
@@ -573,10 +574,10 @@
         const c = document.getElementById('epBtnCheckin');
         if (!s) return;
         s.classList.toggle('active', memberEventStatus.saved);
-        s.textContent = memberEventStatus.saved ? '★ Saved' : '⭐ Save Event';
+        s.innerHTML = memberEventStatus.saved ? '★ Saved' : '<i class="fa-solid fa-star"></i> Save Event';
         const eventIsPast = eventDate && new Date(eventDate) <= new Date();
         c.classList.toggle('active', memberEventStatus.checkedIn);
-        c.textContent = memberEventStatus.checkedIn ? '✓ Checked In' : '📍 Check In';
+        c.innerHTML = memberEventStatus.checkedIn ? '✓ Checked In' : '<i class="fa-solid fa-location-dot"></i> Check In';
         c.disabled = !eventIsPast;
         c.title = eventIsPast ? '' : 'Check-in is only available after the event has taken place';
         c.style.opacity = eventIsPast ? '' : '0.45';
@@ -770,11 +771,11 @@
         if (dateStr) {
           let label = dateStr;
           if (timeStr) label += ` · ${timeStr}${ev.end_time ? ' – ' + ev.end_time : ''}`;
-          meta.push(['📅', label]);
+          meta.push(['<i class="fa-regular fa-calendar"></i>', label]);
         }
         if (ev.location) {
           const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(ev.location)}`;
-          meta.push(['📍', `<a class="ep-meta-link" href="${mapsUrl}" target="_blank" rel="noopener">${ev.location}</a>`]);
+          meta.push(['<i class="fa-solid fa-location-dot"></i>', `<a class="ep-meta-link" href="${mapsUrl}" target="_blank" rel="noopener">${ev.location}</a>`]);
         }
         document.getElementById('epMetaList').innerHTML = meta.map(([icon, text]) => `
           <div class="ep-meta-item">
@@ -785,10 +786,10 @@
         // Actions row: event link + add to calendar
         const actions = [];
         if (ev.link) {
-          actions.push(`<a class="ep-action-btn" href="${ev.link}" target="_blank" rel="noopener noreferrer">🔗 Event Link →</a>`);
+          actions.push(`<a class="ep-action-btn" href="${ev.link}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i> Event Link →</a>`);
         }
         if (ev.date) {
-          actions.push(`<button class="ep-action-btn" onclick="addToCalendar()">📅 Add to Calendar</button>`);
+          actions.push(`<button class="ep-action-btn" onclick="addToCalendar()"><i class="fa-regular fa-calendar"></i> Add to Calendar</button>`);
         }
         document.getElementById('epActions').innerHTML = actions.join('');
 
@@ -820,7 +821,7 @@
               <a class="ep-video-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
                 ${thumb
                   ? `<img class="ep-video-thumb" src="${thumb}" alt="${v.title}">`
-                  : `<div class="ep-video-no-thumb">🎬</div>`}
+                  : `<div class="ep-video-no-thumb"><i class="fa-solid fa-film"></i></div>`}
                 <div style="flex:1;min-width:0;">
                   <div class="ep-video-title">${v.title}</div>
                   ${v.description ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">${v.description}</div>` : ''}
