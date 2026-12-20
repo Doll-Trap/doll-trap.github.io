@@ -3,10 +3,181 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official PIXIPI.exe merch — cheki, stickers, keychains and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="Shop - Pixipi">
+    <meta property="og:description" content="Official PIXIPI.exe merch — cheki, stickers, keychains and more.">
+    <meta property="og:url" content="https://pixipiexe.com/shop.html">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <title>Shop - Pixipi</title>
     <link rel="stylesheet" href="style.css">
-    <meta http-equiv="refresh" content="0;url=https://pixipiexe.square.site">
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="y2k.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+      .shop-container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; width: 100%; position: relative; z-index: 1; }
+      .shop-container h1 { font-family: var(--pixel); font-size: 15px; color: var(--text); margin: 0 0 8px; }
+      .shop-sub { color: var(--text-2); font-size: 15px; margin: 0 0 22px; }
+      .shop-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+      .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+      .shop-card {
+        display: flex; flex-direction: column; cursor: pointer; text-align: left;
+        padding: 12px !important; font: inherit; color: inherit;
+        background: var(--y-glass); border-radius: var(--y-radius);
+        border: 1.5px solid var(--y-glass-edge);
+        box-shadow: 0 0 0 1px var(--y-ring), var(--y-shadow), inset 0 1px 0 #fff;
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        transition: transform .18s, box-shadow .18s;
+      }
+      .shop-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--y-ring), 0 18px 38px rgba(110,90,200,.3), inset 0 1px 0 #fff; }
+      .shop-card:focus-visible { outline: 3px solid #8f7bff; outline-offset: 3px; }
+      .shop-img {
+        position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #fff;
+        box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 6px 16px rgba(110,90,200,.18);
+      }
+      .shop-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+      .shop-card:hover .shop-img img { transform: scale(1.05); }
+      .shop-img.sold-out img { filter: grayscale(.8) opacity(.7); }
+      .shop-tag {
+        position: absolute; top: 10px; left: 10px; z-index: 1;
+        font-family: var(--y-font); font-size: 11px; letter-spacing: .05em;
+        padding: 3px 10px; border-radius: 999px; color: #fff;
+        background: linear-gradient(90deg, #ff8fd0, #c48bff); box-shadow: 0 3px 10px rgba(200,100,200,.35);
+      }
+      .shop-tag.sold { background: linear-gradient(90deg, #8b8aa8, #a9a8c4); box-shadow: none; }
+      .shop-tag.sale { background: linear-gradient(90deg, #ffb35c, #ff7fa8); }
+      .shop-info { padding: 14px 4px 4px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+      .shop-cat { font-family: var(--y-font); font-size: 11px; color: #8a7fe0; letter-spacing: .06em; }
+      .shop-name { font-weight: 800; font-size: 16px; color: var(--y-ink); line-height: 1.35; }
+      .shop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+      .shop-price {
+        font-family: var(--y-font); font-size: 15px; color: #5a4fc4;
+        background: linear-gradient(90deg, #ece6ff, #dcefff); padding: 4px 12px; border-radius: 999px;
+      }
+      .shop-price s { opacity: .55; margin-right: 6px; font-size: 12px; }
+      .shop-buy {
+        font-family: var(--y-font); font-size: 13px; letter-spacing: .05em; color: #fff; text-decoration: none;
+        padding: 7px 16px; border-radius: 999px; background: var(--y-jelly);
+        box-shadow: 0 4px 12px rgba(123,108,255,.4), inset 0 -2px 4px rgba(60,30,160,.3);
+        text-shadow: 0 1px 1px rgba(40,20,120,.4); white-space: nowrap;
+      }
+
+      .shop-state { text-align: center; padding: 60px 20px; color: var(--text-2); }
+      .shop-state .win98-btn { display: inline-block; margin-top: 16px; text-decoration: none; }
+      .shop-skel { aspect-ratio: .78; border-radius: var(--y-radius); background: linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,.7), rgba(255,255,255,.35)); background-size: 200% 100%; animation: shop-shimmer 1.4s linear infinite; }
+      @keyframes shop-shimmer { to { background-position: -200% 0; } }
+
+      .shop-note {
+        margin-top: 34px; text-align: center; font-size: 14px; color: var(--text-2); line-height: 1.8;
+      }
+      .shop-note a { color: #5a4fc4; font-weight: 700; }
+
+      /* Product detail modal */
+      .shop-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(30, 20, 70, .55); backdrop-filter: blur(4px); }
+      .shop-modal.open { display: flex; }
+      .shop-modal-win {
+        width: min(860px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+        background: rgba(246,244,255,.95); border-radius: var(--y-radius);
+        border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--y-ring), 0 24px 60px rgba(40,20,120,.4);
+      }
+      .shop-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: var(--y-bar); color: #fff; font-family: var(--y-font); font-size: 14px; letter-spacing: .06em; text-shadow: 0 1px 2px rgba(60,40,140,.4); }
+      .shop-modal-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .shop-modal-close { width: 18px; height: 18px; border: 0; border-radius: 50%; cursor: pointer; flex-shrink: 0; background: radial-gradient(circle at 35% 30%, #fff 0 18%, #ff8fd0 48%); box-shadow: inset 0 -1px 2px rgba(0,0,0,.2); }
+      .shop-modal-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; padding: 24px; overflow-y: auto; }
+      .shop-gallery-main { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(110,90,200,.25); }
+      .shop-gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .shop-thumbs { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+      .shop-thumbs button { width: 56px; height: 56px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: #fff; box-shadow: 0 0 0 2px rgba(150,130,230,.35); opacity: .7; }
+      .shop-thumbs button.active { opacity: 1; box-shadow: 0 0 0 2.5px #8f7bff; }
+      .shop-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .shop-detail h2 { font-family: var(--pixel); font-size: 16px; line-height: 1.5; color: var(--y-ink); margin: 6px 0 12px; }
+      .shop-desc { font-size: 15px; line-height: 1.7; color: var(--text); margin: 16px 0 20px; }
+      .shop-desc p { margin: 0 0 10px; }
+      .shop-desc ul { margin: 0 0 10px; padding-left: 20px; }
+      .shop-detail .shop-buy { display: inline-block; font-size: 15px; padding: 11px 24px; }
+      .shop-checkout-hint { font-size: 12px; color: var(--text-2); margin-top: 10px; }
+
+
+      /* ── Cart ── */
+      .cart-fab {
+        position: fixed; right: 22px; bottom: 22px; z-index: 900; display: none;
+        align-items: center; gap: 10px; border: 0; cursor: pointer;
+        font-family: var(--y-font); font-size: 15px; letter-spacing: .05em; color: #fff;
+        padding: 12px 20px; border-radius: 999px; background: var(--y-jelly);
+        box-shadow: 0 8px 24px rgba(123,108,255,.5), inset 0 -2px 4px rgba(60,30,160,.3);
+        text-shadow: 0 1px 1px rgba(40,20,120,.4); transition: transform .15s;
+      }
+      .cart-fab.show { display: inline-flex; }
+      .cart-fab:hover { transform: translateY(-2px); }
+      .cart-fab.bump { animation: cart-bump .4s; }
+      @keyframes cart-bump { 40% { transform: scale(1.15); } }
+      .cart-count { background: #fff; color: #6b5be8; border-radius: 999px; min-width: 24px; padding: 1px 7px; font-size: 13px; text-shadow: none; text-align: center; }
+
+      .cart-panel { position: fixed; inset: 0; z-index: 9998; display: none; justify-content: flex-end; background: rgba(30,20,70,.45); backdrop-filter: blur(3px); }
+      .cart-panel.open { display: flex; }
+      .cart-win {
+        width: min(420px, 100%); height: 100%; display: flex; flex-direction: column;
+        background: rgba(246,244,255,.97); border-left: 1.5px solid #fff;
+        box-shadow: -12px 0 40px rgba(40,20,120,.3); animation: cart-in .25s ease-out;
+      }
+      @keyframes cart-in { from { transform: translateX(40px); opacity: .4; } }
+      .cart-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--y-bar); color: #fff; font-family: var(--y-font); font-size: 16px; letter-spacing: .06em; text-shadow: 0 1px 2px rgba(60,40,140,.4); }
+      .cart-lines { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+      .cart-line { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(255,255,255,.8); box-shadow: inset 0 0 0 1px rgba(150,130,230,.3); }
+      .cart-line img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+      .cart-line-name { font-weight: 800; color: var(--y-ink); font-size: 14px; line-height: 1.3; }
+      .cart-line-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; word-break: break-word; }
+      .cart-line-price { font-family: var(--y-font); font-size: 13px; color: #5a4fc4; margin-top: 4px; }
+      .cart-line-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+      .qty { display: inline-flex; align-items: center; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(150,130,230,.45); }
+      .qty button { width: 28px; height: 28px; border: 0; background: none; cursor: pointer; color: #5a4fc4; font-size: 15px; font-weight: 800; }
+      .qty span { min-width: 22px; text-align: center; font-weight: 800; color: var(--y-ink); font-size: 14px; }
+      .cart-remove { border: 0; background: none; color: #9a8fd8; cursor: pointer; font-size: 12px; padding: 0; }
+      .cart-remove:hover { color: #e0508a; }
+      .cart-empty { text-align: center; color: var(--text-2); padding: 50px 10px; }
+      .cart-foot { padding: 16px 18px 20px; border-top: 1px solid rgba(150,130,230,.25); background: rgba(255,255,255,.6); }
+      .cart-ful { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+      .cart-ful label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; cursor: pointer; background: #fff; box-shadow: inset 0 0 0 1px rgba(150,130,230,.35); font-size: 14px; color: var(--y-ink); }
+      .cart-ful label:has(input:checked) { box-shadow: inset 0 0 0 2px #8f7bff; background: #f3f0ff; }
+      .cart-ful input { accent-color: #7b6cff; }
+      .cart-ful small { color: var(--text-2); margin-left: auto; white-space: nowrap; }
+      .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-weight: 800; color: var(--y-ink); }
+      .cart-total span:last-child { font-family: var(--y-font); font-size: 18px; color: #5a4fc4; }
+      .cart-checkout { width: 100%; border: 0; cursor: pointer; font-size: 16px !important; padding: 13px !important; }
+      .cart-checkout:disabled { opacity: .6; cursor: wait; }
+      .cart-error { color: #d0386e; font-size: 13px; margin-top: 10px; display: none; }
+      .cart-test { font-size: 12px; color: #a06a00; background: #fff6dc; border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; display: none; }
+      .cart-hint { font-size: 12px; color: var(--text-2); text-align: center; margin-top: 8px; }
+
+      /* product modal: options */
+      .opt-label { font-family: var(--y-font); font-size: 12px; color: #6a5fd0; letter-spacing: .05em; margin: 16px 0 8px; }
+      .opt-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+      .opt-pills button { border: 0; cursor: pointer; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px; background: #fff; color: #5a4fc4; box-shadow: inset 0 0 0 1.5px rgba(150,130,230,.45); }
+      .opt-pills button.active { background: var(--y-jelly); color: #fff; box-shadow: 0 3px 10px rgba(123,108,255,.4); }
+      .opt-pills button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+      .opt-input { width: 100%; box-sizing: border-box; border: 0; border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(150,130,230,.45); }
+      .opt-input:focus { outline: none; box-shadow: inset 0 0 0 2px #8f7bff, 0 0 0 4px rgba(143,123,255,.2); }
+      .opt-err { color: #d0386e; font-size: 13px; margin-top: 6px; min-height: 1em; }
+      .add-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+      .add-row .shop-buy { border: 0; cursor: pointer; }
+      .shop-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 10000; background: rgba(46,37,128,.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; display: none; box-shadow: 0 8px 24px rgba(40,20,120,.35); }
+      .shop-banner { border-radius: 18px; padding: 16px 20px; margin-bottom: 22px; background: linear-gradient(90deg, #e9fff5, #eef0ff); box-shadow: inset 0 0 0 1.5px rgba(80,200,150,.45); color: #1f5d47; font-weight: 700; }
+
+      @media (max-width: 700px) {
+        .cart-fab { right: 14px; bottom: 14px; }
+        .shop-container { padding: 24px 14px 50px; }
+        .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .shop-card { padding: 8px !important; }
+        .shop-name { font-size: 14px; }
+        .shop-row { flex-direction: column; align-items: stretch; }
+        .shop-price, .shop-buy { text-align: center; }
+        .shop-modal-body { grid-template-columns: 1fr; padding: 16px; gap: 16px; }
+      }
+    </style>
   </head>
 
   <body>
@@ -16,14 +187,408 @@
       <a href="calendar.html">Events</a>
       <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
+      <a href="shop.html" class="nav-active">Shop</a>
       <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
-    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:20px;text-align:center;padding:40px 20px;">
-      <p style="font-family:var(--pixel);font-size:11px;color:var(--text-2)">Redirecting to Pixipi Shop…</p>
-      <a href="https://pixipiexe.square.site" style="font-family:var(--pixel);font-size:10px;color:var(--lav-5);">Click here if not redirected →</a>
+    <div class="shop-container">
+      <h1>Shop</h1>
+      <p class="shop-sub">Official PIXIPI.exe merch ♡ Checkout is handled securely by Square.</p>
+      <div id="shopBanner"></div>
+      <div class="shop-filters" id="shopFilters"></div>
+      <div class="shop-grid" id="shopGrid">
+        <div class="shop-skel"></div><div class="shop-skel"></div><div class="shop-skel"></div><div class="shop-skel"></div>
+      </div>
+      <p class="shop-note">
+        Questions about orders or pickup? <a href="contact.html">Contact us</a> ·
+        <a href="https://pixipiexe.square.site" target="_blank" rel="noopener">Open the full store <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </p>
     </div>
 
+    <div class="shop-modal" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
+      <div class="shop-modal-win">
+        <div class="shop-modal-bar"><span id="shopModalBar"></span><button class="shop-modal-close" aria-label="Close" onclick="closeProduct()"></button></div>
+        <div class="shop-modal-body" id="shopModalBody"></div>
+      </div>
+    </div>
+
+    <button class="cart-fab" id="cartFab" onclick="openCart()" aria-label="Open cart"><i class="fa-solid fa-bag-shopping"></i> Cart <span class="cart-count" id="cartCount">0</span></button>
+
+    <div class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cart-win">
+        <div class="cart-bar"><span><i class="fa-solid fa-bag-shopping"></i> Your cart</span><button class="shop-modal-close" aria-label="Close cart" onclick="closeCart()"></button></div>
+        <div class="cart-lines" id="cartLines"></div>
+        <div class="cart-foot" id="cartFoot">
+          <div class="cart-test" id="cartTest"><i class="fa-solid fa-flask"></i> Test mode — no real money will be charged.</div>
+          <div class="cart-ful">
+            <label><input type="radio" name="ful" value="pickup" checked> <i class="fa-solid fa-ticket"></i> Pick up at a PIXIPI.exe event <small>Free</small></label>
+            <label><input type="radio" name="ful" value="shipping"> <i class="fa-solid fa-truck"></i> Ship to me <small id="shipFee"></small></label>
+          </div>
+          <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <button class="shop-buy cart-checkout" id="checkoutBtn" onclick="checkout()"><i class="fa-solid fa-lock"></i> Checkout</button>
+          <div class="cart-error" id="cartError"></div>
+          <div class="cart-hint">You'll pay on Square's secure checkout page.</div>
+        </div>
+      </div>
+    </div>
+    <div class="shop-toast" id="shopToast"></div>
+
+    <footer>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>·</span>
+      <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
+      <span>·</span>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
+    </footer>
+
+    <script>
+      // Products are read live from the Square Online storefront (public, read-only).
+      // Checkout goes through our worker, which builds a Square payment link.
+      const STORE_URL = 'https://pixipiexe.square.site';
+      const API_URL = 'https://api.cocolee-k2.workers.dev/api';
+      const PRODUCTS_API = 'https://cdn5.editmysite.com/app/store/api/v28/editor/users/155843566/sites/578206563352044317/products?per_page=100&include=images,categories,skus,modifiers';
+      const CART_KEY = 'pixipi-cart-v1';
+      // On-site cart + checkout. Off until Square production checkout is set up.
+      const CART_ON = false;
+
+      let products = [];
+      let activeCat = 'All';
+      let cartEnabled = false;
+      let shippingFeeCents = 0;
+      let cart = [];
+
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+      const money = cents => '$' + (cents / 100).toFixed(2);
+
+      // Keep only a few formatting tags from Square's description HTML.
+      function cleanHtml(html) {
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
+        const ALLOWED = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'UL', 'OL', 'LI']);
+        const walk = node => [...node.childNodes].map(n => {
+          if (n.nodeType === 3) return esc(n.textContent);
+          if (n.nodeType !== 1) return '';
+          const inner = walk(n);
+          if (!ALLOWED.has(n.tagName)) return inner;
+          const t = n.tagName.toLowerCase();
+          return t === 'br' ? '<br>' : `<${t}>${inner}</${t}>`;
+        }).join('');
+        return walk(doc.body);
+      }
+
+      function normalize(p) {
+        const imgs = (p.images?.data || []).map(i => ({
+          sm: safeUrl(i.absolute_urls?.['640'] || i.absolute_url),
+          lg: safeUrl(i.absolute_urls?.['1280'] || i.absolute_url),
+        })).filter(i => i.sm);
+        if (!imgs.length && p.thumbnail?.data?.absolute_url) {
+          const u = safeUrl(p.thumbnail.data.absolute_url);
+          if (u) imgs.push({ sm: u + '?width=640', lg: u });
+        }
+        const b = p.badges || {};
+        const skus = (p.skus?.data || []).map(s => ({
+          id: s.square_id, name: s.name, soldOut: !!s.sold_out,
+          cents: s.price?.current_subunits ?? Math.round((s.price?.current || 0) * 100),
+        }));
+        const textMod = (p.modifiers?.data || []).find(m => m.type === 'text');
+        return {
+          id: p.id,
+          name: p.name,
+          cats: (p.categories?.data || []).map(c => c.name),
+          price: p.price?.low_formatted || '',
+          regular: p.price?.regular_low_formatted && p.on_sale ? p.price.regular_low_formatted : '',
+          soldOut: !!b.out_of_stock,
+          lowStock: !!b.low_stock,
+          onSale: !!(b.on_sale || p.on_sale),
+          desc: p.short_description || '',
+          url: safeUrl(p.absolute_site_link) || STORE_URL,
+          imgs, skus,
+          text: textMod ? { name: textMod.name, required: textMod.min_selected > 0 } : null,
+        };
+      }
+
+      function tagHtml(p) {
+        if (p.soldOut) return '<span class="shop-tag sold">Sold out</span>';
+        if (p.onSale) return '<span class="shop-tag sale">Sale</span>';
+        if (p.lowStock) return '<span class="shop-tag">Low stock</span>';
+        return '';
+      }
+      function priceHtml(p) {
+        return `<span class="shop-price">${p.regular ? `<s>${esc(p.regular)}</s>` : ''}${esc(p.price)}</span>`;
+      }
+      const needsChoice = p => p.skus.length > 1 || !!p.text;
+
+      function renderFilters() {
+        const cats = ['All', ...new Set(products.flatMap(p => p.cats))];
+        const el = document.getElementById('shopFilters');
+        el.innerHTML = cats.length > 2 ? cats.map(c =>
+          `<button class="filter-btn${c === activeCat ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('') : '';
+        el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { activeCat = b.dataset.cat; renderFilters(); renderGrid(); }));
+      }
+
+      function cardAction(p) {
+        if (!cartEnabled) return `<a class="shop-buy" href="${esc(p.url)}" target="_blank" rel="noopener">${p.soldOut ? 'View' : 'Buy'}</a>`;
+        if (p.soldOut) return `<span class="shop-buy" style="opacity:.55">Sold out</span>`;
+        return `<button class="shop-buy" data-add="${esc(p.id)}" style="border:0;cursor:pointer">${needsChoice(p) ? 'Choose' : '<i class="fa-solid fa-plus"></i> Add'}</button>`;
+      }
+
+      function renderGrid() {
+        const list = products.filter(p => activeCat === 'All' || p.cats.includes(activeCat));
+        document.getElementById('shopGrid').innerHTML = list.map(p => `
+          <div class="shop-card" role="button" tabindex="0" data-id="${esc(p.id)}" aria-label="${esc(p.name)}">
+            <div class="shop-img${p.soldOut ? ' sold-out' : ''}">
+              ${tagHtml(p)}
+              ${p.imgs[0] ? `<img src="${esc(p.imgs[0].sm)}" alt="${esc(p.name)}" loading="lazy">` : `<img src="images/logo.jpg" alt="">`}
+            </div>
+            <div class="shop-info">
+              ${p.cats[0] ? `<div class="shop-cat">${esc(p.cats[0])}</div>` : ''}
+              <div class="shop-name">${esc(p.name)}</div>
+              <div class="shop-row">${priceHtml(p)}${cardAction(p)}</div>
+            </div>
+          </div>`).join('');
+        document.querySelectorAll('.shop-card').forEach(card => {
+          const open = e => {
+            const add = e.target.closest('[data-add]');
+            if (add) {
+              e.stopPropagation();
+              const p = products.find(x => x.id === add.dataset.add);
+              if (needsChoice(p)) openProduct(p.id); else addToCart(p, p.skus[0], 1, '');
+              return;
+            }
+            if (!e.target.closest('a.shop-buy')) openProduct(card.dataset.id);
+          };
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
+        });
+      }
+
+      // ── Product detail ──
+      function openProduct(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('shopModalBar').textContent = p.name;
+        const imgs = p.imgs.length ? p.imgs : [{ sm: 'images/logo.jpg', lg: 'images/logo.jpg' }];
+        const avail = p.skus.filter(s => !s.soldOut);
+        let chosen = p.skus.length === 1 ? p.skus[0] : null;
+        let qty = 1;
+
+        const optionsHtml = !cartEnabled ? '' : `
+          ${p.skus.length > 1 ? `<div class="opt-label">Choose your member</div>
+            <div class="opt-pills" id="optSkus">${p.skus.map(s =>
+              `<button data-sku="${esc(s.id)}" ${s.soldOut ? 'disabled' : ''}>${esc(s.name)}</button>`).join('')}</div>` : ''}
+          ${p.text ? `<div class="opt-label">${esc(p.text.name)}${p.text.required ? ' *' : ''}</div>
+            <input class="opt-input" id="optText" maxlength="150" placeholder="Name to write on your cheki">` : ''}
+          <div class="opt-err" id="optErr"></div>
+          <div class="add-row">
+            <div class="qty"><button id="qtyMinus" aria-label="Less">−</button><span id="qtyVal">1</span><button id="qtyPlus" aria-label="More">+</button></div>
+            <button class="shop-buy" id="addBtn" ${!avail.length ? 'disabled' : ''}><i class="fa-solid fa-bag-shopping"></i> ${avail.length ? 'Add to cart' : 'Sold out'}</button>
+          </div>`;
+
+        document.getElementById('shopModalBody').innerHTML = `
+          <div>
+            <div class="shop-gallery-main"><img id="shopMainImg" src="${esc(imgs[0].lg)}" alt="${esc(p.name)}"></div>
+            ${imgs.length > 1 ? `<div class="shop-thumbs">${imgs.map((im, i) =>
+              `<button class="${i === 0 ? 'active' : ''}" data-lg="${esc(im.lg)}" aria-label="Image ${i + 1}"><img src="${esc(im.sm)}" alt=""></button>`).join('')}</div>` : ''}
+          </div>
+          <div class="shop-detail">
+            ${p.cats[0] ? `<div class="shop-cat">${esc(p.cats.join(' · '))}</div>` : ''}
+            <h2 id="shopModalTitle">${esc(p.name)}</h2>
+            ${priceHtml(p)} ${tagHtml(p).replace('shop-tag', 'shop-tag" style="position:static;display:inline-block;margin-left:6px')}
+            ${optionsHtml}
+            ${p.desc ? `<div class="shop-desc">${cleanHtml(p.desc)}</div>` : ''}
+            ${cartEnabled ? '' : `<a class="shop-buy" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="fa-solid fa-bag-shopping"></i> ${p.soldOut ? 'View on Square' : 'Buy on Square'}</a>
+              <div class="shop-checkout-hint">Opens Square's secure checkout in a new tab.</div>`}
+          </div>`;
+
+        document.querySelectorAll('.shop-thumbs button').forEach(b => b.addEventListener('click', () => {
+          document.getElementById('shopMainImg').src = b.dataset.lg;
+          document.querySelectorAll('.shop-thumbs button').forEach(x => x.classList.toggle('active', x === b));
+        }));
+
+        if (cartEnabled) {
+          const err = document.getElementById('optErr');
+          document.querySelectorAll('#optSkus button').forEach(b => b.addEventListener('click', () => {
+            chosen = p.skus.find(s => s.id === b.dataset.sku);
+            document.querySelectorAll('#optSkus button').forEach(x => x.classList.toggle('active', x === b));
+            err.textContent = '';
+          }));
+          const setQty = n => { qty = Math.max(1, Math.min(20, n)); document.getElementById('qtyVal').textContent = qty; };
+          document.getElementById('qtyMinus').onclick = () => setQty(qty - 1);
+          document.getElementById('qtyPlus').onclick = () => setQty(qty + 1);
+          const textEl = document.getElementById('optText');
+          if (textEl) textEl.addEventListener('input', () => { err.textContent = ''; });
+          document.getElementById('addBtn').onclick = () => {
+            if (!chosen) { err.textContent = 'Choose a member first.'; return; }
+            const text = textEl ? textEl.value.trim() : '';
+            if (p.text?.required && !text) { err.textContent = `Enter a ${p.text.name.toLowerCase()} first.`; textEl.focus(); return; }
+            addToCart(p, chosen, qty, text);
+            closeProduct();
+          };
+        }
+
+        document.getElementById('shopModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        history.replaceState(null, '', '#' + p.id);
+      }
+
+      function closeProduct() {
+        document.getElementById('shopModal').classList.remove('open');
+        document.body.style.overflow = '';
+        history.replaceState(null, '', location.pathname);
+      }
+      document.getElementById('shopModal').addEventListener('click', e => { if (e.target.id === 'shopModal') closeProduct(); });
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('shopModal').classList.contains('open')) closeProduct();
+        else if (document.getElementById('cartPanel').classList.contains('open')) closeCart();
+      });
+
+      // ── Cart ──
+      function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} renderCart(); }
+      function loadCart() {
+        try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { cart = []; }
+        // Drop anything that no longer exists or is sold out.
+        cart = (Array.isArray(cart) ? cart : []).filter(l => {
+          const p = products.find(x => x.id === l.product_id);
+          const s = p?.skus.find(x => x.id === l.sku_id);
+          return p && s && !s.soldOut;
+        });
+      }
+      function lineInfo(l) {
+        const p = products.find(x => x.id === l.product_id);
+        const s = p?.skus.find(x => x.id === l.sku_id);
+        return { p, s };
+      }
+      function addToCart(p, sku, qty, text) {
+        const same = cart.find(l => l.product_id === p.id && l.sku_id === sku.id && (l.text || '') === (text || ''));
+        if (same) same.quantity = Math.min(20, same.quantity + qty);
+        else cart.push({ product_id: p.id, sku_id: sku.id, quantity: qty, text });
+        saveCart();
+        const fab = document.getElementById('cartFab');
+        fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump');
+        toast(`Added ${p.name}${sku.name && sku.name !== 'Regular' ? ` (${sku.name})` : ''}`);
+      }
+      function toast(msg) {
+        const t = document.getElementById('shopToast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(toast._t); toast._t = setTimeout(() => { t.style.display = 'none'; }, 1800);
+      }
+
+      function renderCart() {
+        const count = cart.reduce((n, l) => n + l.quantity, 0);
+        document.getElementById('cartCount').textContent = count;
+        document.getElementById('cartFab').classList.toggle('show', cartEnabled && count > 0);
+        const linesEl = document.getElementById('cartLines');
+        const foot = document.getElementById('cartFoot');
+        if (!cart.length) {
+          linesEl.innerHTML = '<div class="cart-empty"><i class="fa-solid fa-bag-shopping" style="font-size:28px;opacity:.5"></i><p>Your cart is empty.</p></div>';
+          foot.style.display = 'none';
+          return;
+        }
+        foot.style.display = '';
+        let subtotal = 0;
+        linesEl.innerHTML = cart.map((l, i) => {
+          const { p, s } = lineInfo(l);
+          subtotal += s.cents * l.quantity;
+          const sub = [s.name !== 'Regular' ? s.name : '', l.text ? `${p.text?.name || 'Note'}: ${l.text}` : ''].filter(Boolean).join(' · ');
+          return `<div class="cart-line">
+            <img src="${esc(p.imgs[0]?.sm || 'images/logo.jpg')}" alt="">
+            <div><div class="cart-line-name">${esc(p.name)}</div>
+              ${sub ? `<div class="cart-line-sub">${esc(sub)}</div>` : ''}
+              <div class="cart-line-price">${money(s.cents * l.quantity)}</div></div>
+            <div class="cart-line-right">
+              <div class="qty"><button data-dec="${i}" aria-label="Less">−</button><span>${l.quantity}</span><button data-inc="${i}" aria-label="More">+</button></div>
+              <button class="cart-remove" data-rm="${i}">Remove</button>
+            </div></div>`;
+        }).join('');
+        document.getElementById('cartSubtotal').textContent = money(subtotal);
+        linesEl.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { const l = cart[b.dataset.inc]; l.quantity = Math.min(20, l.quantity + 1); saveCart(); });
+        linesEl.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { const l = cart[b.dataset.dec]; if (l.quantity > 1) { l.quantity--; saveCart(); } });
+        linesEl.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { cart.splice(Number(b.dataset.rm), 1); saveCart(); });
+      }
+      function openCart() {
+        document.getElementById('cartError').style.display = 'none';
+        renderCart();
+        document.getElementById('cartPanel').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeCart() {
+        document.getElementById('cartPanel').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('cartPanel').addEventListener('click', e => { if (e.target.id === 'cartPanel') closeCart(); });
+
+      async function checkout() {
+        const btn = document.getElementById('checkoutBtn');
+        const err = document.getElementById('cartError');
+        err.style.display = 'none';
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Starting checkout…';
+        try {
+          const fulfillment = document.querySelector('input[name="ful"]:checked').value;
+          const res = await fetch(`${API_URL}/shop/checkout`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: cart, fulfillment }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.url) throw new Error(data.error || 'Could not start checkout. Please try again.');
+          location.href = data.url;
+        } catch (e) {
+          err.textContent = e.message;
+          err.style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-lock"></i> Checkout';
+        }
+      }
+
+      async function loadStatus() {
+        if (!CART_ON) return;
+        try {
+          const s = await fetch(`${API_URL}/shop/status`).then(r => r.json());
+          cartEnabled = !!s.enabled;
+          shippingFeeCents = s.shipping_fee_cents || 0;
+          document.getElementById('cartTest').style.display = s.mode === 'sandbox' ? 'block' : 'none';
+          document.getElementById('shipFee').textContent = shippingFeeCents ? '+' + money(shippingFeeCents) : '';
+        } catch (e) { cartEnabled = false; }
+      }
+
+      async function loadShop() {
+        try {
+          const [res] = await Promise.all([fetch(PRODUCTS_API), loadStatus()]);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          products = (json.data || []).filter(p => p.visibility === 'visible').map(normalize);
+          if (!products.length) throw new Error('empty');
+          products.sort((a, b) => a.soldOut - b.soldOut);
+
+          const params = new URLSearchParams(location.search);
+          if (params.get('order') === 'success') {
+            localStorage.removeItem(CART_KEY);
+            document.getElementById('shopBanner').innerHTML =
+              '<div class="shop-banner"><i class="fa-solid fa-heart"></i> Thank you for your order! A receipt is on its way to your email ♡</div>';
+            history.replaceState(null, '', location.pathname);
+          }
+          loadCart();
+          renderFilters();
+          renderGrid();
+          renderCart();
+          const hash = location.hash.slice(1);
+          if (hash) openProduct(hash);
+        } catch (e) {
+          console.error('Shop load failed:', e);
+          document.getElementById('shopGrid').outerHTML = `
+            <div class="shop-state">
+              <p>Our store is taking a little nap. You can still shop directly on Square ♡</p>
+              <a class="win98-btn win98-btn-primary" href="${STORE_URL}" target="_blank" rel="noopener">Visit our store →</a>
+            </div>`;
+        }
+      }
+      loadShop();
+    </script>
     <script src="nav.js"></script>
   </body>
 </html>

@@ -647,7 +647,7 @@ function filterEvents(type) {
         <div class="list-item">
           <div class="list-item-info">
             <h4>${event.title} <span style="font-size:11px;font-weight:400;opacity:0.5;">· ${eventType}</span></h4>
-            <p>${event.date ? new Date(event.date).toLocaleString() : '<strong>TBD</strong>'}</p>
+            <p>${event.date ? new Date(event.date).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '<strong>TBD</strong>'}</p>
             ${getStoredEventCategory(event) ? `<p class="item-meta"><i class="fa-solid fa-tag"></i> ${getStoredEventCategory(event)}</p>` : ''}
             ${event.location ? `<p class="item-meta"><i class="fa-solid fa-location-dot"></i> ${event.location}</p>` : ''}
             ${isPast ? '<p class="item-past">PAST EVENT</p>' : ''}

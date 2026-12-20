@@ -3,8 +3,19 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the members of PIXIPI.exe: Buzzly, Kokona, Shani, Tokiyo and Moeka.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="Members - Pixipi">
+    <meta property="og:description" content="Meet the members of PIXIPI.exe: Buzzly, Kokona, Shani, Tokiyo and Moeka.">
+    <meta property="og:url" content="https://pixipiexe.com/members.html">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <title>Members - Pixipi</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
@@ -168,13 +179,15 @@
         membersData.filter(m => !m.hidden).forEach(member => {
           const memberCard = document.createElement('div');
           memberCard.className = 'member-card';
-          memberCard.style.borderColor = member.colorHex;
-          memberCard.style.boxShadow = `0 0 14px ${member.colorHex}44`;
+          memberCard.style.setProperty('--mc', member.colorHex);
           memberCard.innerHTML = `
-            <div class="member-card-level">Lv ${member.level}</div>
-            <img src="${member.image}" alt="${member.name}">
-            <h3 style="color:${member.colorHex}">${member.name}</h3>
-            ${member.trainee ? `<div class="member-card-trainee-badge">研修生</div>` : ''}
+            <div class="member-card-bar"><span>${member.name.toLowerCase()}.exe</span><span>Lv ${member.level}</span></div>
+            <div class="member-card-body">
+              <img src="${member.image}" alt="${member.name}">
+              <h3>${member.name}</h3>
+              <div class="member-card-sub">${member.mbti || ''}${member.mbti && member.color ? ' · ' : ''}${member.color || ''}</div>
+              ${member.trainee ? `<div class="member-card-trainee-badge">Trainee</div>` : ''}
+            </div>
           `;
           memberCard.addEventListener('click', () => showMemberDetail(member));
           memberGrid.appendChild(memberCard);
@@ -218,7 +231,7 @@
                 <img src="${member.image}" alt="${member.name}" class="detail-image" style="border-color:${member.colorHex};box-shadow:0 0 16px ${member.colorHex}66">
                 <div class="detail-info">
                   <h2 style="color:${member.colorHex};text-shadow:0 0 12px ${member.colorHex}66">${member.name}</h2>
-                  ${member.trainee ? `<div style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--orange);border:1px solid var(--orange);border-radius:3px;padding:3px 8px;display:inline-block;margin-bottom:10px">研修生 Trainee</div>` : ''}
+                  ${member.trainee ? `<div class="trainee-tag" style="margin-bottom:10px">研修生 · Trainee</div>` : ''}
                   <div class="member-color-swatch">
                     <span class="swatch-dot" style="background:${member.colorHex}"></span>
                     <span class="swatch-label">${member.color}</span>

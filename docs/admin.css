@@ -1189,3 +1189,12 @@ button[type="submit"]:disabled { opacity: 0.4; cursor: not-allowed; }
   .song-link-row .song-link-platform,
   .song-credit-row .song-credit-role { width: 100%; }
 }
+
+/* Collapse button styled as a menu row */
+.sidebar-toggle { display: flex !important; align-items: center; gap: 10px; font-size: 13px; }
+.sidebar-toggle .sidebar-icon i { transition: transform .25s; }
+.sidebar.collapsed .sidebar-toggle .sidebar-icon i { transform: rotate(180deg); }
+@media (max-width: 900px) {
+  .sidebar-toggle .sidebar-icon i { transform: none !important; }
+  .sidebar-toggle .sidebar-label { display: inline !important; }
+}

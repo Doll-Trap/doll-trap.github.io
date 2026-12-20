@@ -3,8 +3,19 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PIXIPI.exe — Seattle idol group. Pixel dreams, endless sparkle.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="PIXIPI.exe - Seattle Idol Group">
+    <meta property="og:description" content="PIXIPI.exe — Seattle idol group. Pixel dreams, endless sparkle.">
+    <meta property="og:url" content="https://pixipiexe.com/">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <title>PIXIPI.exe - Seattle Idol Group</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
@@ -72,34 +83,34 @@
     <div class="members-section">
       <div class="members-badge">♡ Members ♡</div>
       <div class="members">
-        <a class="member" href="members.html" style="border-color:rgba(244,114,182,0.5)">
+        <a class="member" href="members.html" style="--mc:#f472b6">
           <img src="images/buzzly-chibi.png" alt="Buzzly">
           <h3 style="color:#f472b6">Buzzly</h3>
         </a>
-        <a class="member" href="members.html" style="border-color:rgba(96,165,250,0.5)">
+        <a class="member" href="members.html" style="--mc:#60a5fa">
           <img src="images/kokona-chibi.png" alt="Kokona">
           <h3 style="color:#60a5fa">Kokona</h3>
         </a>
-        <a class="member" href="members.html" style="border-color:rgba(248,113,113,0.4)">
+        <a class="member" href="members.html" style="--mc:#f87171">
           <img src="images/shani-chibi.png" alt="Shani">
           <h3 style="color:#f87171">Shani</h3>
         </a>
-        <a class="member" href="members.html" style="border-color:rgba(251,146,60,0.4)">
+        <a class="member" href="members.html" style="--mc:#fb923c">
           <img src="images/tokiyo-chibi.png" alt="Tokiyo">
           <h3 style="color:#fb923c">Tokiyo</h3>
-          <span style="font-family:'Press Start 2P',monospace;font-size:6px;color:var(--text-2)">研修生</span>
+          <span class="trainee-tag">Trainee</span>
         </a>
-        <a class="member" href="members.html" style="border-color:rgba(192,132,252,0.4)">
+        <a class="member" href="members.html" style="--mc:#c084fc">
           <img src="images/moeka-chibi.png" alt="Moeka">
           <h3 style="color:#c084fc">Moeka</h3>
-          <span style="font-family:'Press Start 2P',monospace;font-size:6px;color:var(--text-2)">研修生</span>
+          <span class="trainee-tag">Trainee</span>
         </a>
       </div>
     </div>
 
     <!-- Upcoming Event Section -->
     <div class="upcoming-event-section">
-      <div class="upcoming-event-label">Upcoming Event!</div>
+      <div class="upcoming-event-label" id="upcomingLabel">Upcoming Event!</div>
       <div id="nextPerformance">
         <p style="text-align:center;color:#999;padding:40px 0;">Loading…</p>
       </div>
@@ -236,6 +247,39 @@
         document.getElementById('cdSeconds').textContent = seconds;
       }
 
+      // No upcoming event → feature the newest song instead of an empty box
+      async function showLatestRelease(el) {
+        try {
+          const songs = await fetch(`${API_URL}/songs`).then(r => r.json());
+          if (!Array.isArray(songs) || !songs.length) return false;
+          const s = songs[0];
+          const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+          const d = s.release_date ? new Date(s.release_date.length === 10 ? s.release_date + 'T00:00' : s.release_date) : null;
+          const date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+          let links = [];
+          try { links = typeof s.links === 'string' ? JSON.parse(s.links) : (s.links || []); } catch (e) {}
+          const spotify = links.find(l => l.platform === 'Spotify') || links[0];
+          document.getElementById('upcomingLabel').textContent = 'New Release!';
+          el.innerHTML = `
+            <div class="ue-release">
+              ${s.cover_url ? `<a href="media.html#song-${s.id}"><img class="ue-release-cover" src="${esc(s.cover_url)}" alt="${esc(s.title)}"></a>` : ''}
+              <div class="ue-release-info">
+                <div class="ue-badge">Single</div>
+                <h2 class="ue-title"><a href="media.html#song-${s.id}" class="ue-title-link">${esc(s.title)}</a></h2>
+                <div class="ue-meta">
+                  <span><i class="fa-solid fa-user"></i> ${esc(s.artist || 'PIXIPI.exe')}</span>
+                  ${date ? `<span><i class="fa-regular fa-calendar"></i> Out ${date}</span>` : ''}
+                </div>
+                <div class="ue-actions">
+                  ${spotify ? `<a href="${esc(spotify.url)}" target="_blank" rel="noopener" class="ue-btn-primary"><i class="fa-solid fa-play"></i> Listen Now</a>` : ''}
+                  <a href="media.html#song-${s.id}" class="ue-btn-secondary">All Platforms</a>
+                </div>
+              </div>
+            </div>`;
+          return true;
+        } catch (e) { return false; }
+      }
+
       async function loadNextEvent() {
         try {
           const response = await fetch(`${API_URL}/events`);
@@ -249,7 +293,9 @@
           const el = document.getElementById('nextPerformance');
 
           if (upcomingEvents.length === 0) {
-            el.innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;">No upcoming events scheduled</p>';
+            if (!(await showLatestRelease(el))) {
+              el.innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;">No upcoming events scheduled</p>';
+            }
             return;
           }
 

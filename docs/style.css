@@ -786,6 +786,18 @@ nav #loginNavBtn:hover {
 }
 
 .ue-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ue-release { display: flex; gap: 24px; align-items: center; }
+.ue-release-cover {
+  width: 180px; height: 180px; object-fit: cover; display: block; flex-shrink: 0;
+  border: 2px solid var(--w-dark); box-shadow: 4px 4px 0 var(--lav-3);
+  transition: transform .2s;
+}
+.ue-release-cover:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--lav-3); }
+.ue-release-info { min-width: 0; }
+@media (max-width: 600px) {
+  .ue-release { flex-direction: column; text-align: center; }
+  .ue-release .ue-meta, .ue-release .ue-actions { justify-content: center; }
+}
 
 .ue-btn-primary {
   font-family: var(--pixel); font-size: 13px; padding: 8px 16px;
@@ -2533,8 +2545,9 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   padding-right: 32px;
 }
 .msg-wall-from {
-  font-family: var(--pixel);
-  font-size: 8px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
   color: var(--lav-4);
   text-align: right;
 }
@@ -2549,8 +2562,10 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   -webkit-box-orient: vertical;
 }
 .msg-wall-to {
-  font-family: var(--pixel);
-  font-size: 8px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
 }
 .msg-ticker-cta { font-size: 14px; color: var(--text-2); margin-top: 10px; }
 .msg-ticker-cta a { color: var(--lav-5); text-decoration: none; }
@@ -2684,7 +2699,7 @@ footer span { color: var(--lav-3); margin: 0 6px; }
 .cal-main {
   background-color: var(--lav-2);
   background-image:
-    linear-gradient(rgba(223,225,248,0.72), rgba(223,225,248,0.72)),
+    linear-gradient(rgba(223,225,248,0.62), rgba(223,225,248,0.62)),
     url('images/logo.jpg');
   background-size: auto, 100% auto;
   background-position: center, center 45%;
@@ -3283,3 +3298,84 @@ footer span { color: var(--lav-3); margin: 0 6px; }
   0%, 100% { opacity: 0.4; }
   50%       { opacity: 1; }
 }
+
+
+/* ═══════════ Visual polish (Dec 2026) ═══════════ */
+
+/* Member colour stripe under the nav & above the footer */
+nav:not(.sidebar-nav)::after, footer::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg,
+    #f472b6 0 20%, #60a5fa 20% 40%, #f87171 40% 60%, #fb923c 60% 80%, #c084fc 80% 100%);
+  pointer-events: none;
+}
+nav:not(.sidebar-nav)::after { bottom: -6px; }
+footer { position: relative; }
+footer::before { top: 0; }
+
+/* Readable trainee tag */
+.trainee-tag {
+  display: inline-block;
+  font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  color: #fff; background: var(--mc, var(--lav-4));
+  padding: 1px 8px; border: 1px solid var(--w-dark);
+}
+
+/* Homepage member chips: member colour + bounce */
+.members .member[style*="--mc"] { border-color: var(--mc) !important; transition: transform .15s, box-shadow .15s; }
+.members .member[style*="--mc"] h3 { color: var(--mc) !important; }
+.members .member[style*="--mc"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 6px 0 var(--mc), 0 0 18px color-mix(in srgb, var(--mc) 45%, transparent);
+}
+.members .member:hover img { animation: chibi-hop .5s steps(3) 1; }
+@keyframes chibi-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Members page: window-style cards */
+#memberGrid { gap: 20px; }
+.member-card {
+  --mc: var(--lav-4);
+  width: 172px; padding: 0; gap: 0;
+  border-color: var(--mc) !important;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform .15s, box-shadow .15s;
+  overflow: hidden;
+}
+.member-card:hover {
+  filter: none;
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 7px 0 #000, 0 0 22px color-mix(in srgb, var(--mc) 55%, transparent);
+}
+.member-card-bar {
+  width: 100%; box-sizing: border-box;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 8px;
+  background: linear-gradient(90deg, var(--mc), color-mix(in srgb, var(--mc) 55%, #fff));
+  color: #fff; font-family: var(--pixel); font-size: 9px; letter-spacing: 0.03em;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.25);
+  white-space: nowrap; gap: 6px;
+}
+.member-card-body {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 12px 14px; width: 100%; box-sizing: border-box;
+  background:
+    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--mc) 22%, transparent) 0 42%, transparent 43%),
+    var(--lav-1);
+}
+.member-card img { width: 112px; height: 112px; }
+.member-card:hover img { animation: chibi-hop .5s steps(3) 1; }
+.member-card h3 { color: var(--mc) !important; font-size: 13px; }
+.member-card-sub { font-size: 12px; font-weight: 700; color: var(--text-2); }
+.member-card-level { display: none; }
+.member-card-trainee-badge {
+  font-family: var(--body); font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  background: var(--mc);
+}
+@media (max-width: 600px) {
+  .member-card { width: 150px; }
+  .member-card img { width: 88px; height: 88px; }
+  .member-card-bar { font-size: 7px; padding: 5px 6px; }
+}
+
+/* Calendar: keep dates readable over the more visible logo */
+.cal-main td { text-shadow: 0 0 3px #eef0ff, 0 0 6px #eef0ff; }

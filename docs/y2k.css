@@ -1,0 +1,479 @@
+/* ═══════════════════════════════════════════════════════════
+   PIXIPI.exe — Y2K retro-future theme layer
+   Loaded after style.css. Softens the Win98 look into glossy,
+   rounded, glassy "millennium computer" UI. Pixel fonts & chibis stay.
+   ═══════════════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  --y-font: 'Silkscreen', 'Press Start 2P', monospace;
+  --y-radius: 22px;
+  --y-glass: rgba(255, 255, 255, 0.55);
+  --y-glass-edge: rgba(255, 255, 255, 0.9);
+  --y-ring: rgba(150, 130, 230, 0.35);
+  --y-shadow: 0 14px 34px rgba(110, 90, 200, 0.22);
+  --y-bar: linear-gradient(180deg, rgba(255,255,255,.55) 0, rgba(255,255,255,0) 50%),
+           linear-gradient(90deg, #8f7bff, #c79bff 50%, #8fd3ff);
+  --y-jelly: linear-gradient(180deg, rgba(255,255,255,.6) 0, rgba(255,255,255,.12) 48%, transparent 52%),
+             linear-gradient(90deg, #7b6cff, #c48bff);
+  --y-ink: #2e2580;
+}
+
+/* ── Glass panel mixin (applied to several components) ── */
+.hero-window,
+.about-card,
+.members,
+#nextPerformance,
+.section {
+  background: var(--y-glass) !important;
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1.5px solid var(--y-glass-edge) !important;
+  border-radius: var(--y-radius);
+  box-shadow: 0 0 0 1px var(--y-ring), var(--y-shadow), inset 0 1px 0 #fff !important;
+}
+
+/* ── Nav: glass bar, pill hovers ── */
+nav {
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 6px 24px rgba(110, 90, 200, 0.15) !important;
+}
+nav a { border-radius: 999px; }
+nav a:hover, nav a.nav-active {
+  background: var(--y-jelly) !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 10px rgba(123,108,255,.35);
+}
+nav #loginNavBtn {
+  border-radius: 999px; border: 0 !important;
+  background: var(--y-jelly) !important;
+  box-shadow: 0 4px 14px rgba(123,108,255,.4), inset 0 -2px 4px rgba(60,30,160,.25);
+}
+nav:not(.sidebar-nav)::after { height: 2px; bottom: -2px; opacity: .8; }
+
+/* ── Window title bars ── */
+.win98-titlebar {
+  background: var(--y-bar) !important;
+  padding: 9px 14px !important;
+}
+.hero-window { overflow: hidden; }
+.win98-titlebar-text {
+  font-family: var(--y-font); font-size: 14px; letter-spacing: .06em;
+  text-shadow: 0 1px 2px rgba(60,40,140,.4);
+}
+.win98-titlebar-icon { color: #fff; filter: drop-shadow(0 1px 1px rgba(60,40,140,.4)); }
+/* square buttons → candy bubbles */
+.win98-titlebar-btns { gap: 6px; }
+.win98-titlebar-btn {
+  width: 14px !important; height: 14px !important;
+  border: 0 !important; border-radius: 50%;
+  font-size: 0 !important; color: transparent !important;
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--d, #ff8fd0) 48%) !important;
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,.2), 0 1px 2px rgba(60,40,140,.25);
+}
+.win98-titlebar-btn:nth-child(1) { --d: #ff8fd0; }
+.win98-titlebar-btn:nth-child(2) { --d: #ffd36b; }
+.win98-titlebar-btn:nth-child(3) { --d: #7fe0c8; }
+
+.win98-menubar {
+  background: rgba(255,255,255,.35) !important;
+  border-bottom: 1px solid rgba(150,130,230,.25) !important;
+  padding: 4px 8px !important; gap: 4px !important;
+}
+.win98-menubar-item { font-family: var(--y-font); font-size: 13px; border-radius: 999px; padding: 4px 12px; }
+.win98-menubar-item:hover { background: var(--y-jelly) !important; }
+
+/* ── Buttons: glossy jelly pills ── */
+.win98-btn, .ue-btn-primary, .ue-btn-secondary {
+  font-family: var(--y-font) !important;
+  font-size: 14px !important; letter-spacing: .05em;
+  border: 0 !important; border-radius: 999px !important;
+  padding: 10px 22px !important;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.win98-btn-primary, .ue-btn-primary {
+  background: var(--y-jelly) !important; color: #fff !important;
+  text-shadow: 0 1px 1px rgba(40,20,120,.4);
+  box-shadow: 0 5px 16px rgba(123,108,255,.45), inset 0 -2px 4px rgba(60,30,160,.3);
+}
+.win98-btn:not(.win98-btn-primary), .ue-btn-secondary {
+  background: linear-gradient(180deg, #fff 0, #eef0ff 50%, #e2e4fb 51%, #f3f3ff) !important;
+  color: #5a4fc4 !important; text-shadow: none;
+  box-shadow: 0 3px 10px rgba(110,90,200,.2), inset 0 0 0 1px rgba(150,130,230,.5);
+}
+.win98-btn:hover, .ue-btn-primary:hover, .ue-btn-secondary:hover {
+  transform: translateY(-2px); filter: brightness(1.05);
+}
+.win98-btn:active, .ue-btn-primary:active, .ue-btn-secondary:active {
+  transform: translateY(1px); padding: 10px 22px !important;
+}
+
+/* ── Hero ── */
+.hero-window-body { padding: 44px 48px 48px; }
+.hero-kicker, .hero-tagline { font-family: var(--y-font); letter-spacing: .1em; }
+.hero-kicker { color: #6a5fd0; }
+.hero-tagline { color: var(--y-ink); font-size: clamp(13px, 1.1vw, 16px); }
+
+/* Chrome logo — dark outline keeps it readable on light glass */
+.hero-logo {
+  background: linear-gradient(180deg,
+    #ffffff 0%, #e4ddff 30%, #8c78f0 47%, #3f2fb0 53%, #7d68e6 72%, #d9ceff 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent !important;
+  text-shadow: none !important;
+  filter:
+    drop-shadow(1px 0 0 var(--y-ink)) drop-shadow(-1px 0 0 var(--y-ink))
+    drop-shadow(0 1px 0 var(--y-ink)) drop-shadow(0 -1px 0 var(--y-ink))
+    drop-shadow(0 4px 0 #6f5ee0)
+    drop-shadow(0 0 14px rgba(180, 150, 255, .7));
+}
+
+/* Retro-future horizon grid + orbit ring behind the hero */
+.hero::before {
+  background-image:
+    linear-gradient(rgba(140,120,255,.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140,120,255,.4) 1px, transparent 1px) !important;
+  background-size: 100% 30px, 48px 100% !important;
+  top: auto !important; height: 42%;
+  left: -20% !important; right: -20% !important;
+  transform: perspective(360px) rotateX(60deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 75%);
+  mask-image: linear-gradient(transparent, #000 75%);
+  z-index: 1;
+}
+.hero-content { position: relative; }
+.hero-content::before {
+  content: ""; position: absolute; z-index: -1;
+  width: 900px; height: 240px; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border: 1.5px solid rgba(160, 130, 255, .5);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(160,130,255,.25);
+  pointer-events: none;
+}
+.hero::after {
+  color: #fff !important; opacity: 1 !important;
+  text-shadow: 0 0 8px #c8a6ff, 0 0 16px #9fd8ff;
+  animation: y2k-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes y2k-twinkle { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* Photo wall tiles → rounded polaroid-ish cards */
+.hero-photo-tile {
+  border: 4px solid rgba(255,255,255,.95) !important;
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 10px 26px rgba(90, 70, 190, .25) !important;
+}
+
+/* ── Section badges → floating glossy pills ── */
+.about-badge, .members-badge, .upcoming-event-label {
+  font-family: var(--y-font) !important; font-size: 16px !important; letter-spacing: .08em;
+  background: var(--y-jelly) !important;
+  border: 0 !important; border-radius: 999px;
+  padding: 9px 24px !important;
+  box-shadow: 0 6px 16px rgba(123,108,255,.4), inset 0 -2px 4px rgba(60,30,160,.25);
+  margin-bottom: -18px !important;
+  position: relative; z-index: 3;
+}
+.members-badge { align-self: center !important; }
+.upcoming-event-section { text-align: center; }
+.upcoming-event-section #nextPerformance { text-align: left; }
+.about-card, .members, #nextPerformance { padding-top: 38px !important; }
+
+/* about text */
+.about-divider { color: #a28cf5; }
+
+/* ── Members chips ── */
+.members .member {
+  border: 0 !important; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.55)) !important;
+  box-shadow: 0 0 0 1.5px var(--mc, var(--lav-3)), 0 6px 16px color-mix(in srgb, var(--mc, #8f7bff) 30%, transparent);
+}
+.members .member[style*="--mc"]:hover {
+  box-shadow: 0 0 0 2px var(--mc), 0 10px 24px color-mix(in srgb, var(--mc) 50%, transparent) !important;
+}
+.trainee-tag { border: 0; border-radius: 999px; padding: 1px 10px; }
+
+/* ── Release / event card ── */
+.ue-badge {
+  font-family: var(--y-font); border: 0 !important; border-radius: 999px;
+  background: linear-gradient(90deg, #e7e0ff, #d8ecff) !important; color: #5a4fc4 !important;
+  padding: 3px 12px;
+}
+.ue-title { color: var(--y-ink); }
+.ue-release-cover, .ue-poster {
+  border: 0 !important; border-radius: 16px;
+  box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(110,90,200,.35) !important;
+}
+.ue-release-cover:hover { transform: translateY(-3px) rotate(-1deg); }
+.ue-cd-box {
+  border: 0 !important; border-radius: 14px;
+  background: rgba(255,255,255,.7) !important;
+  box-shadow: inset 0 0 0 1px rgba(150,130,230,.4), 0 4px 10px rgba(110,90,200,.15);
+}
+
+/* ── Fan messages ── */
+.section > h2:first-child {
+  background: var(--y-bar) !important;
+  font-family: var(--y-font) !important; font-size: 16px !important; letter-spacing: .06em;
+  padding: 11px 18px !important;
+}
+.msg-wall-item { border-right-color: rgba(150,130,230,.3) !important; }
+
+/* ── Footer ── */
+footer {
+  background: rgba(255,255,255,.55) !important;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,.9) !important;
+  box-shadow: 0 -6px 24px rgba(110,90,200,.12) !important;
+  font-family: var(--y-font) !important; font-size: 12px !important;
+}
+
+@media (max-width: 600px) {
+  .hero-window-body { padding: 28px 20px 32px; }
+  .hero-content::before { width: 520px; height: 150px; }
+  .about-badge, .members-badge, .upcoming-event-label { font-size: 13px !important; }
+  .win98-menubar { overflow-x: auto; scrollbar-width: none; }
+  .win98-menubar-item { font-size: 11px; padding: 4px 8px; white-space: nowrap; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Site-wide rollout — other pages
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Glass panels ── */
+.member-detail, .cal-main, .events-section, .next-event-section,
+.ev-list-card, .event-card, .album-header-panel, .contact-card, .contact-intro,
+.cheki-section, .cheki-important, .cheki-footer, .auth-card,
+.portal-section, .portal-profile-card, .portal-stat-card,
+.msg-board, .group-board-section, .vw-card, .music-card, .ep-details,
+.modal-box, .day-modal-box, .event-modal-box, .vw-modal-inner, .vw-window,
+.modal-win98-window, .msg-box, .my-msg-item, .saved-event-item {
+  background: var(--y-glass) !important;
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1.5px solid var(--y-glass-edge) !important;
+  border-radius: var(--y-radius) !important;
+  box-shadow: 0 0 0 1px var(--y-ring), var(--y-shadow), inset 0 1px 0 #fff !important;
+}
+/* panels whose title bar must follow the rounded corner */
+.cal-main, .album-header-panel, .vw-card, .vw-window, .auth-card, .modal-box,
+.day-modal-box, .event-modal-box, .modal-win98-window, .portal-profile-card,
+.events-section, .next-event-section, .music-card { overflow: hidden; }
+.cal-main { background-color: transparent !important; }  /* keep the logo watermark */
+.cal-main { background-image:
+    linear-gradient(rgba(255,255,255,0.58), rgba(255,255,255,0.58)),
+    url('images/logo.jpg') !important; }
+/* Opaque-ish modals so text stays readable over the dim overlay */
+.vw-window, .modal-box, .day-modal-box, .event-modal-box, .modal-win98-window, .vw-modal-inner {
+  background: rgba(246, 244, 255, 0.92) !important;
+}
+.ev-list-card, .event-card, .contact-card, .music-card, .vw-card {
+  transition: transform .18s, box-shadow .18s;
+}
+.ev-list-card:hover, .event-card:hover, .contact-card:hover, .music-card:hover, .vw-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--y-ring), 0 18px 38px rgba(110,90,200,.3), inset 0 1px 0 #fff !important;
+}
+
+/* ── Title bars ── */
+.cal-titlebar, .album-header-titlebar, .vw-titlebar, .vw-bar, .vw-modal-titlebar,
+.modal-win98-titlebar, .day-modal-header, .ep-details::before, .portal-profile-card::before,
+.auth-card h2, .events-section h3, .next-event-section h3, .modal-box h2 {
+  background: var(--y-bar) !important;
+  border: 0 !important;
+  color: #fff !important;
+  font-family: var(--y-font) !important; letter-spacing: .06em;
+  text-shadow: 0 1px 2px rgba(60,40,140,.4) !important;
+}
+.ep-details::before { border-radius: calc(var(--y-radius) - 2px) calc(var(--y-radius) - 2px) 0 0; }
+.vw-btn, .vw-modal-close, .modal-close, .event-modal-close {
+  border: 0 !important; border-radius: 50% !important;
+  width: 16px !important; height: 16px !important; min-width: 0 !important; padding: 0 !important;
+  font-size: 0 !important; color: transparent !important; line-height: 0 !important;
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--d, #ff8fd0) 48%) !important;
+  box-shadow: inset 0 -1px 2px rgba(0,0,0,.2), 0 1px 2px rgba(60,40,140,.25) !important;
+}
+.vw-btn:nth-child(1) { --d: #ffd36b; }
+.vw-btn:nth-child(2) { --d: #7fe0c8; }
+.vw-btn:nth-child(3), .vw-modal-close, .modal-close, .event-modal-close { --d: #ff8fd0; }
+/* keep close buttons obviously clickable */
+.vw-modal-close, .modal-close, .event-modal-close, .vw-btn:last-child { width: 18px !important; height: 18px !important; }
+
+/* ── Buttons: jelly (active / primary) ── */
+.filter-btn.active, .ev-view-btn.active, .view-toggle button.active, .media-tab-btn.active,
+.ep-member-btn.active, .ep-action-btn.primary, .submit-btn, .msg-submit, .portal-btn,
+.event-modal-btn.active, .jump-btn:not(.jump-btn-secondary) {
+  background: var(--y-jelly) !important; color: #fff !important;
+  border: 0 !important; border-radius: 999px !important;
+  text-shadow: 0 1px 1px rgba(40,20,120,.4) !important;
+  box-shadow: 0 5px 16px rgba(123,108,255,.4), inset 0 -2px 4px rgba(60,30,160,.3) !important;
+  font-family: var(--y-font) !important; letter-spacing: .05em;
+}
+/* ── Buttons: glossy white pills (secondary) ── */
+.filter-btn, .ev-view-btn, .view-toggle button, .media-tab-btn, .back-btn, .album-header-back,
+.album-event-link, .calendar-controls button, .calendar-nav button, #prevBtn, #nextBtn,
+.social-link, .music-platform-btn, .ep-action-btn, .ep-evt-nav-btn, .ep-back, .ep-member-btn,
+.event-modal-btn, .event-modal-photos-btn, .modal-win98-btn, .portal-btn-sm, .google-btn,
+.image-modal-nav, .msg-delete, .jump-btn-secondary, .cheki-notice, .photo-heart-btn {
+  border: 0 !important; border-radius: 999px !important;
+  font-family: var(--y-font) !important; letter-spacing: .04em;
+  transition: transform .15s, box-shadow .15s, filter .15s;
+}
+.filter-btn:not(.active), .ev-view-btn:not(.active), .view-toggle button:not(.active),
+.media-tab-btn:not(.active), .back-btn, .album-header-back, .album-event-link,
+.calendar-controls button, .calendar-nav button, #prevBtn, #nextBtn, .social-link,
+.music-platform-btn, .ep-action-btn:not(.primary), .ep-evt-nav-btn, .ep-back,
+.ep-member-btn:not(.active), .event-modal-btn:not(.active), .event-modal-photos-btn,
+.modal-win98-btn, .portal-btn-sm, .google-btn, .image-modal-nav, .jump-btn-secondary {
+  background: linear-gradient(180deg, #fff 0, #f1f0ff 50%, #e4e3fb 51%, #f5f4ff) !important;
+  color: #5a4fc4 !important; text-shadow: none !important;
+  box-shadow: 0 3px 10px rgba(110,90,200,.18), inset 0 0 0 1px rgba(150,130,230,.45) !important;
+}
+.filter-btn:hover, .ev-view-btn:hover, .view-toggle button:hover, .media-tab-btn:hover,
+.back-btn:hover, .album-header-back:hover, .album-event-link:hover, .calendar-controls button:hover,
+.calendar-nav button:hover, #prevBtn:hover, #nextBtn:hover, .social-link:hover,
+.music-platform-btn:hover, .ep-action-btn:hover, .ep-evt-nav-btn:hover, .ep-back:hover,
+.ep-member-btn:hover, .event-modal-btn:hover, .event-modal-photos-btn:hover, .portal-btn-sm:hover,
+.google-btn:hover, .submit-btn:hover, .msg-submit:hover, .portal-btn:hover, .jump-btn:hover {
+  transform: translateY(-2px); filter: brightness(1.04);
+}
+.filter-btn { padding: 7px 16px !important; }
+.music-platform-btn { font-size: 11px !important; padding: 6px 12px !important; }
+.album-header-back, .album-event-link { padding: 5px 14px !important; font-size: 11px !important; }
+.google-btn, .submit-btn { border-radius: 14px !important; }
+
+/* Cheki rules banner on Members → holographic pill */
+.cheki-notice {
+  background: linear-gradient(90deg, #c79bff, #8fb8ff, #ff9ad5, #c79bff) !important;
+  background-size: 300% 100% !important;
+  animation: y2k-holo 8s linear infinite;
+  color: #fff !important; text-shadow: 0 1px 2px rgba(60,40,140,.45) !important;
+  box-shadow: 0 6px 18px rgba(150,120,255,.35), inset 0 1px 0 rgba(255,255,255,.6) !important;
+  font-size: 13px !important;
+}
+@keyframes y2k-holo { to { background-position: 300% 0; } }
+
+/* Media tabs → segmented pill row */
+.media-tabs-bar { border-bottom: 0 !important; gap: 8px !important; }
+.media-tab-btn { padding: 9px 20px !important; margin: 0 !important; }
+
+/* ── Badges → pills ── */
+.ev-list-badge, .event-card-badge, .event-modal-tag, .ep-category, .detail-level,
+.birthday-countdown, .member-card-trainee-badge, .event-type {
+  border: 0 !important; border-radius: 999px !important;
+  font-family: var(--y-font) !important;
+  background: linear-gradient(90deg, #ece6ff, #dcefff) !important;
+  color: #5a4fc4 !important; padding: 2px 12px !important;
+  box-shadow: inset 0 0 0 1px rgba(150,130,230,.35) !important;
+}
+.member-card-trainee-badge { background: var(--mc) !important; color: #fff !important; box-shadow: none !important; }
+.ev-list-section-label {
+  border: 0 !important; border-radius: 999px !important; background: rgba(255,255,255,.5) !important;
+  font-family: var(--y-font) !important; padding: 5px 16px !important;
+}
+
+/* ── Member cards (Members page) ── */
+.member-card {
+  border: 0 !important; border-radius: 20px !important;
+  box-shadow: 0 0 0 2px var(--mc), 0 10px 24px color-mix(in srgb, var(--mc) 30%, transparent) !important;
+}
+.member-card:hover {
+  box-shadow: 0 0 0 2.5px var(--mc), 0 16px 34px color-mix(in srgb, var(--mc) 50%, transparent) !important;
+}
+.member-card-bar {
+  background: linear-gradient(180deg, rgba(255,255,255,.5) 0, rgba(255,255,255,0) 50%),
+              linear-gradient(90deg, var(--mc), color-mix(in srgb, var(--mc) 45%, #fff)) !important;
+  font-family: var(--y-font) !important; font-size: 12px !important;
+}
+.member-card-body { background:
+  radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--mc) 20%, transparent) 0 42%, transparent 43%),
+  linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.65)) !important; }
+
+/* ── Images: rounded with white rim ── */
+.gallery-item, .mosaic-item, .gallery-folder-item, .detail-image, .member-outfit-photo,
+.member-official-photo-wrap img, .album-header-poster img, .ep-poster img, .ep-poster-carousel,
+.ep-photo-item, .music-cover, .song-detail-cover, .portal-avatar, .portal-photo-item,
+.saved-photo-item img, .member-gallery img, .checkin-poster, .ep-video-item,
+.saved-event-thumb, .vw-screen {
+  border: 0 !important; border-radius: 16px !important; overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 8px 22px rgba(110,90,200,.25) !important;
+}
+.detail-image, .portal-avatar { border-radius: 20px !important; }
+.contact-card-icon {
+  border: 0 !important; border-radius: 14px !important;
+  background: rgba(255,255,255,.8) !important;
+  box-shadow: inset 0 0 0 1px rgba(150,130,230,.35), 0 4px 10px rgba(110,90,200,.15) !important;
+}
+
+/* ── Inputs ── */
+.form-group input, .form-group select, .form-group textarea, .msg-form textarea,
+.my-msg-edit-form textarea, .auth-card input, .otp-box, .pw-wrap input {
+  border: 0 !important; border-radius: 12px !important;
+  background: rgba(255,255,255,.85) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(150,130,230,.45), inset 0 2px 4px rgba(110,90,200,.08) !important;
+}
+.form-group input:focus, .form-group textarea:focus, .msg-form textarea:focus, .auth-card input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #8f7bff, 0 0 0 4px rgba(143,123,255,.2) !important;
+}
+
+/* ── Messages ── */
+.msg-item {
+  border: 0 !important; border-radius: 14px !important;
+  background: rgba(255,255,255,.7) !important;
+  box-shadow: inset 0 0 0 1px rgba(150,130,230,.3) !important;
+}
+
+/* ── Calendar grid ── */
+.cal-day, .calendar-table td { border-color: rgba(150,130,230,.28) !important; }
+.event-day-num { border: 0 !important; border-radius: 8px !important; background: var(--y-jelly) !important; }
+.event-dot { border: 0 !important; border-radius: 50% !important; }
+.cal-main td { text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+
+/* ── Fixes after rollout ── */
+/* calendar: glass + visible logo watermark (full shorthand so size/position stick) */
+.cal-main {
+  background:
+    linear-gradient(rgba(244, 242, 255, 0.6), rgba(244, 242, 255, 0.6)),
+    url('images/logo.jpg') center 45% / 100% auto no-repeat,
+    rgba(255, 255, 255, 0.5) !important;
+}
+.cal-main td, .cal-main th, .calendar-table td { background-color: transparent !important; }
+.calendar-table td.today, .cal-day.today { background-color: rgba(255,255,255,.55) !important; }
+
+/* event page */
+.ep-section-title {
+  border: 0 !important; border-radius: 999px !important; margin-left: 0 !important;
+  background: var(--y-jelly) !important; color: #fff !important;
+  font-family: var(--y-font) !important; font-size: 13px !important; letter-spacing: .06em;
+  padding: 6px 18px !important; text-shadow: 0 1px 1px rgba(40,20,120,.4);
+  box-shadow: 0 4px 12px rgba(123,108,255,.35) !important;
+}
+.ep-divider {
+  height: 1px !important; border: 0 !important;
+  background: linear-gradient(90deg, transparent, rgba(150,130,230,.5), transparent) !important;
+}
+.ep-evt-nav-btn { flex: 0 1 auto !important; padding: 6px 14px !important; }
+.ep-evt-nav.has-one, .ep-evt-nav { justify-content: flex-end; }
+
+/* contact page: cheki link (inline-styled) */
+.contact-container a[href="cheki.html"] {
+  border: 0 !important; border-radius: 999px !important;
+  background: linear-gradient(90deg, #c79bff, #8fb8ff, #ff9ad5, #c79bff) !important;
+  background-size: 300% 100% !important; animation: y2k-holo 8s linear infinite;
+  color: #fff !important; text-shadow: 0 1px 2px rgba(60,40,140,.45);
+  font-family: var(--y-font) !important; font-size: 13px !important;
+  box-shadow: 0 6px 18px rgba(150,120,255,.35) !important;
+}
+.contact-container div[style*="border-top"] { border-top-color: rgba(150,130,230,.35) !important; }
+
+/* member cards: fill to the bottom */
+.member-card { background: #fff !important; }
+.member-card-body { flex: 1; }
+.birthday-countdown { white-space: nowrap; }

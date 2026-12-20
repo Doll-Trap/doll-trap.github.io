@@ -1,5 +1,5 @@
 (function () {
-  const nav = document.querySelector('nav');
+  const nav = document.querySelector('nav:not(.sidebar-nav)');
   if (!nav) return;
 
   // Wrap all nav links (not loginNavBtn) into a collapsible drawer
