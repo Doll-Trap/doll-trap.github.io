@@ -1,8 +1,9 @@
-# Doll Trap — Seattle Underground Idol Group
+# Pixipi — Seattle Virtual Idol Group
 
-Fan club website with admin panel for event and photo management.
+Official fan club website for **Pixipi**, a Seattle-based virtual idol group with a Win98 dreamcore / Tamagotchi aesthetic.
 
 **Stack:** GitHub Pages (frontend) · Cloudflare Workers + D1 (backend + database) · Supabase Storage (images)
+
 
 Events and albums share the same `events` table, distinguished by `kind = 'event' | 'album'`. The calendar and home page only show `kind = 'event'`; the gallery and admin can also manage albums.
 
@@ -11,17 +12,18 @@ Events and albums share the same `events` table, distinguished by `kind = 'event
 ## Project Structure
 
 ```
-dolltrap.github.io/
+pixipi.github.io/
 ├── docs/                     # Frontend (GitHub Pages root)
 │   ├── index.html            # Home page
 │   ├── members.html          # Members profile page
 │   ├── calendar.html         # Event calendar
 │   ├── gallery.html          # Photo gallery / albums
 │   ├── videos.html           # Videos page
+│   ├── contact.html          # Contact page
 │   ├── event.html            # Event detail page
 │   ├── portal.html           # Member portal (login, saved events/photos)
 │   ├── admin.html            # Admin panel
-│   ├── style.css             # Global styles
+│   ├── style.css             # Global styles (Win98 dreamcore design system)
 │   ├── admin.css             # Admin panel styles
 │   └── admin.js              # Admin panel logic
 │
@@ -84,7 +86,7 @@ In a second terminal:
 cd docs && python3 -m http.server 3000
 ```
 
-Open **http://localhost:3000/admin.html**. The frontend auto-detects `localhost` and points to `localhost:8787`.
+Open **http://localhost:3000**. The frontend auto-detects `localhost` and points to `localhost:8787`.
 
 ### 4. Test it's running
 
@@ -112,8 +114,8 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 
 **Cloudflare D1** (SQLite) — bound as `DB` in the Worker.
 
-- Database name: `dolltrap-db`
-- Apply schema: `npx wrangler d1 execute dolltrap-db --file=schema.sql --remote`
+- Database name: `pixipi-db`
+- Apply schema: `npx wrangler d1 execute pixipi-db --file=schema.sql --remote`
 
 ### Schema summary
 
@@ -134,7 +136,7 @@ npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 
 ## API Endpoints
 
-Base URL: `https://api.dolltrap.workers.dev/api`
+Base URL: `https://api.pixipi.workers.dev/api`
 
 ### Admin auth — `/api/auth`
 | Method | Path | Auth | Description |
@@ -205,7 +207,7 @@ cd worker && npx wrangler deploy
 
 ## Production Checklist
 
-- [x] CORS restricted to `dolltrap.github.io` and `localhost`
+- [x] CORS restricted to `pixipi.github.io` and `localhost`
 - [x] Images stored in Supabase Storage (persistent)
 - [x] Database on Cloudflare D1 (no cold start)
 - [x] Photo/poster uploads auto-compressed to 1500px before storage
@@ -225,8 +227,8 @@ cd worker && npx wrangler deploy
 
 **Calendar/list empty:** Make sure dates are stored correctly. SQLite uses `YYYY-MM-DD HH:MM:SS` format; the frontend uses `substring(0, 10)` to extract the date key.
 
-**CORS errors in browser:** Access the site from `localhost` or `dolltrap.github.io`, not `file://`.
+**CORS errors in browser:** Access the site from `localhost` or `pixipi.github.io`, not `file://`.
 
 ---
 
-*Property of Doll Trap. All rights reserved.*
+*© Pixipi. All rights reserved.*

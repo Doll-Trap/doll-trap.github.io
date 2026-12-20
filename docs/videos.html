@@ -3,8 +3,20 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videos - Doll Trap</title>
+    <meta name="description" content="Videos of Seattle idol group PIXIPI.exe.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="Videos - Pixipi">
+    <meta property="og:description" content="Videos of Seattle idol group PIXIPI.exe.">
+    <meta property="og:url" content="https://pixipiexe.com/videos.html">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Videos - Pixipi</title>
+    <script>location.replace('media.html#videos');</script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
     <style>
       /* ── Retro Video Window ── */
       #videoPlayerModal {
@@ -12,13 +24,17 @@
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: rgba(30, 20, 50, 0.72);
-        backdrop-filter: blur(6px);
+        background: rgba(10, 5, 25, 0.88);
         align-items: center;
         justify-content: center;
       }
 
       .vw-window {
+        display: block;
+        position: static;
+        inset: auto;
+        padding: 0;
+        z-index: auto;
         width: min(700px, 95vw);
         background: #d0c0e8;
         border: 3px solid #8a7aaa;
@@ -88,18 +104,20 @@
       .vw-close { color: #8a1040; }
 
       .vw-screen {
+        position: relative;
+        width: calc(100% - 16px);
         background: #2a1e42;
-        aspect-ratio: 16 / 9;
         border: 3px solid #4a3878;
         border-top-color: #1a1030;
         border-left-color: #1a1030;
         margin: 8px;
+        overflow: hidden;
       }
 
       .vw-screen iframe {
-        width: 100%;
-        height: 100%;
         display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
         border: none;
       }
 
@@ -202,6 +220,7 @@
         }
       }
     </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -210,17 +229,17 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html" class="nav-active">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Retro Video Player Modal -->
     <div id="videoPlayerModal">
       <div class="vw-window">
         <div class="vw-bar">
-          <span class="vw-title">Doll Trap</span>
+          <span class="vw-title">Pixipi</span>
           <div class="vw-btns">
             <button class="vw-btn">□</button>
             <button class="vw-btn">—</button>
@@ -228,7 +247,7 @@
           </div>
         </div>
         <div class="vw-screen">
-          <iframe id="videoPlayerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          <iframe id="videoPlayerFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
         <div class="vw-info">
           <span id="videoPlayerTitle" class="vw-video-title"></span>
@@ -252,18 +271,18 @@
     </div>
 
     <footer>
-      Follow Doll Trap on
-      <a href="https://www.instagram.com/kyk_doll_trap?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
-      <a href="https://youtube.com/@ksm_doll_trap?si=y9Q1hdPEBzB3alXG" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
     </footer>
 
     <script>
       const API_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        ? 'http://localhost:8787/api'
-        : 'https://api.dolltrap.workers.dev/api';
+        ? 'https://api.cocolee-k2.workers.dev/api'
+        : 'https://api.cocolee-k2.workers.dev/api';
       const authToken = localStorage.getItem('authToken');
       let allVideos = [];
       let currentEventFilter = 'all';
@@ -278,18 +297,18 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
-          btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = '';
         }
       }
 
@@ -331,7 +350,7 @@
       function renderVideos(videos) {
         const grid = document.getElementById('videosGrid');
         if (videos.length === 0) {
-          grid.innerHTML = '<div class="videos-empty">No videos yet. Check back soon! 🎬</div>';
+          grid.innerHTML = '<div class="videos-empty">No videos yet. Check back soon! <i class="fa-solid fa-film"></i></div>';
           return;
         }
         grid.innerHTML = videos.map(v => {
@@ -339,9 +358,9 @@
           const thumb = getVideoThumbnail(v);
           const thumbHtml = thumb
             ? `<img src="${thumb}" alt="${v.title}" class="vw-thumb-img" loading="lazy">`
-            : `<div class="vw-thumb-placeholder">🎬</div>`;
+            : `<div class="vw-thumb-placeholder"><i class="fa-solid fa-film"></i></div>`;
           const eventBadge = v.event_title
-            ? `<span class="video-event-badge">📅 ${v.event_title}</span>`
+            ? `<span class="video-event-badge"><i class="fa-regular fa-calendar"></i> ${v.event_title}</span>`
             : '';
           if (embedUrl) {
             const safeTitle = v.title.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
@@ -349,7 +368,7 @@
             return `
               <div class="vw-card" onclick="openVideoModal('${safeEmbed}', '${safeTitle}')">
                 <div class="vw-bar">
-                  <span class="vw-title">Doll Trap</span>
+                  <span class="vw-title">${v.title}</span>
                   <div class="vw-btns">
                     <button class="vw-btn">□</button>
                     <button class="vw-btn">—</button>
@@ -362,7 +381,6 @@
                 </div>
                 <div class="vw-info">
                   ${eventBadge}
-                  <span class="vw-video-title">${v.title}</span>
                 </div>
               </div>
             `;
@@ -370,7 +388,7 @@
             return `
               <a class="vw-card" href="${v.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">
                 <div class="vw-bar">
-                  <span class="vw-title">Doll Trap</span>
+                  <span class="vw-title">${v.title}</span>
                   <div class="vw-btns">
                     <button class="vw-btn">□</button>
                     <button class="vw-btn">—</button>
@@ -443,7 +461,7 @@
         bar.style.display = 'flex';
         bar.innerHTML = `<button class="filter-btn active" onclick="filterVideosByEvent('all', this)">All Videos</button>`;
         eventList.forEach(ev => {
-          bar.innerHTML += `<button class="filter-btn" onclick="filterVideosByEvent('${ev.id}', this)">📅 ${ev.title}</button>`;
+          bar.innerHTML += `<button class="filter-btn" onclick="filterVideosByEvent('${ev.id}', this)"><i class="fa-regular fa-calendar"></i> ${ev.title}</button>`;
         });
       }
 
@@ -463,5 +481,6 @@
       updateNavLoginState();
       loadVideos();
     </script>
+    <script src="nav.js"></script>
   </body>
 </html>

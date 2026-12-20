@@ -1,12 +1,11 @@
 import { Hono } from 'hono'
-import { createClient } from '@supabase/supabase-js'
 import { dbFirst, dbAll, dbRun } from '../db'
 import { authMiddleware } from '../middleware/auth'
 import type { HonoEnv } from '../types'
 
 export const eventsRouter = new Hono<HonoEnv>()
 
-const SELECT_FIELDS = 'id, title, description, date, end_time, location, image_url, poster_urls, event_category, event_category AS category, link, kind, created_by, created_at, updated_at'
+const SELECT_FIELDS = 'id, title, description, date, end_time, location, image_url, poster_urls, event_category, event_category AS category, link, kind, cover_photo_id, created_by, created_at, updated_at'
 
 // Upload event poster (admin only)
 eventsRouter.post('/upload-poster', authMiddleware, async (c) => {
@@ -21,14 +20,14 @@ eventsRouter.post('/upload-poster', authMiddleware, async (c) => {
       return c.json({ error: 'Invalid file type' }, 400)
     if (file.size > 20 * 1024 * 1024) return c.json({ error: 'File too large (max 20MB)' }, 400)
 
-    const supabase = createClient(c.env.SUPABASE_URL, c.env.SUPABASE_SERVICE_ROLE_KEY)
-    const ext = file.name.includes('.') ? '.' + file.name.split('.').pop() : ''
-    const filePath = `posters/poster-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`
-    const { error } = await supabase.storage.from('doll-trap').upload(filePath, await file.arrayBuffer(), { contentType: file.type, upsert: false })
-    if (error) return c.json({ error: error.message }, 500)
+    const ext = file.name.includes('.') ? '.' + file.name.split('.').pop()!.toLowerCase() : ''
+    const key = `posters/poster-${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`
+    await c.env.R2.put(key, await file.arrayBuffer(), {
+      httpMetadata: { contentType: file.type },
+    })
 
-    const { data: { publicUrl } } = supabase.storage.from('doll-trap').getPublicUrl(filePath)
-    return c.json({ url: publicUrl })
+    const url = `${c.env.R2_PUBLIC_URL.replace(/\/$/, '')}/${key}`
+    return c.json({ url })
   } catch (err: any) {
     return c.json({ error: err.message }, 500)
   }
@@ -85,6 +84,20 @@ eventsRouter.put('/:id', authMiddleware, async (c) => {
     const row = await dbFirst(c.env.DB,
       'UPDATE events SET title=?,description=?,date=?,end_time=?,location=?,image_url=?,poster_urls=?,event_category=?,link=?,kind=?,updated_at=CURRENT_TIMESTAMP WHERE id=? RETURNING *',
       title, description ?? null, date ?? null, end_time ?? null, location ?? null, image_url ?? null, poster_urls ?? null, resolvedCategory, link ?? null, resolvedKind, c.req.param('id'),
+    )
+    if (!row) return c.json({ error: 'Event not found' }, 404)
+    return c.json(row)
+  } catch (err: any) {
+    return c.json({ error: err.message }, 500)
+  }
+})
+
+eventsRouter.patch('/:id/cover', authMiddleware, async (c) => {
+  try {
+    const { photo_id } = await c.req.json<any>()
+    const row = await dbFirst(c.env.DB,
+      'UPDATE events SET cover_photo_id=?, updated_at=CURRENT_TIMESTAMP WHERE id=? RETURNING *',
+      photo_id ?? null, c.req.param('id'),
     )
     if (!row) return c.json({ error: 'Event not found' }, 404)
     return c.json(row)

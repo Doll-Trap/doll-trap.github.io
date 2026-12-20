@@ -3,16 +3,19 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doll Trap - Admin Panel</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Pixipi - Admin Panel</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="admin.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
     <!-- Navigation -->
     <div class="navbar">
-      <h1>🎀 Doll Trap Admin</h1>
+      <h1><i class="fa-solid fa-heart"></i> Pixipi Admin</h1>
       <div class="navbar-actions">
         <a href="index.html" class="navbar-home-link">← Back to Home</a>
         <button id="logoutBtn" class="hidden">Logout</button>
@@ -46,29 +49,36 @@
 
           <!-- Sidebar -->
           <div class="sidebar" id="sidebar">
-            <button class="sidebar-toggle" onclick="toggleSidebar()" title="收起/展开菜单">☰</button>
+            <button class="sidebar-toggle" onclick="toggleSidebar()" title="Collapse / expand menu">
+              <span class="sidebar-icon"><i class="fa-solid fa-angles-left"></i></span>
+              <span class="sidebar-label">Collapse</span>
+            </button>
             <nav class="sidebar-nav">
               <button class="sidebar-nav-btn active" onclick="switchSection('events', this)">
-                <span class="sidebar-icon">📅</span>
+                <span class="sidebar-icon"><i class="fa-regular fa-calendar"></i></span>
                 <span class="sidebar-label">Events</span>
               </button>
               <button class="sidebar-nav-btn" onclick="switchSection('photos', this)">
-                <span class="sidebar-icon">📸</span>
+                <span class="sidebar-icon"><i class="fa-solid fa-camera-retro"></i></span>
                 <span class="sidebar-label">Photos</span>
               </button>
               <button class="sidebar-nav-btn" onclick="switchSection('videos', this)">
-                <span class="sidebar-icon">🎬</span>
+                <span class="sidebar-icon"><i class="fa-solid fa-film"></i></span>
                 <span class="sidebar-label">Videos</span>
+              </button>
+              <button class="sidebar-nav-btn" onclick="switchSection('music', this)">
+                <span class="sidebar-icon"><i class="fa-solid fa-headphones"></i></span>
+                <span class="sidebar-label">Music</span>
               </button>
 
               <!-- Bottom actions -->
               <div class="sidebar-divider"></div>
               <button class="sidebar-nav-btn" id="accountSettingsBtn" onclick="switchSection('account', this)">
-                <span class="sidebar-icon">⚙️</span>
+                <span class="sidebar-icon"><i class="fa-solid fa-gear"></i></span>
                 <span class="sidebar-label">Account</span>
               </button>
               <button class="sidebar-nav-btn sidebar-nav-logout" id="sidebarLogoutBtn">
-                <span class="sidebar-icon">🚪</span>
+                <span class="sidebar-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
                 <span class="sidebar-label">Logout</span>
               </button>
             </nav>
@@ -80,7 +90,7 @@
             <!-- Mobile-only top bar -->
             <div class="mobile-topbar">
               <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
-              <span class="mobile-section-title" id="mobileSectionTitle">📅 Events</span>
+              <span class="mobile-section-title" id="mobileSectionTitle"><i class="fa-regular fa-calendar"></i> Events</span>
             </div>
 
         <!-- Events Section -->
@@ -89,7 +99,7 @@
             <!-- Create Event Panel -->
             <div class="panel" id="createEventPanel">
               <div class="panel-header" onclick="togglePanel(this.parentElement)">
-                <h2>📅 Create Event</h2>
+                <h2><i class="fa-regular fa-calendar"></i> Create Event</h2>
                 <span class="panel-toggle-icon">▼</span>
               </div>
               <div class="panel-body">
@@ -146,7 +156,7 @@
                   <input type="file" id="posterFileInput" accept="image/*" multiple style="display:none;">
                   <div id="posterPreviews" class="poster-previews" style="display:none;"></div>
                   <div class="upload-area" id="posterUploadArea" onclick="document.getElementById('posterFileInput').click()">
-                    <p style="margin:0;font-size:13px;">📤 Click to add poster images</p>
+                    <p style="margin:0;font-size:13px;"><i class="fa-solid fa-cloud-arrow-up"></i> Click to add poster images</p>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
                     <div style="flex:1;height:1px;background:var(--border-2,#ddd);"></div>
@@ -167,12 +177,12 @@
 
             <!-- All Events Panel -->
             <div class="panel">
-              <h2>📋 All Events</h2>
+              <h2><i class="fa-solid fa-list"></i> All Events</h2>
               <div class="filter-tabs">
                 <button id="filterAll" class="filter-btn active" onclick="filterEvents('all')">All Events</button>
                 <button id="filterUpcoming" class="filter-btn" onclick="filterEvents('upcoming')">Upcoming</button>
                 <button id="filterPast" class="filter-btn" onclick="filterEvents('past')">Past</button>
-                <button id="filterAlbums" class="filter-btn" onclick="filterEvents('albums')">📁 Albums</button>
+                <button id="filterAlbums" class="filter-btn" onclick="filterEvents('albums')"><i class="fa-regular fa-folder"></i> Albums</button>
               </div>
               <div id="allEventsList" class="list-items"></div>
             </div>
@@ -185,7 +195,7 @@
             <!-- Upload Panel -->
             <div class="panel" id="uploadPhotosPanel">
               <div class="panel-header" onclick="togglePanel(this.parentElement)">
-                <h2>📸 Upload Photos</h2>
+                <h2><i class="fa-solid fa-camera-retro"></i> Upload Photos</h2>
                 <span class="panel-toggle-icon">▼</span>
               </div>
               <div class="panel-body">
@@ -202,23 +212,28 @@
                 </div>
                 <div class="form-group">
                   <label>Member Tag</label>
-                  <select id="photoMember" class="form-select">
-                    <option value="">All Members</option>
-                    <option value="Buzzly">Buzzly</option>
-                    <option value="Kokona">Kokona</option>
-                    <option value="Hitomi">Hitomi</option>
-                    <option value="Group">Group</option>
-                  </select>
+                  <div class="member-tag-pills">
+                    <button type="button" class="member-pill" data-value="" onclick="selectMemberTag(this,'')">All</button>
+                    <button type="button" class="member-pill" data-value="Buzzly" style="--mc:#f472b6" onclick="selectMemberTag(this,'Buzzly')">Buzzly</button>
+                    <button type="button" class="member-pill" data-value="Kokona" style="--mc:#60a5fa" onclick="selectMemberTag(this,'Kokona')">Kokona</button>
+                    <button type="button" class="member-pill" data-value="Shani" style="--mc:#f87171" onclick="selectMemberTag(this,'Shani')">Shani</button>
+                    <button type="button" class="member-pill" data-value="Tokiyo" style="--mc:#fb923c" onclick="selectMemberTag(this,'Tokiyo')">Tokiyo</button>
+                    <button type="button" class="member-pill" data-value="Moeka" style="--mc:#c084fc" onclick="selectMemberTag(this,'Moeka')">Moeka</button>
+                    <button type="button" class="member-pill" data-value="Group" style="--mc:#94a3b8" onclick="selectMemberTag(this,'Group')">Group</button>
+                  </div>
+                  <input type="hidden" id="photoMember" value="">
                 </div>
                 <div class="form-group">
-                  <label>Caption</label>
-                  <input type="text" id="photoCaption" placeholder="Photo description">
+                  <label>Caption <span style="color:var(--text-3);font-weight:400;text-transform:none;font-size:11px;">optional</span></label>
+                  <input type="text" id="photoCaption" placeholder="Short description…">
                 </div>
                 <div class="upload-area" id="uploadArea">
-                  <p>📤 Click or drag multiple photos here <span style="color:#ef4444;">*</span></p>
+                  <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                  <p class="upload-hint">Drop photos here or click to browse</p>
+                  <p class="upload-hint-sub">JPG, PNG, GIF · multiple files OK</p>
                   <input type="file" id="photoInput" multiple accept="image/*">
                 </div>
-                <button type="submit" id="uploadPhotosBtn" style="margin-top: 15px;">Upload Photos</button>
+                <button type="submit" id="uploadPhotosBtn" style="margin-top:14px;">Upload Photos</button>
               </form>
               <p id="photoMessage" class="alert success hidden" style="margin-top: 10px;"></p>
               </div><!-- /panel-body -->
@@ -226,7 +241,7 @@
 
             <!-- Photos Gallery Panel -->
             <div class="panel">
-              <h2>🖼️ Photo Library</h2>
+              <h2><i class="fa-regular fa-image"></i> Photo Library</h2>
               <div class="photo-tabs" id="photoEventTabs"></div>
               <div id="bulkBar" class="bulk-bar">
                 <span id="bulkCount" class="bulk-count">0 selected</span>
@@ -234,7 +249,8 @@
                   <option value="">Move to album…</option>
                 </select>
                 <button onclick="bulkAssign()" class="btn btn-blue btn-sm">Move</button>
-                <button onclick="bulkDelete()" class="btn btn-danger btn-sm">🗑 Delete</button>
+                <button id="bulkCoverBtn" onclick="bulkSetCover()" class="btn btn-sm" style="background:#f59e0b;color:#fff;border:none;"><i class="fa-solid fa-star"></i> Set Cover</button>
+                <button onclick="bulkDelete()" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Delete</button>
                 <button onclick="clearSelection()" class="btn btn-secondary btn-sm">Cancel</button>
               </div>
               <div class="photos-grid" id="photosGrid"></div>
@@ -247,7 +263,7 @@
             <!-- Add / Edit Video Panel -->
             <div class="panel" id="addVideoPanel">
               <div class="panel-header" onclick="togglePanel(this.parentElement)">
-                <h2>🎬 Add Video</h2>
+                <h2><i class="fa-solid fa-film"></i> Add Video</h2>
                 <span class="panel-toggle-icon">▼</span>
               </div>
               <div class="panel-body">
@@ -280,8 +296,81 @@
 
             <!-- All Videos Panel -->
             <div class="panel">
-              <h2>📋 All Videos</h2>
+              <h2><i class="fa-solid fa-list"></i> All Videos</h2>
               <div id="allVideosList" class="list-items"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Music Section -->
+        <div id="musicSection" class="admin-section">
+          <div class="dashboard">
+            <div class="panel" id="addSongPanel">
+              <div class="panel-header" onclick="togglePanel(this.parentElement)">
+                <h2><i class="fa-solid fa-headphones"></i> <span id="songPanelTitle">Add Song</span></h2>
+                <span class="panel-toggle-icon">▼</span>
+              </div>
+              <div class="panel-body">
+                <div class="form-group">
+                  <label>Quick fill from a link</label>
+                  <div class="song-lookup-row">
+                    <input type="url" id="songLookupUrl" placeholder="Spotify / HyperFollow link (optional)">
+                    <button type="button" id="songLookupBtn" class="btn btn-blue">Fetch</button>
+                  </div>
+                  <p class="song-hint">Paste a Spotify link, or leave it empty and just type the Title (and Artist) below, then hit Fetch. Apple Music, YouTube Music, YouTube, Deezer, NetEase Music and QQ Music are found automatically; Spotify (if no link), Amazon Music, KKBOX etc. need to be pasted by hand.</p>
+                </div>
+
+                <form id="songForm">
+                  <div class="song-form-top">
+                    <img id="songCoverPreview" class="song-cover-preview hidden" alt="Cover">
+                    <div class="song-form-fields">
+                      <div class="form-group">
+                        <label>Title <span style="color:#ef4444;">*</span></label>
+                        <input type="text" id="songTitle" required>
+                      </div>
+                      <div class="form-group">
+                        <label>Artist</label>
+                        <input type="text" id="songArtist" placeholder="PIXIPI.exe">
+                      </div>
+                      <div class="form-group">
+                        <label>Release Date</label>
+                        <input type="date" id="songReleaseDate">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Cover Image URL</label>
+                    <input type="url" id="songCover" placeholder="https://…">
+                  </div>
+                  <div class="form-group">
+                    <label>Credits <span style="color:#94a3b8;font-size:12px;">(optional — lyrics, music, choreography…)</span></label>
+                    <div id="songCredits" class="song-links-editor"></div>
+                    <datalist id="creditRoles">
+                      <option value="Lyrics"><option value="Music"><option value="Arrangement">
+                      <option value="Choreography"><option value="Vocals"><option value="Mix"><option value="Master">
+                      <option value="Producer"><option value="Illustration"><option value="MV Director">
+                    </datalist>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addSongCreditRow()">+ Add credit</button>
+                  </div>
+                  <div class="form-group">
+                    <label>Description <span style="color:#94a3b8;font-size:12px;">(optional)</span></label>
+                    <textarea id="songDescription" class="form-textarea" rows="3" placeholder="About this song…"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Platform Links</label>
+                    <div id="songLinks" class="song-links-editor"></div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addSongLinkRow()">+ Add link</button>
+                  </div>
+                  <button type="submit" id="songSubmitBtn">Add Song</button>
+                  <button type="button" id="songCancelEditBtn" class="btn btn-secondary hidden" style="margin-top:8px;width:100%;">Cancel Edit</button>
+                </form>
+                <p id="songMessage" class="alert success hidden" style="margin-top:10px;"></p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2><i class="fa-solid fa-list"></i> All Songs</h2>
+              <div id="allSongsList" class="list-items"></div>
             </div>
           </div>
         </div>
@@ -290,7 +379,7 @@
         <div id="accountSection" class="admin-section">
           <div class="dashboard">
             <div class="panel" style="max-width: 480px;">
-              <h2>⚙️ Account Settings</h2>
+              <h2><i class="fa-solid fa-gear"></i> Account Settings</h2>
               <form id="changePasswordForm" class="account-form">
                 <div class="form-group">
                   <label>Current Password</label>
@@ -333,7 +422,9 @@
                 <option value="Group">Group</option>
                 <option value="Buzzly">Buzzly</option>
                 <option value="Kokona">Kokona</option>
-                <option value="Hitomi">Hitomi</option>
+                <option value="Shani">Shani</option>
+                <option value="Tokiyo">Tokiyo</option>
+                <option value="Moeka">Moeka</option>
               </select>
             </div>
             <div class="form-group">
@@ -352,6 +443,18 @@
 
     </div>
 
+    <footer>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>·</span>
+      <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
+      <span>·</span>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
+    </footer>
+
     <script src="admin.js"></script>
+    <script src="nav.js"></script>
   </body>
 </html>

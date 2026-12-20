@@ -3,470 +3,11 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member Portal - Doll Trap</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Member Portal - Pixipi</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-      /* ── Portal Layout ────────────────────────────── */
-      .portal-container {
-        max-width: 860px;
-        margin: 0 auto;
-        padding: 40px 20px 80px;
-      }
-      .portal-container h1 {
-        text-align: center;
-        font-size: 18px;
-        font-family: 'Press Start 2P', monospace;
-        font-weight: 400;
-        line-height: 1.6;
-        background: linear-gradient(135deg, #d946a6, #3b82f6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 32px;
-      }
-
-      /* ── Auth Card ────────────────────────────────── */
-      .auth-card {
-        background: var(--surface-strong);
-        border-radius: 18px;
-        box-shadow: var(--shadow-medium);
-        padding: 36px 32px;
-        max-width: 420px;
-        margin: 0 auto;
-      }
-      .auth-card h2 {
-        margin: 0 0 22px;
-        font-size: 13px;
-        font-family: 'Press Start 2P', monospace;
-        font-weight: 400;
-        line-height: 1.7;
-        color: var(--text-primary);
-      }
-      .auth-toggle {
-        margin-top: 18px;
-        text-align: center;
-        font-size: 14px;
-        color: var(--text-secondary);
-      }
-      .auth-toggle a {
-        color: var(--pink);
-        cursor: pointer;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .auth-toggle a:hover { text-decoration: underline; }
-
-      .portal-form .form-group {
-        margin-bottom: 16px;
-      }
-      .portal-form label {
-        display: block;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--text-secondary);
-        margin-bottom: 6px;
-      }
-      .portal-form input {
-        width: 100%;
-        padding: 11px 14px;
-        border: 1.5px solid rgba(217, 70, 166, 0.18);
-        border-radius: 10px;
-        font-size: 14px;
-        background: rgba(255,255,255,0.85);
-        color: var(--text-primary);
-        box-sizing: border-box;
-        transition: border-color 0.2s;
-      }
-      .portal-form input:focus {
-        outline: none;
-        border-color: var(--pink);
-      }
-      .pw-wrap {
-        position: relative;
-        display: flex;
-        align-items: center;
-      }
-      .pw-wrap input {
-        flex: 1;
-        padding-right: 40px !important;
-      }
-      .pw-toggle {
-        position: absolute;
-        right: 10px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 4px;
-        color: var(--text-secondary);
-        font-size: 16px;
-        line-height: 1;
-        user-select: none;
-        transition: color 0.2s;
-      }
-      .pw-toggle:hover { color: var(--pink); }
-      .portal-form .submit-btn {
-        width: 100%;
-        padding: 12px;
-        background: linear-gradient(135deg, #d946a6, #ec4899);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        font-size: 15px;
-        font-weight: 700;
-        cursor: pointer;
-        margin-top: 4px;
-        transition: opacity 0.2s, transform 0.2s;
-      }
-      .portal-form .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-      .portal-form .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-      .portal-msg {
-        margin-top: 14px;
-        padding: 10px 14px;
-        border-radius: 8px;
-        font-size: 13px;
-        display: none;
-      }
-      .portal-msg.error { background: #fee2e2; color: #b91c1c; }
-      .portal-msg.success { background: #dcfce7; color: #166534; }
-
-      .google-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-        padding: 11px 14px;
-        background: #fff;
-        border: 1.5px solid #ddd;
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #3c3c3c;
-        cursor: pointer;
-        text-decoration: none;
-        box-sizing: border-box;
-        transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
-        margin-bottom: 4px;
-      }
-      .google-btn:hover {
-        background: #f7f7f7;
-        border-color: #bbb;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      }
-
-      .auth-divider {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 16px 0;
-        color: #aaa;
-        font-size: 13px;
-      }
-      .auth-divider::before,
-      .auth-divider::after {
-        content: '';
-        flex: 1;
-        height: 1px;
-        background: #e5e7eb;
-      }
-
-      /* ── Dashboard ────────────────────────────────── */
-      .portal-dashboard { display: none; }
-
-      .portal-profile-card {
-        background: var(--surface-strong);
-        border-radius: 18px;
-        box-shadow: var(--shadow-soft);
-        padding: 28px 28px 22px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        margin-bottom: 32px;
-        flex-wrap: wrap;
-      }
-      .portal-avatar {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #d946a6, #3b82f6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 30px;
-        color: white;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
-      .portal-profile-info { flex: 1; min-width: 160px; }
-      .portal-profile-name {
-        font-size: 13px;
-        font-family: 'Press Start 2P', monospace;
-        font-weight: 400;
-        line-height: 1.7;
-        color: var(--text-primary);
-        margin: 0 0 4px;
-      }
-      .portal-profile-email { font-size: 13px; color: var(--text-secondary); margin: 0 0 2px; }
-      .portal-profile-since { font-size: 12px; color: #aaa; }
-      .portal-profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .portal-btn-sm {
-        padding: 7px 16px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        border: none;
-        transition: opacity 0.2s, transform 0.2s;
-      }
-      .portal-btn-sm:hover { opacity: 0.85; transform: translateY(-1px); }
-      .portal-btn-pink { background: linear-gradient(135deg, #d946a6, #ec4899); color: white; }
-      .portal-btn-gray { background: rgba(91,95,122,0.12); color: var(--text-secondary); }
-      .portal-btn-red { background: #fee2e2; color: #b91c1c; }
-
-      /* ── Stats row ────────────────────────────────── */
-      .portal-stats {
-        display: flex;
-        gap: 14px;
-        margin-bottom: 32px;
-        flex-wrap: wrap;
-      }
-      .portal-stat-card {
-        flex: 1;
-        min-width: 120px;
-        background: var(--surface-strong);
-        border-radius: 14px;
-        padding: 18px 16px;
-        text-align: center;
-        box-shadow: var(--shadow-soft);
-      }
-      .portal-stat-num {
-        font-size: 2rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #d946a6, #3b82f6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        line-height: 1;
-      }
-      .portal-stat-label { font-size: 8px; font-family: 'Press Start 2P', monospace; color: var(--text-secondary); margin-top: 6px; line-height: 1.6; }
-
-      /* ── Section ──────────────────────────────────── */
-      .portal-section {
-        background: var(--surface-strong);
-        border-radius: 18px;
-        box-shadow: var(--shadow-soft);
-        padding: 24px 24px 20px;
-        margin-bottom: 24px;
-      }
-      .portal-section h3 {
-        margin: 0 0 18px;
-        font-size: 11px;
-        font-family: 'Press Start 2P', monospace;
-        font-weight: 400;
-        line-height: 1.7;
-        color: var(--text-primary);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .portal-empty {
-        text-align: center;
-        color: var(--text-secondary);
-        font-size: 14px;
-        padding: 20px 0;
-      }
-
-      /* ── Checkins list ────────────────────────────── */
-      .checkin-list { display: flex; flex-direction: column; gap: 10px; }
-      .checkin-item {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 14px;
-        background: rgba(217,70,166,0.04);
-        border-radius: 12px;
-        border: 1px solid rgba(217,70,166,0.1);
-      }
-      .checkin-poster {
-        width: 52px;
-        height: 52px;
-        border-radius: 8px;
-        object-fit: cover;
-        flex-shrink: 0;
-        background: rgba(217,70,166,0.1);
-      }
-      .checkin-poster-placeholder {
-        width: 52px;
-        height: 52px;
-        border-radius: 8px;
-        background: linear-gradient(135deg, rgba(217,70,166,0.15), rgba(59,130,246,0.15));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 22px;
-        flex-shrink: 0;
-      }
-      .checkin-info { flex: 1; min-width: 0; }
-      .checkin-title {
-        font-weight: 700;
-        font-size: 14px;
-        color: var(--text-primary);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .checkin-date { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-      .checkin-badge {
-        background: linear-gradient(135deg, #d946a6, #ec4899);
-        color: white;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 20px;
-        white-space: nowrap;
-      }
-
-      /* ── Saved photos grid ────────────────────────── */
-      .portal-photos-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-        gap: 10px;
-      }
-      .portal-photo-item {
-        position: relative;
-        aspect-ratio: 1;
-        border-radius: 10px;
-        overflow: hidden;
-        cursor: pointer;
-      }
-      .portal-photo-item img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s;
-      }
-      .portal-photo-item:hover img { transform: scale(1.06); }
-      .portal-photo-unsave {
-        position: absolute;
-        top: 5px;
-        right: 5px;
-        background: rgba(0,0,0,0.55);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 24px;
-        height: 24px;
-        font-size: 13px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.2s;
-      }
-      .portal-photo-item:hover .portal-photo-unsave { opacity: 1; }
-
-      /* ── My Messages list ────────────────────────── */
-      .my-messages-list { display: flex; flex-direction: column; gap: 10px; }
-      .my-msg-item {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 10px;
-        padding: 12px 14px;
-      }
-      .my-msg-meta {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 6px;
-        flex-wrap: wrap;
-      }
-      .my-msg-idol {
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--pink, #d946a6);
-        background: rgba(217,70,166,0.1);
-        padding: 2px 8px;
-        border-radius: 999px;
-      }
-      .my-msg-date {
-        font-size: 11px;
-        color: var(--text-secondary, #64748b);
-        flex: 1;
-      }
-      .my-msg-actions { display: flex; gap: 6px; }
-      .my-msg-content {
-        font-size: 0.9rem;
-        color: #0f172a;
-        line-height: 1.5;
-      }
-      .my-msg-textarea {
-        width: 100%;
-        padding: 9px 12px;
-        border: 1.5px solid rgba(217,70,166,0.25);
-        border-radius: 8px;
-        font-size: 14px;
-        background: rgba(255,255,255,0.85);
-        color: var(--text-primary, #1e293b);
-        resize: vertical;
-        min-height: 70px;
-        box-sizing: border-box;
-      }
-      .my-msg-textarea:focus { outline: none; border-color: var(--pink); }
-
-      /* ── Inline edit form ─────────────────────────── */
-      .inline-edit-form {
-        display: none;
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px solid rgba(217,70,166,0.12);
-      }
-      .inline-edit-form.open { display: block; }
-      .inline-edit-form input {
-        width: 100%;
-        padding: 9px 12px;
-        border: 1.5px solid rgba(217,70,166,0.18);
-        border-radius: 8px;
-        font-size: 14px;
-        background: rgba(255,255,255,0.85);
-        color: var(--text-primary);
-        box-sizing: border-box;
-        margin-bottom: 8px;
-      }
-      .inline-edit-form input:focus { outline: none; border-color: var(--pink); }
-
-      /* ── Saved events list ───────────────────────── */
-      .saved-events-list { display: flex; flex-direction: column; gap: 10px; }
-      .saved-event-item {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 12px 14px;
-        background: rgba(59,130,246,0.04);
-        border-radius: 12px;
-        border: 1px solid rgba(59,130,246,0.1);
-      }
-      .saved-event-info { flex: 1; min-width: 0; }
-      .saved-event-title { font-weight: 700; font-size: 14px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .saved-event-meta { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-      .saved-event-unsave {
-        background: none;
-        border: none;
-        font-size: 20px;
-        cursor: pointer;
-        opacity: 0.5;
-        transition: opacity 0.2s;
-        flex-shrink: 0;
-      }
-      .saved-event-unsave:hover { opacity: 1; }
-
-      @media (max-width: 600px) {
-        .auth-card { padding: 24px 18px; }
-        .portal-profile-card { flex-direction: column; align-items: flex-start; gap: 14px; }
-        .portal-photos-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
-      }
-    </style>
+    <link rel="stylesheet" href="y2k.css">      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -474,35 +15,35 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <div class="portal-container">
-      <h1>🎀 Member Portal</h1>
+      <h1><i class="fa-solid fa-heart"></i> Member Portal</h1>
 
       <!-- Auth Panel (shown when logged out) -->
       <div id="authPanel">
         <!-- Login Form -->
         <div class="auth-card" id="loginCard">
-          <h2>Welcome back 👋</h2>
-          <a class="google-btn" href="https://api.dolltrap.workers.dev/api/members/auth/google">
+          <h2>Welcome back <i class="fa-regular fa-hand"></i></h2>
+          <a class="google-btn" id="googleBtn" href="#">
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
             Continue with Google
           </a>
           <div class="auth-divider"><span>or</span></div>
           <form class="portal-form" id="memberLoginForm">
             <div class="form-group">
-              <label>Email</label>
-              <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+              <label>Username or Email</label>
+              <input type="text" id="loginEmail" placeholder="username or email" autocomplete="username" required>
             </div>
             <div class="form-group">
               <label>Password</label>
               <div class="pw-wrap">
                 <input type="password" id="loginPassword" placeholder="your password" required>
-                <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('loginPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <button type="submit" class="submit-btn" id="loginSubmitBtn">Log In</button>
@@ -518,8 +59,8 @@
 
         <!-- Register Form -->
         <div class="auth-card" id="registerCard" style="display:none;">
-          <h2>Join Doll Trap fans 🌸</h2>
-          <a class="google-btn" href="https://api.dolltrap.workers.dev/api/members/auth/google">
+          <h2>Join Pixipi fans <i class="fa-solid fa-spa"></i></h2>
+          <a class="google-btn" id="googleBtn" href="#">
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
             Sign up with Google
           </a>
@@ -537,13 +78,13 @@
               <label>Password</label>
               <div class="pw-wrap">
                 <input type="password" id="regPassword" placeholder="At least 6 characters" required minlength="6">
-                <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('regPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;margin-top:4px">
               <input type="checkbox" id="regEmailUpdates" checked style="width:auto;margin-top:3px;accent-color:#d946a6">
               <label for="regEmailUpdates" style="margin:0;font-weight:500;cursor:pointer">
-                Subscribe to monthly updates 🎀
+                Subscribe to monthly updates <i class="fa-solid fa-heart"></i>
               </label>
             </div>
             <button type="submit" class="submit-btn" id="registerSubmitBtn">Create Account</button>
@@ -556,18 +97,34 @@
 
         <!-- Sent State -->
         <div class="auth-card" id="sentCard" style="display:none;text-align:center">
-          <div style="font-size:2.5rem;margin-bottom:16px">📬</div>
+          <div style="font-size:2.5rem;margin-bottom:16px"><i class="fa-solid fa-envelope-circle-check"></i></div>
           <h2>Check your email!</h2>
-          <p style="color:var(--text-secondary);font-size:14px;line-height:1.7;margin:0 0 20px">
-            We sent a verification link to <strong id="sentEmail"></strong>.<br>
-            Click it to activate your account — expires in 15 minutes.
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.7;margin:0 0 16px">
+            We sent a verification code to <strong id="sentEmail"></strong>.<br>
+            Enter the 6-digit code below, or click the link in the email.
           </p>
-          <button class="submit-btn" onclick="showRegister()" style="width:auto;padding:10px 24px;font-size:14px">← Back</button>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:10px;">
+            <div id="otpBoxes" style="display:flex;gap:6px;">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+              <input class="otp-box" type="text" inputmode="numeric" maxlength="1">
+            </div>
+            <button class="submit-btn" id="verifyCodeBtn" onclick="verifyWithCode()" style="width:100%;padding:10px;">Verify</button>
+          </div>
+          <p class="portal-msg" id="verifyCodeMsg" style="margin-bottom:12px;"></p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="submit-btn" onclick="showRegister()" style="width:auto;padding:8px 18px;font-size:12px;background:var(--lav-2);color:var(--text)">← Back</button>
+            <button class="submit-btn" id="resendBtn" onclick="resendVerification()" style="width:auto;padding:8px 18px;font-size:12px;background:var(--lav-3);color:var(--text)">Resend</button>
+          </div>
+          <p class="portal-msg" id="resendMsg" style="margin-top:8px;"></p>
         </div>
 
         <!-- Forgot Password Form -->
         <div class="auth-card" id="forgotCard" style="display:none;">
-          <h2>Reset password 🔑</h2>
+          <h2>Reset password <i class="fa-solid fa-key"></i></h2>
           <form class="portal-form" id="forgotForm">
             <div class="form-group">
               <label>Email</label>
@@ -583,13 +140,13 @@
 
         <!-- Reset Password Form (shown when ?resetToken= in URL) -->
         <div class="auth-card" id="resetCard" style="display:none;">
-          <h2>New password 🔑</h2>
+          <h2>New password <i class="fa-solid fa-key"></i></h2>
           <form class="portal-form" id="resetForm">
             <div class="form-group">
               <label>New Password</label>
               <div class="pw-wrap">
                 <input type="password" id="resetPassword" placeholder="At least 6 characters" required minlength="6">
-                <button type="button" class="pw-toggle" onclick="togglePw('resetPassword', this)" tabindex="-1">👁️</button>
+                <button type="button" class="pw-toggle" onclick="togglePw('resetPassword', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
               </div>
             </div>
             <button type="submit" class="submit-btn" id="resetSubmitBtn">Set Password</button>
@@ -603,46 +160,45 @@
 
         <!-- Profile Card -->
         <div class="portal-profile-card">
-          <div class="portal-avatar" id="profileAvatar">?</div>
-          <div class="portal-profile-info">
-            <p class="portal-profile-name" id="profileName">—</p>
-            <p class="portal-profile-email" id="profileEmail">—</p>
-            <p class="portal-profile-since" id="profileSince"></p>
-
-            <!-- Inline edit name form -->
-            <div class="inline-edit-form" id="editNameForm">
-              <input type="text" id="editNameInput" placeholder="New display name">
-              <div style="display:flex;gap:8px;">
-                <button class="portal-btn-sm portal-btn-pink" onclick="saveDisplayName()">Save</button>
-                <button class="portal-btn-sm portal-btn-gray" onclick="toggleEditName(false)">Cancel</button>
+          <div class="portal-profile-body">
+            <div class="portal-avatar" id="profileAvatar">?</div>
+            <div class="portal-profile-info">
+              <p class="portal-profile-name" id="profileName">—</p>
+              <p class="portal-profile-email" id="profileEmail">—</p>
+              <p class="portal-profile-since" id="profileSince"></p>
+              <div class="inline-edit-form" id="editNameForm">
+                <input type="text" id="editNameInput" placeholder="New display name">
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                  <button class="portal-btn-sm portal-btn-pink" onclick="saveDisplayName()">Save</button>
+                  <button class="portal-btn-sm portal-btn-gray" onclick="toggleEditName(false)">Cancel</button>
+                </div>
+                <p class="portal-msg" id="editNameMsg"></p>
               </div>
-              <p class="portal-msg" id="editNameMsg" style="margin-top:8px;"></p>
-            </div>
-
-            <!-- Inline change password form -->
-            <div class="inline-edit-form" id="changePassForm">
-              <div class="pw-wrap">
-                <input type="password" id="cpCurrent" placeholder="Current password">
-                <button type="button" class="pw-toggle" onclick="togglePw('cpCurrent', this)" tabindex="-1">👁️</button>
+              <div class="inline-edit-form" id="changePassForm">
+                <div class="pw-wrap">
+                  <input type="password" id="cpCurrent" placeholder="Current password">
+                  <button type="button" class="pw-toggle" onclick="togglePw('cpCurrent', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <div class="pw-wrap">
+                  <input type="password" id="cpNew" placeholder="New password (min 6)">
+                  <button type="button" class="pw-toggle" onclick="togglePw('cpNew', this)" tabindex="-1"><i class="fa-regular fa-eye"></i></button>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                  <button class="portal-btn-sm portal-btn-pink" onclick="savePassword()">Save</button>
+                  <button class="portal-btn-sm portal-btn-gray" onclick="toggleChangePass(false)">Cancel</button>
+                </div>
+                <p class="portal-msg" id="changePassMsg"></p>
               </div>
-              <div class="pw-wrap">
-                <input type="password" id="cpNew" placeholder="New password (min 6)">
-                <button type="button" class="pw-toggle" onclick="togglePw('cpNew', this)" tabindex="-1">👁️</button>
-              </div>
-              <div style="display:flex;gap:8px;">
-                <button class="portal-btn-sm portal-btn-pink" onclick="savePassword()">Save</button>
-                <button class="portal-btn-sm portal-btn-gray" onclick="toggleChangePass(false)">Cancel</button>
-              </div>
-              <p class="portal-msg" id="changePassMsg" style="margin-top:8px;"></p>
             </div>
           </div>
           <div class="portal-profile-actions">
-            <button class="portal-btn-sm portal-btn-pink" onclick="toggleEditName(true)">✏️ Edit Name</button>
+            <button class="portal-btn-sm portal-btn-pink" onclick="toggleEditName(true)"><i class="fa-solid fa-pen"></i> Edit Name</button>
+            <button class="portal-btn-sm portal-btn-gray" onclick="toggleChangePass(true)"><i class="fa-solid fa-key"></i> Change Password</button>
             <label class="portal-btn-sm portal-btn-gray" style="display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none">
               <input type="checkbox" id="emailUpdatesToggle" style="width:auto;accent-color:#d946a6" onchange="saveEmailUpdates(this.checked)">
-              Monthly updates 🎀
+              Monthly updates <i class="fa-solid fa-heart"></i>
             </label>
-            <button class="portal-btn-sm portal-btn-red" onclick="doLogout()">🚪 Logout</button>
+            <button class="portal-btn-sm portal-btn-red" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
           </div>
         </div>
 
@@ -650,61 +206,72 @@
         <div class="portal-stats">
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statCheckins">0</div>
-            <div class="portal-stat-label">📍 Events Attended</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-location-dot"></i> Events Attended</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statSavedEvents">0</div>
-            <div class="portal-stat-label">⭐ Saved Events</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-star"></i> Saved Events</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statSavedPhotos">0</div>
-            <div class="portal-stat-label">❤️ Saved Photos</div>
+            <div class="portal-stat-label"><i class="fa-solid fa-heart"></i> Saved Photos</div>
           </div>
           <div class="portal-stat-card">
             <div class="portal-stat-num" id="statMyMessages">0</div>
-            <div class="portal-stat-label">💬 My Messages</div>
+            <div class="portal-stat-label"><i class="fa-regular fa-comment"></i> My Messages</div>
           </div>
         </div>
 
-        <!-- Check-ins (attended events) -->
+        <!-- Check-ins -->
         <div class="portal-section">
-          <h3>📍 Events I've Attended</h3>
+          <div class="portal-section-title"><i class="fa-solid fa-location-dot"></i> Events I've Attended</div>
           <div class="checkin-list" id="checkinList">
-            <div class="portal-empty">Loading…</div>
+            <div class="portal-empty">No events attended yet</div>
           </div>
         </div>
 
         <!-- Saved Events -->
         <div class="portal-section">
-          <h3>⭐ Saved Events</h3>
+          <div class="portal-section-title"><i class="fa-solid fa-star"></i> Saved Events</div>
           <div class="saved-events-list" id="savedEventsList">
-            <div class="portal-empty">Loading…</div>
+            <div class="portal-empty">No saved events yet</div>
           </div>
         </div>
 
         <!-- Saved Photos -->
         <div class="portal-section">
-          <h3>❤️ Saved Photos</h3>
+          <div class="portal-section-title"><i class="fa-solid fa-heart"></i> Saved Photos</div>
           <div class="portal-photos-grid" id="savedPhotosList">
-            <div class="portal-empty" style="grid-column:1/-1">Loading…</div>
+            <div class="portal-empty" style="grid-column:1/-1">No saved photos yet</div>
           </div>
         </div>
 
         <!-- My Messages -->
         <div class="portal-section">
-          <h3>💬 My Messages</h3>
+          <div class="portal-section-title"><i class="fa-regular fa-comment"></i> My Messages</div>
           <div class="my-messages-list" id="myMessagesList">
-            <div class="portal-empty">Loading…</div>
+            <div class="portal-empty">No messages yet</div>
           </div>
         </div>
 
       </div>
     </div>
 
+    <footer>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span>·</span>
+      <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
+      <span>·</span>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
+    </footer>
+
     <script>
       const API_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        ? 'http://localhost:8787/api'
-        : 'https://api.dolltrap.workers.dev/api';
+        ? 'https://api.cocolee-k2.workers.dev/api'
+        : 'https://api.cocolee-k2.workers.dev/api';
       let memberToken = localStorage.getItem('memberToken');
       let currentMember = null;
 
@@ -713,7 +280,7 @@
         if (!input) return;
         const show = input.type === 'password';
         input.type = show ? 'text' : 'password';
-        btn.textContent = show ? '🙈' : '👁️';
+        btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
       }
 
       function parseJwt(token) {
@@ -726,21 +293,27 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
-          btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = '';
         }
       }
       updateNavLoginState();
+
+      // Set Google OAuth buttons to return to current page
+      const googleReturnUrl = encodeURIComponent(location.origin + location.pathname);
+      document.querySelectorAll('#googleBtn').forEach(btn => {
+        btn.href = `${API_URL}/members/auth/google?returnUrl=${googleReturnUrl}`;
+      });
 
       // ── Auth UI toggles ────────────────────────────
       const authCards = ['loginCard','registerCard','sentCard','forgotCard','resetCard'];
@@ -766,17 +339,30 @@
         const password = document.getElementById('loginPassword').value;
         btn.disabled = true; btn.textContent = 'Logging in…';
         try {
+          // Try member login first
           const res = await fetch(`${API_URL}/members/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
           });
           const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Invalid email or password');
-          memberToken = data.token;
-          localStorage.setItem('memberToken', memberToken);
-          currentMember = data.member;
-          showDashboard(data.member);
+          if (res.ok) {
+            memberToken = data.token;
+            localStorage.setItem('memberToken', memberToken);
+            currentMember = data.member;
+            showDashboard(data.member);
+            return;
+          }
+          // Fallback: try admin login (username or email)
+          const adminRes = await fetch(`${API_URL}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: email, password })
+          });
+          const adminData = await adminRes.json();
+          if (!adminRes.ok) throw new Error('Invalid email or password');
+          localStorage.setItem('authToken', adminData.token);
+          window.location.href = 'admin.html';
         } catch (err) {
           showMsg('loginMsg', err.message, 'error');
         } finally {
@@ -813,6 +399,64 @@
           btn.disabled = false; btn.textContent = 'Send Verification Email';
         }
       });
+
+      // OTP box auto-advance
+      document.addEventListener('input', e => {
+        if (!e.target.classList.contains('otp-box')) return;
+        const boxes = [...document.querySelectorAll('.otp-box')];
+        const i = boxes.indexOf(e.target);
+        if (e.target.value && i < 5) boxes[i + 1].focus();
+      });
+      document.addEventListener('keydown', e => {
+        if (!e.target.classList.contains('otp-box')) return;
+        const boxes = [...document.querySelectorAll('.otp-box')];
+        const i = boxes.indexOf(e.target);
+        if (e.key === 'Backspace' && !e.target.value && i > 0) boxes[i - 1].focus();
+        if (e.key === 'Enter') verifyWithCode();
+      });
+
+      async function verifyWithCode() {
+        const boxes = [...document.querySelectorAll('.otp-box')];
+        const code = boxes.map(b => b.value).join('').trim();
+        if (code.length !== 6) { showMsg('verifyCodeMsg', 'Enter the 6-digit code', 'error'); return; }
+        const btn = document.getElementById('verifyCodeBtn');
+        btn.disabled = true; btn.textContent = 'Verifying…';
+        try {
+          const res = await fetch(`${API_URL}/members/magic/verify-code`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: sentEmail, code })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Verification failed');
+          localStorage.setItem('memberToken', data.memberToken);
+          window.location.reload();
+        } catch (err) {
+          showMsg('verifyCodeMsg', err.message, 'error');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Verify';
+        }
+      }
+
+      async function resendVerification() {
+        if (!sentEmail) return;
+        const btn = document.getElementById('resendBtn');
+        btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          const res = await fetch(`${API_URL}/members/magic/resend`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: sentEmail })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to resend');
+          showMsg('resendMsg', 'Email resent! Check your inbox.', 'success');
+        } catch (err) {
+          showMsg('resendMsg', err.message, 'error');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Resend Email';
+        }
+      }
 
       // ── Forgot password ────────────────────────────
       document.getElementById('forgotForm').addEventListener('submit', async (e) => {
@@ -992,7 +636,7 @@
           document.getElementById('statCheckins').textContent = data.length;
           const list = document.getElementById('checkinList');
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No check-ins yet. Attend events and check in from the Calendar! 📍</div>';
+            list.innerHTML = '<div class="portal-empty">No check-ins yet. Attend events and check in from the Calendar! <i class="fa-solid fa-location-dot"></i></div>';
             return;
           }
           list.innerHTML = data.map(ev => {
@@ -1001,15 +645,17 @@
               : 'No date';
             const posterHtml = ev.image_url
               ? `<img class="checkin-poster" src="${ev.image_url}" alt="${ev.title}">`
-              : `<div class="checkin-poster-placeholder">🎵</div>`;
+              : `<div class="checkin-poster-placeholder"><i class="fa-solid fa-music"></i></div>`;
             return `
               <div class="checkin-item">
-                ${posterHtml}
+                <a href="event.html?id=${ev.id}" class="checkin-poster-link">${posterHtml}</a>
                 <div class="checkin-info">
-                  <div class="checkin-title">${ev.title}</div>
-                  <div class="checkin-date">📅 ${dateStr}${ev.location ? ' · 📍 ' + ev.location : ''}</div>
+                  <a href="event.html?id=${ev.id}" class="checkin-title-link">
+                    <div class="checkin-title">${ev.title}</div>
+                  </a>
+                  <div class="checkin-date"><i class="fa-regular fa-calendar"></i> ${dateStr}${ev.location ? ' · <i class="fa-solid fa-location-dot"></i> ' + ev.location : ''}</div>
                 </div>
-                <span class="checkin-badge">✅ Attended</span>
+                <span class="checkin-badge"><i class="fa-solid fa-circle-check"></i> Attended</span>
                 <button onclick="removeCheckin(${ev.id}, this)" style="background:none;border:none;font-size:16px;cursor:pointer;opacity:0.4;transition:opacity 0.2s;" title="Remove check-in" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'">✕</button>
               </div>`;
           }).join('');
@@ -1037,7 +683,7 @@
           document.getElementById('statSavedEvents').textContent = data.length;
           const list = document.getElementById('savedEventsList');
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No saved events. Star events from the Calendar! ⭐</div>';
+            list.innerHTML = '<div class="portal-empty">No saved events. Star events from the Calendar! <i class="fa-solid fa-star"></i></div>';
             return;
           }
           list.innerHTML = data.map(ev => {
@@ -1045,15 +691,19 @@
               ? new Date(ev.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
               : 'No date';
             const cat = ev.event_category || (ev.kind === 'album' ? 'Album' : 'Event');
+            const thumb = ev.image_url
+              ? `<img class="saved-event-thumb" src="${ev.image_url}" alt="">`
+              : `<div class="saved-event-thumb-placeholder">${ev.kind === 'album' ? '<i class="fa-regular fa-folder"></i>' : '<i class="fa-solid fa-music"></i>'}</div>`;
             return `
               <div class="saved-event-item">
-                <div style="font-size:24px;flex-shrink:0;">${ev.kind === 'album' ? '📁' : '🎵'}</div>
+                <a href="event.html?id=${ev.id}" class="saved-event-thumb-link">${thumb}</a>
                 <div class="saved-event-info">
-                  <div class="saved-event-title">${ev.title}</div>
-                  <div class="saved-event-meta">${cat} · ${dateStr}</div>
+                  <a href="event.html?id=${ev.id}" class="saved-event-title-link">
+                    <div class="saved-event-title">${ev.title}</div>
+                  </a>
+                  <div class="saved-event-meta"><span class="saved-event-cat">${cat}</span> · ${dateStr}</div>
                 </div>
-                <a href="calendar.html" style="font-size:12px;color:var(--pink);text-decoration:none;white-space:nowrap;">View →</a>
-                <button class="saved-event-unsave" title="Remove" onclick="unsaveEvent(${ev.id}, this)">⭐</button>
+                <button class="saved-event-unsave" title="Remove" onclick="unsaveEvent(${ev.id}, this)">★</button>
               </div>`;
           }).join('');
         } catch (err) {
@@ -1062,6 +712,7 @@
       }
 
       async function unsaveEvent(eventId, btn) {
+        if (!confirm('Remove this event from saved?')) return;
         btn.disabled = true;
         await fetch(`${API_URL}/members/saves/events/${eventId}`, {
           method: 'DELETE',
@@ -1080,12 +731,12 @@
           document.getElementById('statSavedPhotos').textContent = data.length;
           const grid = document.getElementById('savedPhotosList');
           if (data.length === 0) {
-            grid.innerHTML = '<div class="portal-empty" style="grid-column:1/-1">No saved photos. Heart photos from the Gallery! ❤️</div>';
+            grid.innerHTML = '<div class="portal-empty" style="grid-column:1/-1">No saved photos. Heart photos from the Gallery! <i class="fa-solid fa-heart"></i></div>';
             return;
           }
           grid.innerHTML = data.map(p => `
             <div class="portal-photo-item">
-              <img src="${p.photo_url}" alt="${p.caption || 'Photo'}" loading="lazy" onclick="window.open('gallery.html${p.event_id ? '#event-' + p.event_id : ''}','_self')">
+              <img src="${p.photo_url}" alt="${p.caption || 'Photo'}" loading="lazy" onclick="window.open('media.html${p.event_id ? '#event-' + p.event_id : ''}','_self')">
               <button class="portal-photo-unsave" title="Remove" onclick="unsavePhoto(${p.id}, this)">✕</button>
             </div>`
           ).join('');
@@ -1095,6 +746,7 @@
       }
 
       async function unsavePhoto(photoId, btn) {
+        if (!confirm('Remove this photo from saved?')) return;
         btn.disabled = true;
         await fetch(`${API_URL}/members/saves/photos/${photoId}`, {
           method: 'DELETE',
@@ -1113,7 +765,7 @@
           const data = res.ok ? await res.json() : [];
           document.getElementById('statMyMessages').textContent = data.length;
           if (data.length === 0) {
-            list.innerHTML = '<div class="portal-empty">No messages yet. Leave one on the Members page! 💬</div>';
+            list.innerHTML = '<div class="portal-empty">No messages yet. Leave one on the Members page! <i class="fa-regular fa-comment"></i></div>';
             return;
           }
           list.innerHTML = data.map(m => `
@@ -1206,5 +858,6 @@
       }
       boot();
     </script>
+    <script src="nav.js"></script>
   </body>
 </html>

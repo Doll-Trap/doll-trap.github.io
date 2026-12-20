@@ -1,5 +1,5 @@
 -- Cloudflare D1 schema (SQLite)
--- Run: npx wrangler d1 execute dolltrap-db --file=schema.sql
+-- Run: npx wrangler d1 execute pixipi-db --file=schema.sql
 
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -47,6 +47,19 @@ CREATE TABLE IF NOT EXISTS videos (
   description TEXT,
   event_id INTEGER REFERENCES events(id),
   thumbnail_url TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS songs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  artist TEXT,
+  cover_url TEXT,
+  release_date TEXT,
+  links TEXT NOT NULL DEFAULT '[]',
+  source_url TEXT,
+  description TEXT,
+  credits TEXT NOT NULL DEFAULT '[]',
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -112,4 +125,25 @@ CREATE TABLE IF NOT EXISTS inventory (
   item_id TEXT,
   quantity INTEGER DEFAULT 1,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS magic_tokens (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  token TEXT NOT NULL UNIQUE,
+  email TEXT NOT NULL,
+  display_name TEXT,
+  password_hash TEXT,
+  email_updates INTEGER DEFAULT 0,
+  purpose TEXT NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Rate limiting (keyed by "endpoint:ip", sliding window via unix timestamp)
+-- Migration: run once on existing DB
+-- npx wrangler d1 execute pixipi-db --remote --command="CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0, window_start INTEGER NOT NULL);"
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key          TEXT    PRIMARY KEY,
+  count        INTEGER NOT NULL DEFAULT 0,
+  window_start INTEGER NOT NULL
 );

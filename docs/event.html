@@ -3,381 +3,332 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event - Doll Trap</title>
+    <meta name="description" content="Event details — PIXIPI.exe, Seattle idol group.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="Event - Pixipi">
+    <meta property="og:description" content="Event details — PIXIPI.exe, Seattle idol group.">
+    <meta property="og:url" content="https://pixipiexe.com/event.html">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Event - Pixipi</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
     <style>
+      /* Event Page — Win98 Dreamcore */
       .ep-wrap {
         max-width: 1100px;
         margin: 0 auto;
-        padding: 36px 28px 80px;
+        padding: 12px 24px 64px;
         display: grid;
-        grid-template-columns: 380px 1fr;
-        gap: 48px;
+        grid-template-columns: 340px 1fr;
+        gap: 32px;
         align-items: start;
+        position: relative;
+        z-index: 1;
       }
 
       /* ── Left: poster ── */
-      .ep-poster {
-        position: sticky;
-        top: 20px;
-      }
+      .ep-poster { position: sticky; top: 20px; }
+
       .ep-poster img {
         width: 100%;
-        border-radius: 16px;
         display: block;
-        box-shadow: 0 20px 60px rgba(30, 27, 75, 0.18);
+        border-top:    3px solid var(--w-light);
+        border-left:   3px solid var(--w-light);
+        border-right:  3px solid var(--w-dark);
+        border-bottom: 3px solid var(--w-dark);
       }
+
       .ep-poster-carousel {
         position: relative;
         overflow: hidden;
-        border-radius: 16px;
+        border-top:    3px solid var(--w-light);
+        border-left:   3px solid var(--w-light);
+        border-right:  3px solid var(--w-dark);
+        border-bottom: 3px solid var(--w-dark);
         touch-action: pan-y;
-        box-shadow: 0 20px 60px rgba(30, 27, 75, 0.18);
       }
+      .ep-poster-track { display: flex; transition: transform 0.25s; will-change: transform; }
+      .ep-poster-track img { width: 100%; flex-shrink: 0; display: block; object-fit: cover; }
 
-      .ep-poster-track {
-        display: flex;
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-        will-change: transform;
-      }
-
-      .ep-poster-track img {
-        width: 100%;
-        flex-shrink: 0;
-        display: block;
-        object-fit: cover;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      .ep-poster-dots {
-        display: flex;
-        justify-content: center;
-        gap: 6px;
-        margin-top: 10px;
-      }
-
+      .ep-poster-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
       .ep-poster-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--border-soft, #ccc);
-        transition: background 0.2s, transform 0.2s;
-        cursor: pointer;
-        border: none;
-        padding: 0;
+        width: 8px; height: 8px;
+        background: var(--lav-3);
+        border-top: 1px solid var(--w-dark); border-left: 1px solid var(--w-dark);
+        border-right: 1px solid var(--w-light); border-bottom: 1px solid var(--w-light);
+        cursor: pointer; border: none; padding: 0;
       }
-
-      .ep-poster-dot.active {
-        background: var(--pink, #d946a6);
-        transform: scale(1.4);
-      }
+      .ep-poster-dot.active { background: var(--pink-d); }
 
       .ep-poster-arrow {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255,255,255,0.85);
-        color: #18181f;
-        font-size: 16px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.2s, background 0.15s;
-        z-index: 2;
-        backdrop-filter: blur(4px);
-        line-height: 1;
-        padding: 0;
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 28px; height: 28px;
+        background: var(--lav-2);
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
+        color: var(--text); font-family: var(--pixel); font-size: 10px;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        opacity: 0; transition: opacity 0.15s; z-index: 2; padding: 0;
       }
-      .ep-poster-arrow.prev { left: 10px; }
-      .ep-poster-arrow.next { right: 10px; }
-      .ep-poster-arrow:hover { background: white; }
+      .ep-poster-arrow.prev { left: 6px; }
+      .ep-poster-arrow.next { right: 6px; }
       .ep-poster-carousel:hover .ep-poster-arrow { opacity: 1; }
       .ep-poster-arrow:disabled { opacity: 0 !important; cursor: default; }
 
       .ep-poster-placeholder {
-        width: 100%;
-        aspect-ratio: 3/4;
-        border-radius: 16px;
-        background: linear-gradient(135deg, #1e1b4b, #4c1d95, #831843);
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 100%; aspect-ratio: 3/4;
+        background: var(--lav-3);
+        display: flex; align-items: center; justify-content: center;
         font-size: 64px;
+        border-top:    3px solid var(--w-light);
+        border-left:   3px solid var(--w-light);
+        border-right:  3px solid var(--w-dark);
+        border-bottom: 3px solid var(--w-dark);
       }
 
-      /* ── Right: details ── */
-      .ep-details { min-width: 0; }
-
-      .ep-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        color: var(--text-secondary);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
-        margin-bottom: 20px;
-        transition: color 0.2s;
+      /* ── Right: detail panel (Win98 window) ── */
+      .ep-details {
+        min-width: 0;
+        background: var(--lav-2);
+        border-top:    3px solid var(--w-light);
+        border-left:   3px solid var(--w-light);
+        border-right:  3px solid var(--w-dark);
+        border-bottom: 3px solid var(--w-dark);
+        box-shadow: 2px 2px 0 var(--w-black);
+        overflow: hidden;
       }
-      .ep-back:hover { color: var(--pink); }
 
-      .ep-category {
+      /* details titlebar */
+      .ep-details::before {
+        content: '♡ Event Details';
+        display: block;
+        background: linear-gradient(90deg, var(--tb-from), var(--tb-to));
+        font-family: var(--pixel);
+        font-size: 11px;
+        color: #fff;
+        padding: 8px 12px;
+        text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+      }
+
+      .ep-details { padding: 0 0 24px; }
+      .ep-details > * { padding-left: 20px; padding-right: 20px; }
+      .ep-details > .ep-back { margin-top: 10px; }
+      .ep-details::before { padding-left: 12px; padding-right: 12px; }
+
+      /* shared label style — Back to Calendar, Convention, About This Event, My Activity */
+      .ep-back,
+      .ep-category,
+      .ep-section-title {
         display: inline-block;
-        padding: 4px 14px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(217,70,166,0.1));
-        border: 1px solid rgba(217,70,166,0.25);
-        color: var(--pink);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-bottom: 14px;
+        font-family: var(--pixel); font-size: 11px;
+        color: var(--text);
+        background: var(--lav-3);
+        padding: 5px 20px;
+        border-top: 1px solid var(--w-light); border-left: 1px solid var(--w-light);
+        border-right: 1px solid var(--w-dark); border-bottom: 1px solid var(--w-dark);
+        margin-bottom: 10px;
+        text-decoration: none;
       }
+      /* section titles sit inside padded wrapper divs — pull them flush to the panel edge */
+      .ep-section-title {
+        display: block; width: fit-content;
+        margin-left: -20px;
+      }
+      /* back button sits at top level — just needs width-to-content */
+      .ep-back {
+        display: block; width: fit-content;
+      }
+      /* only the back button is interactive */
+      .ep-back { color: var(--text-2); }
+      .ep-back:hover { background: var(--lav-2); }
 
       .ep-title {
-        font-size: clamp(14px, 2vw, 22px);
-        font-family: 'Press Start 2P', monospace;
-        font-weight: 400;
-        color: var(--text-primary);
-        margin: 0 0 20px;
-        line-height: 1.6;
+        font-family: var(--pixel); font-weight: 400;
+        font-size: clamp(13px, 2vw, 18px);
+        color: var(--text); margin: 0 0 10px; line-height: 1.7;
       }
 
-      .ep-meta-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 20px;
-      }
+      .ep-meta-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
 
-      .ep-event-link-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 24px;
-        padding: 9px 20px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, var(--pink, #d946a6), #ec4899);
-        color: white;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-        letter-spacing: 0.02em;
-        transition: opacity 0.15s, transform 0.1s;
-        box-shadow: 0 4px 16px rgba(217,70,166,0.3);
-      }
-      .ep-event-link-btn:hover { opacity: 0.88; transform: translateY(-1px); }
       .ep-meta-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        font-size: 15px;
-        color: var(--text-secondary);
+        display: flex; align-items: flex-start; gap: 8px;
+        font-size: 13px; color: var(--text-2);
       }
-      .ep-meta-icon { flex-shrink: 0; width: 20px; text-align: center; }
+      .ep-meta-icon { flex-shrink: 0; width: 18px; text-align: center; }
+      .ep-meta-link { color: var(--lav-5); text-decoration: none; }
+      .ep-meta-link:hover { text-decoration: underline; }
+
+      .ep-actions {
+        display: flex; flex-wrap: wrap; gap: 6px;
+        margin-bottom: 2px;
+      }
+      .ep-action-btn {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 6px 11px;
+        font-family: var(--pixel); font-size: 9px;
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
+        text-decoration: none; cursor: pointer; background: var(--lav-3); color: var(--text);
+        transition: filter 0.1s;
+      }
+      .ep-action-btn.primary {
+        background: linear-gradient(90deg, var(--tb-from), var(--tb-to));
+        color: #fff; text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+      }
+      .ep-action-btn:hover { filter: brightness(1.07); }
 
       .ep-divider {
-        height: 1px;
-        background: var(--border-soft);
-        margin: 24px 0;
+        height: 2px;
+        background: var(--lav-3);
+        margin: 12px 0;
+        border-top: 1px solid var(--w-dark);
+        border-bottom: 1px solid var(--w-light);
       }
 
-      .ep-section-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin: 0 0 14px;
-        letter-spacing: 0.02em;
-      }
 
       .ep-desc {
-        font-size: 15px;
-        line-height: 1.8;
-        color: var(--text-secondary);
-        white-space: pre-line;
-        margin: 0;
+        font-size: 15px; line-height: 1.8;
+        color: var(--text-2); white-space: pre-line; margin: 0;
       }
 
       /* ── Member actions ── */
-      .ep-member-actions {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 8px;
-      }
+      .ep-member-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
       .ep-member-btn {
-        flex: 1;
-        min-width: 120px;
-        padding: 11px 16px;
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: 600;
-        border: 2px solid var(--border-soft);
-        background: var(--surface);
-        color: var(--text-secondary);
-        cursor: pointer;
-        transition: all 0.2s;
+        flex: 1; min-width: 120px;
+        padding: 10px 14px; font-family: var(--pixel); font-size: 10px;
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
+        background: var(--lav-2); color: var(--text); cursor: pointer;
       }
-      .ep-member-btn:hover { border-color: var(--pink); color: var(--pink); }
+      .ep-member-btn:hover { background: var(--lav-3); }
       .ep-member-btn.active {
-        background: linear-gradient(135deg, #d946a6, #ec4899);
-        color: white;
-        border-color: transparent;
+        background: linear-gradient(90deg, var(--tb-from), var(--tb-to));
+        color: #fff;
+        border-top: 2px solid var(--w-dark); border-left: 2px solid var(--w-dark);
+        border-right: 2px solid var(--w-light); border-bottom: 2px solid var(--w-light);
       }
+
       .ep-signin-prompt {
-        padding: 14px 18px;
-        border-radius: 10px;
-        background: rgba(217,70,166,0.05);
-        border: 1px solid var(--border-soft);
-        font-size: 14px;
-        color: var(--text-secondary);
-        text-align: center;
-        margin-top: 8px;
+        padding: 12px 16px;
+        background: var(--lav-1);
+        border-top: 2px solid var(--w-dark); border-left: 2px solid var(--w-dark);
+        border-right: 2px solid var(--w-light); border-bottom: 2px solid var(--w-light);
+        font-size: 14px; color: var(--text-2); text-align: center; margin-top: 8px;
       }
-      .ep-signin-prompt a { color: var(--pink); text-decoration: none; font-weight: 600; }
+      .ep-signin-prompt a { color: var(--lav-5); text-decoration: none; font-weight: 700; }
+
       .login-toast {
         position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
-        background: #1e1b2e; color: #fff; padding: 12px 20px; border-radius: 10px;
-        font-size: 14px; z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,.35);
+        background: var(--lav-6); color: #fff; padding: 12px 20px;
+        font-family: var(--pixel); font-size: 10px;
+        z-index: 9999;
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
         display: flex; align-items: center; gap: 12px; white-space: nowrap;
         opacity: 0; pointer-events: none; transition: opacity 0.2s;
       }
       .login-toast.show { opacity: 1; pointer-events: auto; }
-      .login-toast a { color: #f472b6; font-weight: 600; text-decoration: none; }
+      .login-toast a { color: var(--pink); font-weight: 700; text-decoration: none; }
 
       /* ── Photos ── */
       .ep-photos-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 6px;
       }
       .ep-photo-item {
-        aspect-ratio: 1;
-        border-radius: 8px;
-        overflow: hidden;
-        cursor: pointer;
+        aspect-ratio: 1; overflow: hidden; cursor: pointer;
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
       }
       .ep-photo-item img {
-        width: 100%; height: 100%;
-        object-fit: cover; display: block;
-        transition: transform 0.25s;
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        transition: transform 0.2s;
       }
-      .ep-photo-item:hover img { transform: scale(1.06); }
+      .ep-photo-item:hover img { transform: scale(1.05); }
 
       /* ── Videos ── */
       .ep-video-item {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        padding: 12px;
-        border: 1px solid var(--border-soft);
-        border-radius: 10px;
-        margin-bottom: 8px;
-        background: var(--surface);
-        text-decoration: none;
-        color: var(--text-primary);
-        transition: box-shadow 0.2s;
+        display: flex; gap: 12px; align-items: center;
+        padding: 10px; margin-bottom: 6px;
+        background: var(--lav-1); text-decoration: none; color: var(--text);
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
+        transition: filter 0.1s;
       }
-      .ep-video-item:hover { box-shadow: var(--shadow-soft); }
-      .ep-video-thumb {
-        width: 96px; height: 56px;
-        border-radius: 6px; object-fit: cover; flex-shrink: 0;
-      }
+      .ep-video-item:hover { filter: brightness(1.04); }
+      .ep-video-thumb { width: 96px; height: 56px; object-fit: cover; flex-shrink: 0; }
       .ep-video-no-thumb {
-        width: 96px; height: 56px;
-        border-radius: 6px; flex-shrink: 0;
-        background: linear-gradient(135deg, #1e1b4b, #4c1d95);
-        display: flex; align-items: center; justify-content: center; font-size: 22px;
+        width: 96px; height: 56px; flex-shrink: 0;
+        background: var(--lav-3); display: flex; align-items: center;
+        justify-content: center; font-size: 22px;
       }
-      .ep-video-title {
-        font-size: 13px; font-weight: 600;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
+      .ep-video-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
       /* ── Lightbox ── */
       .ep-lightbox {
         display: none; position: fixed; inset: 0;
-        background: rgba(0,0,0,0.92); z-index: 9000;
+        background: rgba(61,36,102,0.9); z-index: 9000;
         align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
       }
       .ep-lightbox.open { display: flex; }
-      .ep-lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; cursor: default; }
+      .ep-lightbox img {
+        max-width: 100%; max-height: 90vh; cursor: default;
+        border-top: 3px solid var(--w-light); border-left: 3px solid var(--w-light);
+        border-right: 3px solid var(--w-dark); border-bottom: 3px solid var(--w-dark);
+      }
       .ep-lightbox-close {
         position: absolute; top: 16px; right: 20px;
-        color: white; font-size: 32px; cursor: pointer;
-        background: none; border: none; opacity: 0.7; line-height: 1;
+        color: #fff; font-size: 28px; cursor: pointer;
+        background: var(--lav-2); border: none; opacity: 0.85; line-height: 1;
+        width: 32px; height: 28px; display: flex; align-items: center; justify-content: center;
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
       }
       .ep-lightbox-close:hover { opacity: 1; }
 
-      /* ── Prev / Next event nav ── */
-      .ep-evt-nav {
-        display: flex;
-        align-items: stretch;
-        gap: 10px;
-        margin-top: 16px;
-      }
+      /* ── Prev / Next nav ── */
+      .ep-evt-nav { display: flex; align-items: stretch; gap: 6px; margin-top: 10px; }
       .ep-evt-nav-btn {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 12px 16px;
-        border-radius: 12px;
-        border: 1.5px solid var(--border-soft);
-        background: var(--surface);
-        text-decoration: none;
-        color: var(--text-primary);
-        transition: border-color 0.2s, box-shadow 0.2s;
-        cursor: pointer;
-        min-width: 0;
+        flex: 1; display: flex; flex-direction: row; align-items: center; gap: 6px;
+        padding: 6px 10px;
+        background: var(--lav-2); text-decoration: none; color: var(--text);
+        border-top: 2px solid var(--w-light); border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark); border-bottom: 2px solid var(--w-dark);
+        min-width: 0; transition: filter 0.1s;
       }
-      .ep-evt-nav-btn:hover { border-color: var(--pink); box-shadow: var(--shadow-soft); }
-      .ep-evt-nav-btn.prev { align-items: flex-start; }
-      .ep-evt-nav-btn.next { align-items: flex-end; text-align: right; }
+      .ep-evt-nav-btn:hover { filter: brightness(1.04); }
+      .ep-evt-nav-btn.next { flex-direction: row-reverse; }
       .ep-evt-nav-label {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--pink);
+        font-family: var(--pixel); font-size: 8px; color: var(--pink-d);
+        flex-shrink: 0;
       }
       .ep-evt-nav-title {
-        font-size: 13px;
-        font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
-        color: var(--text-secondary);
+        font-family: var(--pixel); font-size: 8px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        color: var(--text-2); min-width: 0;
       }
-      .ep-evt-nav-date {
-        font-size: 11px;
-        color: var(--text-secondary);
-        opacity: 0.7;
-      }
+      .ep-evt-nav-date { display: none; }
 
       /* ── Loading ── */
-      .ep-loading { text-align: center; padding: 80px 20px; color: var(--text-secondary); }
+      .ep-loading {
+        text-align: center; padding: 80px 20px;
+        color: var(--text-2); font-family: var(--pixel); font-size: 12px;
+        position: relative; z-index: 1;
+      }
 
       /* ── Mobile ── */
       @media (max-width: 700px) {
-        .ep-wrap {
-          grid-template-columns: 1fr;
-          gap: 28px;
-          padding: 24px 18px 60px;
-        }
+        .ep-wrap { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px 60px; }
         .ep-poster { position: static; }
-        .ep-poster img, .ep-poster-placeholder { max-height: 420px; object-fit: contain; }
+        .ep-poster-placeholder { max-height: 320px; }
       }
     </style>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -385,10 +336,10 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <div id="epLoading" class="ep-loading">Loading event…</div>
@@ -396,7 +347,7 @@
     <div class="ep-wrap" id="epWrap" style="display:none;">
       <!-- Left: poster -->
       <div class="ep-poster" id="epPosterCol">
-        <div class="ep-poster-placeholder" id="epPosterPlaceholder">🎀</div>
+        <div class="ep-poster-placeholder" id="epPosterPlaceholder"><i class="fa-solid fa-heart"></i></div>
         <img id="epPosterImg" src="" alt="" style="display:none;">
       </div>
 
@@ -413,10 +364,7 @@
         <h1 id="epTitle" class="ep-title"></h1>
 
         <div id="epMetaList" class="ep-meta-list"></div>
-
-        <!-- Member actions -->
-        <div class="ep-divider"></div>
-        <div id="epMemberArea"></div>
+        <div id="epActions" class="ep-actions"></div>
 
         <!-- Description -->
         <div id="epDescSection" style="display:none;">
@@ -428,16 +376,20 @@
         <!-- Photos -->
         <div id="epPhotosSection" style="display:none;">
           <div class="ep-divider"></div>
-          <div class="ep-section-title">📸 Photos</div>
+          <div class="ep-section-title"><i class="fa-solid fa-camera-retro"></i> Photos</div>
           <div id="epPhotosGrid" class="ep-photos-grid"></div>
         </div>
 
         <!-- Videos -->
         <div id="epVideosSection" style="display:none;">
           <div class="ep-divider"></div>
-          <div class="ep-section-title">🎬 Videos</div>
+          <div class="ep-section-title"><i class="fa-solid fa-film"></i> Videos</div>
           <div id="epVideosList"></div>
         </div>
+
+        <!-- Member actions -->
+        <div class="ep-divider"></div>
+        <div id="epMemberArea"></div>
       </div>
     </div>
 
@@ -449,8 +401,8 @@
 
     <script>
       const API_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        ? 'http://localhost:8787/api'
-        : 'https://api.dolltrap.workers.dev/api';
+        ? 'https://api.cocolee-k2.workers.dev/api'
+        : 'https://api.cocolee-k2.workers.dev/api';
 
       const memberToken = localStorage.getItem('memberToken');
       const adminToken  = localStorage.getItem('authToken');
@@ -467,7 +419,88 @@
 
       let eventId = null;
       let eventDate = null;
+      let currentEv = null;
       let memberEventStatus = { saved: false, checkedIn: false };
+
+      function buildIcsLines(ev) {
+        const d = new Date(ev.date);
+        const pad = n => String(n).padStart(2, '0');
+        const hasTime = d.getHours() !== 0 || d.getMinutes() !== 0;
+        let dtStart, dtEnd;
+        if (hasTime) {
+          const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+          dtStart = fmt(d);
+          const end = new Date(d); end.setHours(end.getHours() + 3);
+          dtEnd = fmt(end);
+        } else {
+          const fmt = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;
+          dtStart = fmt(d); dtEnd = fmt(d);
+        }
+        return { dtStart, dtEnd, hasTime };
+      }
+
+      function calTitle(ev) {
+        return `Pixipi @ ${ev.title}`;
+      }
+
+      function addToCalendar() {
+        if (!currentEv) return;
+        // Toggle dropdown
+        let menu = document.getElementById('calDropdown');
+        if (menu) { menu.remove(); return; }
+
+        const { dtStart, dtEnd, hasTime } = buildIcsLines(currentEv);
+
+        // Google Calendar URL
+        const gcUrl = new URL('https://calendar.google.com/calendar/render');
+        gcUrl.searchParams.set('action', 'TEMPLATE');
+        gcUrl.searchParams.set('text', calTitle(currentEv));
+        gcUrl.searchParams.set('dates', `${dtStart}/${dtEnd}`);
+        if (currentEv.location) gcUrl.searchParams.set('location', currentEv.location);
+        if (currentEv.description) gcUrl.searchParams.set('details', currentEv.description.slice(0, 500));
+
+        menu = document.createElement('div');
+        menu.id = 'calDropdown';
+        menu.innerHTML = `
+          <a href="${gcUrl.toString()}" target="_blank" rel="noopener" class="cal-drop-item"><i class="fa-regular fa-calendar"></i> Google Calendar</a>
+          <button class="cal-drop-item" onclick="downloadIcs()"><i class="fa-brands fa-apple"></i> Apple / .ics</button>
+        `;
+        const btn = document.querySelector('[onclick="addToCalendar()"]');
+        btn.parentNode.insertBefore(menu, btn.nextSibling);
+
+        setTimeout(() => {
+          document.addEventListener('click', function handler(e) {
+            if (!menu.contains(e.target) && e.target !== btn) {
+              menu.remove();
+              document.removeEventListener('click', handler);
+            }
+          });
+        }, 0);
+      }
+
+      function downloadIcs() {
+        if (!currentEv) return;
+        const d = new Date(currentEv.date);
+        const pad = n => String(n).padStart(2, '0');
+        const { dtStart, dtEnd, hasTime } = buildIcsLines(currentEv);
+        const lines = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pixipi//Event//EN',
+          'BEGIN:VEVENT',
+          `DTSTART${hasTime ? '' : ';VALUE=DATE'}:${dtStart}`,
+          `DTEND${hasTime ? '' : ';VALUE=DATE'}:${dtEnd}`,
+          `SUMMARY:${currentEv.title}`,
+          currentEv.location ? `LOCATION:${currentEv.location}` : '',
+          currentEv.description ? `DESCRIPTION:${currentEv.description.replace(/[\r\n]+/g, '\\n').slice(0, 500)}` : '',
+          currentEv.link ? `URL:${currentEv.link}` : '',
+          'END:VEVENT', 'END:VCALENDAR'
+        ].filter(Boolean).join('\r\n');
+        const blob = new Blob([lines], { type: 'text/calendar' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `${currentEv.title.replace(/[^a-z0-9]/gi, '_')}.ics`;
+        a.click(); URL.revokeObjectURL(url);
+        document.getElementById('calDropdown')?.remove();
+      }
 
       function parseJwt(t) {
         try { return JSON.parse(atob(t.split('.')[1])); } catch { return null; }
@@ -477,14 +510,18 @@
         if (!btn) return;
         if (adminToken) {
           const p = parseJwt(adminToken);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
-          btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberToken) {
           const p = parseJwt(memberToken);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
+        } else {
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
+          btn.href = 'portal.html';
+          btn.style.background = '';
         }
       }
 
@@ -497,7 +534,7 @@
         if (!dateStr) return null;
         const d = new Date(dateStr);
         if (d.getHours() === 0 && d.getMinutes() === 0) return null;
-        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
       }
       function thumbUrl(url, width = 600) {
         if (!url || !url.includes('/storage/v1/object/public/')) return url;
@@ -535,8 +572,8 @@
         area.innerHTML = `
           <div class="ep-section-title">My Activity</div>
           <div class="ep-member-actions">
-            <button id="epBtnSave" class="ep-member-btn" onclick="toggleSave()">⭐ Save Event</button>
-            <button id="epBtnCheckin" class="ep-member-btn" onclick="toggleCheckin()">📍 Check In</button>
+            <button id="epBtnSave" class="ep-member-btn" onclick="toggleSave()"><i class="fa-solid fa-star"></i> Save Event</button>
+            <button id="epBtnCheckin" class="ep-member-btn" onclick="toggleCheckin()"><i class="fa-solid fa-location-dot"></i> Check In</button>
           </div>`;
         if (memberToken) {
           updateMemberBtns();
@@ -548,10 +585,10 @@
         const c = document.getElementById('epBtnCheckin');
         if (!s) return;
         s.classList.toggle('active', memberEventStatus.saved);
-        s.textContent = memberEventStatus.saved ? '★ Saved' : '⭐ Save Event';
+        s.innerHTML = memberEventStatus.saved ? '★ Saved' : '<i class="fa-solid fa-star"></i> Save Event';
         const eventIsPast = eventDate && new Date(eventDate) <= new Date();
         c.classList.toggle('active', memberEventStatus.checkedIn);
-        c.textContent = memberEventStatus.checkedIn ? '✓ Checked In' : '📍 Check In';
+        c.innerHTML = memberEventStatus.checkedIn ? '✓ Checked In' : '<i class="fa-solid fa-location-dot"></i> Check In';
         c.disabled = !eventIsPast;
         c.title = eventIsPast ? '' : 'Check-in is only available after the event has taken place';
         c.style.opacity = eventIsPast ? '' : '0.45';
@@ -636,7 +673,7 @@
       }
 
       function render(ev, photos, videos) {
-        document.title = `${ev.title} – Doll Trap`;
+        document.title = `${ev.title} – Pixipi`;
 
         // Poster(s)
         const posterUrls = (() => {
@@ -745,25 +782,27 @@
         if (dateStr) {
           let label = dateStr;
           if (timeStr) label += ` · ${timeStr}${ev.end_time ? ' – ' + ev.end_time : ''}`;
-          meta.push(['📅', label]);
+          meta.push(['<i class="fa-regular fa-calendar"></i>', label]);
         }
-        if (ev.location) meta.push(['📍', ev.location]);
+        if (ev.location) {
+          const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(ev.location)}`;
+          meta.push(['<i class="fa-solid fa-location-dot"></i>', `<a class="ep-meta-link" href="${mapsUrl}" target="_blank" rel="noopener">${ev.location}</a>`]);
+        }
         document.getElementById('epMetaList').innerHTML = meta.map(([icon, text]) => `
           <div class="ep-meta-item">
             <span class="ep-meta-icon">${icon}</span>
             <span>${text}</span>
           </div>`).join('');
 
-        // Link
+        // Actions row: event link + add to calendar
+        const actions = [];
         if (ev.link) {
-          const linkEl = document.createElement('a');
-          linkEl.href = ev.link;
-          linkEl.target = '_blank';
-          linkEl.rel = 'noopener noreferrer';
-          linkEl.className = 'ep-event-link-btn';
-          linkEl.textContent = '🔗 Event Link →';
-          document.getElementById('epMetaList').after(linkEl);
+          actions.push(`<a class="ep-action-btn" href="${ev.link}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link"></i> Event Link →</a>`);
         }
+        if (ev.date) {
+          actions.push(`<button class="ep-action-btn" onclick="addToCalendar()"><i class="fa-regular fa-calendar"></i> Add to Calendar</button>`);
+        }
+        document.getElementById('epActions').innerHTML = actions.join('');
 
         // Description
         if (ev.description) {
@@ -773,6 +812,7 @@
 
         // Member area
         eventDate = ev.date || null;
+        currentEv = ev;
         renderMemberArea();
 
         // Photos
@@ -792,7 +832,7 @@
               <a class="ep-video-item" href="${v.url}" target="_blank" rel="noopener noreferrer">
                 ${thumb
                   ? `<img class="ep-video-thumb" src="${thumb}" alt="${v.title}">`
-                  : `<div class="ep-video-no-thumb">🎬</div>`}
+                  : `<div class="ep-video-no-thumb"><i class="fa-solid fa-film"></i></div>`}
                 <div style="flex:1;min-width:0;">
                   <div class="ep-video-title">${v.title}</div>
                   ${v.description ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:3px;">${v.description}</div>` : ''}
@@ -868,5 +908,6 @@
       updateNavLoginState();
       loadEvent();
     </script>
+    <script src="nav.js"></script>
   </body>
 </html>

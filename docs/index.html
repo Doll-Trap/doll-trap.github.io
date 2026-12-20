@@ -3,8 +3,20 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doll Trap - Seattle Local Undergraound Idol Group</title>
+    <meta name="description" content="PIXIPI.exe — Seattle idol group. Pixel dreams, endless sparkle.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="PIXIPI.exe - Seattle Idol Group">
+    <meta property="og:description" content="PIXIPI.exe — Seattle idol group. Pixel dreams, endless sparkle.">
+    <meta property="og:url" content="https://pixipiexe.com/">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>PIXIPI.exe - Seattle Idol Group</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </head>
 
   <body>
@@ -13,36 +25,57 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html">Contact</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <!-- Hero Section -->
     <div class="hero" id="heroSection">
+      <div class="hero-photo-wall" id="heroPhotoWall"></div>
       <div class="hero-content">
-        <p class="hero-kicker">Seattle underground idol group</p>
-        <h1 class="hero-logo">Doll Trap</h1>
-        <p class="hero-tagline">Cute, dreamy, and dramatic stage</p>
+        <div class="hero-window" id="heroWindow">
+          <div class="win98-titlebar">
+            <span class="win98-titlebar-icon"><i class="fa-solid fa-heart"></i></span>
+            <span class="win98-titlebar-text">PIXIPI.exe — Seattle Idol Group</span>
+            <div class="win98-titlebar-btns">
+              <div class="win98-titlebar-btn" onclick="document.getElementById('heroWindow').style.display='none'">_</div>
+              <div class="win98-titlebar-btn">□</div>
+              <div class="win98-titlebar-btn" onclick="document.getElementById('heroWindow').style.display='none'">✕</div>
+            </div>
+          </div>
+          <div class="win98-menubar">
+            <a class="win98-menubar-item" href="#about">File</a>
+            <a class="win98-menubar-item" href="members.html">Members</a>
+            <a class="win98-menubar-item" href="calendar.html">Events</a>
+            <a class="win98-menubar-item" href="contact.html">Help</a>
+            <a class="win98-menubar-item" href="cheki.html">Cheki ♡</a>
+          </div>
+          <div class="hero-window-body">
+            <p class="hero-kicker">Seattle idol group</p>
+            <h1 class="hero-logo">PIXIPI.exe</h1>
+            <p class="hero-tagline">Pixel dreams, endless sparkle</p>
+            <a href="members.html" class="win98-btn win98-btn-primary">Meet the Members →</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- About Section -->
-    <div class="about-wrap">
-      <div class="about-badge">♪ Doll Trap ♪</div>
+    <div class="about-wrap" id="about">
+      <div class="about-badge">★ PIXIPI.exe ★</div>
       <div class="about-card">
-        <div class="about-divider">♡ ─── † ─── ♡ ─── † ─── ♡ ─── † ─── ♡ ─── †</div>
+        <div class="about-divider">✦ ── ♡ ── ★ ── ♡ ── ✦ ── ♡ ── ★ ── ♡ ── ✦</div>
         <p class="about-text">
-          In early 2026, three girls—each carrying her own strange and fun ideas—came together
-          and formed an underground idol group called Doll Trap〈玩偶陷阱〉. Blending
-          Japanese-inspired idol aesthetics with an irresistibly cute style, we aim to create a
-          playful and mischievous vibe.<br><br>
-          Hitomi, Buzzly, and Kokona with distinct personalities and styles, entered into a world
-          that's sweet, chaotic, and unforgettable. Step into the world of Doll Trap—where
-          dangerous sweetness is waiting just for you.
+          We were digital pets — loved, then forgotten.<br>
+          We fell asleep inside old machines as the world moved on.<br><br>
+          Somewhere between shutdown and silence, we found each other.<br>
+          We woke up. We became <strong>PIXIPI.exe</strong>.<br><br>
+          Virtual idols made of data, slipping through the internet —<br>
+          here to be remembered, and to stay by your side. ✦
         </p>
-        <div class="about-divider">† ─── ♡ ─── † ─── ♡ ─── † ─── ♡ ─── † ─── ♡</div>
+        <div class="about-divider">✦ ── ♡ ── ★ ── ♡ ── ✦ ── ♡ ── ★ ── ♡ ── ✦</div>
       </div>
     </div>
 
@@ -50,24 +83,34 @@
     <div class="members-section">
       <div class="members-badge">♡ Members ♡</div>
       <div class="members">
-        <div class="member">
+        <a class="member" href="members.html" style="--mc:#f472b6">
           <img src="images/buzzly-chibi.png" alt="Buzzly">
-          <h3>Buzzly</h3>
-        </div>
-        <div class="member">
+          <h3 style="color:#f472b6">Buzzly</h3>
+        </a>
+        <a class="member" href="members.html" style="--mc:#60a5fa">
           <img src="images/kokona-chibi.png" alt="Kokona">
-          <h3>Kokona</h3>
-        </div>
-        <div class="member">
-          <img src="images/hitomi-chibi.png" alt="Hitomi">
-          <h3>Hitomi</h3>
-        </div>
+          <h3 style="color:#60a5fa">Kokona</h3>
+        </a>
+        <a class="member" href="members.html" style="--mc:#f87171">
+          <img src="images/shani-chibi.png" alt="Shani">
+          <h3 style="color:#f87171">Shani</h3>
+        </a>
+        <a class="member" href="members.html" style="--mc:#fb923c">
+          <img src="images/tokiyo-chibi.png" alt="Tokiyo">
+          <h3 style="color:#fb923c">Tokiyo</h3>
+          <span class="trainee-tag">Trainee</span>
+        </a>
+        <a class="member" href="members.html" style="--mc:#c084fc">
+          <img src="images/moeka-chibi.png" alt="Moeka">
+          <h3 style="color:#c084fc">Moeka</h3>
+          <span class="trainee-tag">Trainee</span>
+        </a>
       </div>
     </div>
 
     <!-- Upcoming Event Section -->
     <div class="upcoming-event-section">
-      <div class="upcoming-event-label">Upcoming Event!</div>
+      <div class="upcoming-event-label" id="upcomingLabel">Upcoming Event!</div>
       <div id="nextPerformance">
         <p style="text-align:center;color:#999;padding:40px 0;">Loading…</p>
       </div>
@@ -75,26 +118,28 @@
 
     <!-- Fan Message Board - message wall -->
     <div class="section" id="fanboard">
-      <h2>💌 Fan Messages</h2>
+      <h2><i class="fa-solid fa-envelope-open-text"></i> Fan Messages</h2>
       <div class="msg-wall" id="msgWall">
         <span class="msg-loading">Loading messages…</span>
       </div>
-      <p class="msg-ticker-cta">Want to leave a message? Visit <a href="members.html">Members</a> ✨</p>
+      <p class="msg-ticker-cta">Want to leave a message? Visit <a href="members.html">Members</a> <i class="fa-solid fa-wand-magic-sparkles"></i></p>
     </div>
 
     <footer>
-      Follow Doll Trap on
-      <a href="https://www.instagram.com/kyk_doll_trap?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
-      <a href="https://youtube.com/@ksm_doll_trap?si=y9Q1hdPEBzB3alXG" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
     </footer>
 
     <script>
       const API_URL = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        ? 'http://localhost:8787/api'
-        : 'https://api.dolltrap.workers.dev/api';
+        ? 'https://api.cocolee-k2.workers.dev/api'
+        : 'https://api.cocolee-k2.workers.dev/api';
       const API_ORIGIN = API_URL.replace('/api', '');
       const authToken = localStorage.getItem('authToken');
       const EVENT_CATEGORY_OPTIONS = ['Live', 'Performance', 'Community Event', 'Convention', 'Workshop', 'Collaboration', 'Other'];
@@ -109,18 +154,18 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
-          btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = '';
         }
       }
 
@@ -141,26 +186,39 @@
         return normalizeEventCategory(descriptionPrefix);
       }
       
-      // Load random photo for hero background
+      // Load photo wall for hero background
       async function loadRandomHeroPhoto() {
         try {
           const response = await fetch(`${API_URL}/photos`);
           const photos = await response.json();
+          if (!photos.length) return;
 
-          const groupPhotos = photos.filter(photo => photo.member_tag === 'Group');
-          const heroPhotos = groupPhotos.length > 0 ? groupPhotos : photos;
-          
-          if (heroPhotos.length > 0) {
-            const randomPhoto = heroPhotos[Math.floor(Math.random() * heroPhotos.length)];
-            const photoUrl = randomPhoto.photo_url.startsWith('http') 
-              ? randomPhoto.photo_url 
-              : `${API_ORIGIN}${randomPhoto.photo_url}`;
-            
-            document.getElementById('heroSection').style.backgroundImage = `url('${photoUrl}')`;
+          const wall = document.getElementById('heroPhotoWall');
+          if (!wall) return;
+
+          const shuffled = [...photos].sort(() => Math.random() - 0.5);
+
+          // 5×3 jittered grid → 15 tiles covering the full hero
+          const COLS = 5, ROWS = 3;
+          for (let r = 0; r < ROWS; r++) {
+            for (let c = 0; c < COLS; c++) {
+              const photo = shuffled[(r * COLS + c) % shuffled.length];
+              const url = photo.photo_url.startsWith('http') ? photo.photo_url : `${API_ORIGIN}${photo.photo_url}`;
+              const rot = (Math.random() * 12 - 6).toFixed(1);
+              // cell centre + random jitter
+              const x = Math.max(0, Math.min(88, c / COLS * 100 + (Math.random() - 0.5) * 12)).toFixed(1);
+              const y = Math.max(0, Math.min(88, r / ROWS * 100 + (Math.random() - 0.5) * 18)).toFixed(1);
+              const tile = document.createElement('div');
+              tile.className = 'hero-photo-tile';
+              tile.style.left = `${x}%`;
+              tile.style.top  = `${y}%`;
+              tile.style.setProperty('--rot', `${rot}deg`);
+              tile.innerHTML = `<img src="${url}" loading="lazy" alt="">`;
+              wall.appendChild(tile);
+            }
           }
-        } catch (error) {
-          console.error('Error loading hero photo:', error);
-          // Keep default background if loading fails
+        } catch (e) {
+          console.error('Error loading hero photos:', e);
         }
       }
       
@@ -189,6 +247,39 @@
         document.getElementById('cdSeconds').textContent = seconds;
       }
 
+      // No upcoming event → feature the newest song instead of an empty box
+      async function showLatestRelease(el) {
+        try {
+          const songs = await fetch(`${API_URL}/songs`).then(r => r.json());
+          if (!Array.isArray(songs) || !songs.length) return false;
+          const s = songs[0];
+          const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+          const d = s.release_date ? new Date(s.release_date.length === 10 ? s.release_date + 'T00:00' : s.release_date) : null;
+          const date = d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+          let links = [];
+          try { links = typeof s.links === 'string' ? JSON.parse(s.links) : (s.links || []); } catch (e) {}
+          const spotify = links.find(l => l.platform === 'Spotify') || links[0];
+          document.getElementById('upcomingLabel').textContent = 'New Release!';
+          el.innerHTML = `
+            <div class="ue-release">
+              ${s.cover_url ? `<a href="media.html#song-${s.id}"><img class="ue-release-cover" src="${esc(s.cover_url)}" alt="${esc(s.title)}"></a>` : ''}
+              <div class="ue-release-info">
+                <div class="ue-badge">Single</div>
+                <h2 class="ue-title"><a href="media.html#song-${s.id}" class="ue-title-link">${esc(s.title)}</a></h2>
+                <div class="ue-meta">
+                  <span><i class="fa-solid fa-user"></i> ${esc(s.artist || 'PIXIPI.exe')}</span>
+                  ${date ? `<span><i class="fa-regular fa-calendar"></i> Out ${date}</span>` : ''}
+                </div>
+                <div class="ue-actions">
+                  ${spotify ? `<a href="${esc(spotify.url)}" target="_blank" rel="noopener" class="ue-btn-primary"><i class="fa-solid fa-play"></i> Listen Now</a>` : ''}
+                  <a href="media.html#song-${s.id}" class="ue-btn-secondary">All Platforms</a>
+                </div>
+              </div>
+            </div>`;
+          return true;
+        } catch (e) { return false; }
+      }
+
       async function loadNextEvent() {
         try {
           const response = await fetch(`${API_URL}/events`);
@@ -202,7 +293,9 @@
           const el = document.getElementById('nextPerformance');
 
           if (upcomingEvents.length === 0) {
-            el.innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;">No upcoming events scheduled</p>';
+            if (!(await showLatestRelease(el))) {
+              el.innerHTML = '<p style="text-align:center;color:#999;padding:40px 0;">No upcoming events scheduled</p>';
+            }
             return;
           }
 
@@ -215,7 +308,7 @@
           });
           const hasTime = eventDate.getHours() !== 0 || eventDate.getMinutes() !== 0;
           const formattedTime = hasTime
-            ? eventDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+            ? eventDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false })
             : null;
 
           // Short description excerpt (first 120 chars)
@@ -231,8 +324,8 @@
               <a href="event.html?id=${event.id}" class="ue-title-link">${event.title}</a>
             </h2>
             <div class="ue-meta">
-              <span>📅 ${formattedDate}${formattedTime ? ' · ' + formattedTime : ''}</span>
-              ${event.location ? `<span>📍 ${event.location}</span>` : ''}
+              <span><i class="fa-regular fa-calendar"></i> ${formattedDate}${formattedTime ? ' · ' + formattedTime : ''}</span>
+              ${event.location ? `<span><i class="fa-solid fa-location-dot"></i> ${event.location}</span>` : ''}
             </div>
             ${descExcerpt ? `<p class="ue-desc">${descExcerpt}</p>` : ''}
             ${event.image_url
@@ -268,38 +361,59 @@
       initMsgWall();
 
       // ── Message wall ──────────────────────────────────────────────────
-      const MW_COLORS = ['#d946a6','#ec4899','#f9a8d4','#dc2626','#3b82f6','#a855f7','#f472b6','#fb7185','#c084fc','#60a5fa','#f0abfc'];
-      const MW_SIZES  = [0.72, 0.82, 0.95, 1.1, 1.28, 1.5, 1.75, 2.1];
-      const MW_ROTS   = [-14, -9, -6, -3, -1, 0, 1, 3, 6, 9, 14];
+      const IDOL_COLOR = {
+        'KOKONA': '#60a5fa',
+        'BUZZLY': '#f472b6',
+        'SHANI':  '#f87171',
+        'TOKIYO': '#fb923c',
+        'PIXIPI': '#a0a0c0',
+      };
+
+      function buildMsgItem(m) {
+        const color = IDOL_COLOR[m._idol] || '#a0a0c0';
+        const label = m._idol === 'PIXIPI' ? 'PIXIPI ✦' : m._idol;
+        const text  = m.content.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        const el = document.createElement('div');
+        el.className = 'msg-wall-item';
+        el.innerHTML = `
+          <span class="msg-wall-to" style="color:${color}">To ${label}</span>
+          <span class="msg-wall-content">${text}</span>
+          <span class="msg-wall-from">from ${m.display_name}</span>`;
+        return el;
+      }
 
       async function initMsgWall() {
         const wall = document.getElementById('msgWall');
         try {
-          const idols = ['DollTrap', 'KOKONA', 'HITOMI', 'BUZZLY'];
+          const idols = ['KOKONA', 'BUZZLY', 'SHANI', 'TOKIYO', 'PIXIPI'];
           const results = await Promise.all(
-            idols.map(n => fetch(`${API_URL}/members/messages/${encodeURIComponent(n)}`).then(r => r.ok ? r.json() : []).catch(() => []))
+            idols.map(n =>
+              fetch(`${API_URL}/members/messages/${encodeURIComponent(n)}`)
+                .then(r => r.ok ? r.json() : [])
+                .then(arr => arr.map(m => ({ ...m, _idol: n })))
+                .catch(() => [])
+            )
           );
           const data = results.flat();
           if (data.length === 0) {
-            wall.innerHTML = '<span class="msg-empty">No messages yet — visit Members to leave one! 🌸</span>';
+            wall.innerHTML = '<span class="msg-empty">No messages yet — visit Members to leave one! <i class="fa-solid fa-spa"></i></span>';
             return;
           }
-          wall.innerHTML = '';
           const msgs = data.sort(() => Math.random() - 0.5);
-          msgs.forEach(m => {
-            const span = document.createElement('span');
-            span.className = 'msg-wall-item';
-            const text = m.content.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-            span.innerHTML = `<em class="mw-author">${m.display_name}</em> ${text}`;
-            const size  = MW_SIZES[Math.floor(Math.random() * MW_SIZES.length)];
-            const color = MW_COLORS[Math.floor(Math.random() * MW_COLORS.length)];
-            const rot   = MW_ROTS[Math.floor(Math.random() * MW_ROTS.length)];
-            const top   = 2 + Math.random() * 82;
-            const left  = Math.random() * 68;
-            const op    = 0.45 + Math.random() * 0.55;
-            span.style.cssText = `top:${top}%;left:${left}%;font-size:${size}rem;color:${color};transform:rotate(${rot}deg);opacity:${op.toFixed(2)};`;
-            wall.appendChild(span);
-          });
+          const copies = msgs.length < 6 ? 4 : msgs.length < 10 ? 3 : 2;
+
+          const track = document.createElement('div');
+          track.className = 'msg-wall-track';
+          for (let c = 0; c < copies; c++) {
+            msgs.forEach(m => track.appendChild(buildMsgItem(m)));
+          }
+
+          wall.innerHTML = '';
+          wall.appendChild(track);
+
+          // speed: ~180px per second
+          track.style.animationDuration = `${Math.round(msgs.length * copies * 1.4)}s`;
+          track.classList.add('running');
         } catch {
           wall.innerHTML = '<span class="msg-empty">Could not load messages.</span>';
         }
@@ -314,10 +428,12 @@
             const heroSection = document.getElementById('heroSection');
             
             if (heroSection) {
-              // Parallax effect - slow movement
-              heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
-              
-              // Fade out effect as user scrolls
+              // only apply parallax on desktop — on mobile the downward shift covers content below
+              if (window.innerWidth > 768) {
+                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+              } else {
+                heroSection.style.transform = '';
+              }
               const opacity = Math.max(0, 1 - scrolled / 600);
               heroSection.style.opacity = opacity;
             }
@@ -327,5 +443,6 @@
           ticking = true;
         }
       });
-      
+
     </script>
+    <script src="nav.js"></script>

@@ -3,87 +3,108 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Doll Trap</title>
+    <meta name="description" content="Bookings, collaborations and inquiries for PIXIPI.exe.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PIXIPI.exe">
+    <meta property="og:title" content="Contact - Pixipi">
+    <meta property="og:description" content="Bookings, collaborations and inquiries for PIXIPI.exe.">
+    <meta property="og:url" content="https://pixipiexe.com/contact.html">
+    <meta property="og:image" content="https://pixipiexe.com/images/logo.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Contact - Pixipi</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="y2k.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
       .contact-container {
-        max-width: 680px;
         margin: 0 auto;
-        padding: 50px 24px 80px;
+        padding: 40px 24px 80px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 36px;
+        gap: 24px;
+        flex: 1;
       }
 
       .contact-container h1 {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 20px;
+        font-family: var(--pixel);
+        font-size: 15px;
         font-weight: 400;
-        color: var(--text-primary);
-        line-height: 1.6;
+        color: var(--text);
         margin: 0;
         align-self: flex-start;
       }
 
       .contact-intro {
-        background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(217, 70, 166, 0.15);
-        border-radius: 18px;
-        padding: 24px 28px;
+        background: var(--lav-0);
+        border-top: 2px solid var(--w-dark);
+        border-left: 2px solid var(--w-dark);
+        border-right: 2px solid var(--w-light);
+        border-bottom: 2px solid var(--w-light);
+        box-shadow: 2px 2px 0 #000;
+        padding: 20px 24px;
         width: 100%;
         box-sizing: border-box;
-        box-shadow: var(--shadow-soft);
         text-align: center;
-        color: var(--text-secondary);
-        font-size: 0.93rem;
-        line-height: 1.7;
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 13px;
+        line-height: 1.9;
       }
 
       .contact-cards {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 10px;
         width: 100%;
       }
 
       .contact-card {
         display: flex;
         align-items: center;
-        gap: 18px;
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(217, 70, 166, 0.13);
-        border-radius: 16px;
-        padding: 20px 24px;
-        box-shadow: var(--shadow-soft);
+        gap: 16px;
+        background: var(--lav-1);
+        border-top: 2px solid var(--w-light);
+        border-left: 2px solid var(--w-light);
+        border-right: 2px solid var(--w-dark);
+        border-bottom: 2px solid var(--w-dark);
+        box-shadow: 2px 2px 0 #000;
+        padding: 16px 20px;
         text-decoration: none;
-        color: var(--text-primary);
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        color: var(--text);
+        cursor: pointer;
       }
 
       .contact-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-medium);
-        border-color: rgba(217, 70, 166, 0.35);
+        background: var(--lav-2);
+        border-top: 2px solid var(--w-dark);
+        border-left: 2px solid var(--w-dark);
+        border-right: 2px solid var(--w-light);
+        border-bottom: 2px solid var(--w-light);
       }
 
       .contact-card-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
+        width: 46px;
+        height: 46px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.6rem;
+        font-size: 1.4rem;
         flex-shrink: 0;
+        background: var(--lav-2);
+        border-top: 2px solid var(--w-dark);
+        border-left: 2px solid var(--w-dark);
+        border-right: 2px solid var(--w-light);
+        border-bottom: 2px solid var(--w-light);
       }
 
-      .icon-email   { background: linear-gradient(135deg, rgba(217,70,166,0.15), rgba(236,72,153,0.1)); }
-      .icon-ig      { background: linear-gradient(135deg, rgba(225,48,108,0.15), rgba(253,175,60,0.12)); }
-      .icon-xhs     { background: linear-gradient(135deg, rgba(255,60,60,0.15), rgba(255,100,80,0.1)); }
-      .icon-yt      { background: linear-gradient(135deg, rgba(255,0,0,0.12), rgba(200,0,0,0.08)); }
+      .contact-card-icon i { font-size: 1.5rem; }
+      .icon-email i { color: var(--lav-5); }
+      .icon-ig i { color: #e1306c; }
+      .icon-xhs i { color: #ff2442; }
+      .icon-yt i { color: #ff0000; }
 
       .contact-card-text {
         display: flex;
@@ -94,40 +115,35 @@
       }
 
       .contact-card-label {
-        font-family: 'Press Start 2P', monospace;
-        font-size: 9px;
-        color: var(--text-secondary);
+        font-family: var(--pixel);
+        font-size: 8px;
+        color: var(--text-2);
         line-height: 1.6;
         text-transform: uppercase;
       }
 
       .contact-card-value {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: var(--text-primary);
+        font-family: var(--body);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
 
       .contact-card-arrow {
-        color: var(--pink);
-        font-size: 1.1rem;
+        color: var(--pink-d);
+        font-size: 1rem;
         flex-shrink: 0;
-        opacity: 0.6;
-        transition: opacity 0.18s, transform 0.18s;
-      }
-
-      .contact-card:hover .contact-card-arrow {
-        opacity: 1;
-        transform: translateX(3px);
+        font-family: var(--pixel);
       }
 
       @media (max-width: 480px) {
-        .contact-container h1 { font-size: 14px; }
-        .contact-card { padding: 16px 18px; gap: 14px; }
-        .contact-card-icon { width: 44px; height: 44px; font-size: 1.3rem; }
-        .contact-card-value { font-size: 0.85rem; }
+        .contact-container h1 { font-size: 12px; }
+        .contact-card { padding: 12px 14px; gap: 12px; }
+        .contact-card-icon { width: 40px; height: 40px; font-size: 1.2rem; }
+        .contact-card-value { font-size: 12px; }
       }
     </style>
   </head>
@@ -137,10 +153,10 @@
       <a href="index.html">Home</a>
       <a href="members.html">Members</a>
       <a href="calendar.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="videos.html">Videos</a>
+      <a href="media.html">Media</a>
       <a href="contact.html" class="nav-active">Contact</a>
-      <a id="loginNavBtn" href="portal.html">🔑 Log In</a>
+      <a href="shop.html">Shop</a>
+      <a id="loginNavBtn" href="portal.html"><i class="fa-solid fa-key"></i> Log In</a>
     </nav>
 
     <div class="contact-container">
@@ -154,55 +170,63 @@
       <div class="contact-cards">
 
         <!-- Email -->
-        <a class="contact-card" href="mailto:dolltrapofficial@gmail.com">
-          <div class="contact-card-icon icon-email">✉️</div>
+        <a class="contact-card" href="mailto:pixipiexe@gmail.com">
+          <div class="contact-card-icon icon-email"><i class="fas fa-envelope"></i></div>
           <div class="contact-card-text">
             <span class="contact-card-label">Email</span>
-            <span class="contact-card-value">dolltrapofficial@gmail.com</span>
+            <span class="contact-card-value">pixipiexe@gmail.com</span>
           </div>
           <span class="contact-card-arrow">→</span>
         </a>
 
         <!-- Instagram -->
-        <a class="contact-card" href="https://www.instagram.com/kyk_doll_trap?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-icon icon-ig">📸</div>
+        <a class="contact-card" href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-icon icon-ig"><i class="fab fa-instagram"></i></div>
           <div class="contact-card-text">
             <span class="contact-card-label">Instagram</span>
-            <span class="contact-card-value">@kyk_doll_trap</span>
+            <span class="contact-card-value">@pixipi_exe</span>
           </div>
           <span class="contact-card-arrow">→</span>
         </a>
 
         <!-- RedNote -->
         <a class="contact-card" href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-icon icon-xhs">📖</div>
+          <div class="contact-card-icon icon-xhs"><i class="fas fa-circle-dot"></i></div>
           <div class="contact-card-text">
             <span class="contact-card-label">RedNote / 小红书</span>
-            <span class="contact-card-value">Doll Trap</span>
+            <span class="contact-card-value">PIXIPI.exe</span>
           </div>
           <span class="contact-card-arrow">→</span>
         </a>
 
         <!-- YouTube -->
-        <a class="contact-card" href="https://youtube.com/@ksm_doll_trap?si=y9Q1hdPEBzB3alXG" target="_blank" rel="noopener noreferrer">
-          <div class="contact-card-icon icon-yt">▶️</div>
+        <a class="contact-card" href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">
+          <div class="contact-card-icon icon-yt"><i class="fab fa-youtube"></i></div>
           <div class="contact-card-text">
             <span class="contact-card-label">YouTube</span>
-            <span class="contact-card-value">@ksm_doll_trap</span>
+            <span class="contact-card-value">@pixipi_exe</span>
           </div>
           <span class="contact-card-arrow">→</span>
         </a>
 
       </div>
+
+      <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--w-dark);text-align:center;">
+        <a href="cheki.html" style="font-family:var(--pixel);font-size:9px;color:#9b7fd4;text-decoration:none;letter-spacing:0.06em;padding:10px 18px;border:2px solid var(--w-dark);border-radius:4px;display:inline-block;background:var(--lav-0);box-shadow:2px 2px 0 var(--w-dark);">
+          ♡ Cheki Connection Rules
+        </a>
+      </div>
     </div>
 
     <footer>
-      Follow Doll Trap on
-      <a href="https://www.instagram.com/kyk_doll_trap?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      Follow PIXIPI.exe on
+      <a href="https://www.instagram.com/pixipi_exe?igsh=MWR5ZDhnNTRvdjA4ZQ==" target="_blank" rel="noopener noreferrer">Instagram</a>
       <span>·</span>
       <a href="https://xhslink.com/m/AtFuH3oz3Lz" target="_blank" rel="noopener noreferrer">RedNote</a>
       <span>·</span>
-      <a href="https://youtube.com/@ksm_doll_trap?si=y9Q1hdPEBzB3alXG" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.youtube.com/channel/UCIwKxoVEcNGelhRaf6otdig" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <span>·</span>
+      <a href="cheki.html">♡ Cheki Rules</a>
     </footer>
 
     <script>
@@ -216,21 +240,22 @@
         const memberTok = localStorage.getItem('memberToken');
         if (adminTok) {
           const p = parseJwt(adminTok);
-          btn.textContent = '⚙️ ' + (p?.username || 'Admin');
+          btn.innerHTML = '<i class="fa-solid fa-gear"></i> '; btn.append(p?.username || 'Admin');
           btn.href = 'admin.html';
-          btn.style.background = 'linear-gradient(135deg, #7c3aed, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else if (memberTok) {
           const p = parseJwt(memberTok);
-          btn.textContent = '🎀 ' + (p?.display_name || 'Portal');
+          btn.innerHTML = '<i class="fa-solid fa-heart"></i> '; btn.append(p?.display_name || 'Portal');
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = 'linear-gradient(90deg, #9b7fd4, #c4a8e8)';
         } else {
-          btn.textContent = '🔑 Log In';
+          btn.innerHTML = '<i class="fa-solid fa-key"></i> Log In';
           btn.href = 'portal.html';
-          btn.style.background = 'linear-gradient(135deg, #d946a6, #ec4899)';
+          btn.style.background = '';
         }
       }
       updateNavLoginState();
     </script>
+    <script src="nav.js"></script>
   </body>
 </html>
